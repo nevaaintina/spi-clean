@@ -17,6 +17,7 @@ export default function AdminDashboard({
   testimonials = [],
   jobVacancies = [],
   services = [],
+  hseGalleries = [],
   productCatalogPdf = null,
   sparePartCatalogPdf = null,
   explodedImagesMap = {}, 
@@ -192,6 +193,15 @@ export default function AdminDashboard({
     remove_thumbnail: false,
   });
 
+  // STATE UNTUK MODAL EDIT HSE GALLERY
+  const [editingHse, setEditingHse] = useState(null);
+  const editHseForm = useForm({
+    media_type: "Foto (Image)",
+    file: null,
+    description: "",
+    remove_file: false,
+  });
+
   const heroForm = useForm({
     youtube_url: homeSetting?.youtube_url || "",
     video_file: null,
@@ -329,6 +339,12 @@ export default function AdminDashboard({
   const sparePartCatalogForm = useForm({
     type: "spare_part",
     catalog_pdf: null,
+  });
+
+  const hseForm = useForm({
+    media_type: "Foto (Image)",
+    file: null,
+    description: "",
   });
 
   const mapRef = useRef(null);
@@ -1008,6 +1024,69 @@ const handleHistorySubmit = (e) => {
     }
   };
 
+  // HANDLER UNTUK GALERI HSE (TAMBAHKAN INI)
+  const handleHseSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append("media_type", hseForm.data.media_type);
+    if (hseForm.data.file) formData.append("file", hseForm.data.file);
+    formData.append("description", hseForm.data.description || "");
+
+    router.post("/admin/hse-galleries", formData, {
+      forceFormData: true,
+      preserveState: false,
+      onSuccess: () => {
+        alert("Dokumentasi Galeri HSE berhasil ditambahkan!");
+        hseForm.reset();
+        router.reload();
+      },
+    });
+  };
+
+  const handleUpdateHse = (e) => {
+    e.preventDefault();
+    if (!editingHse) return;
+
+    const formData = new FormData();
+    formData.append("_method", "PUT");
+    formData.append("media_type", editHseForm.data.media_type);
+    formData.append("description", editHseForm.data.description || "");
+    formData.append("remove_file", editHseForm.data.remove_file ? 1 : 0);
+
+    if (editHseForm.data.file) {
+      formData.append("file", editHseForm.data.file);
+    }
+
+    router.post(`/admin/hse-galleries/${editingHse.id}`, formData, {
+      forceFormData: true,
+      preserveState: false,
+      onSuccess: () => {
+        alert("Dokumentasi Galeri HSE berhasil diperbarui!");
+        setEditingHse(null);
+        router.reload();
+      },
+    });
+  };
+
+  const handleDeleteHse = (id) => {
+    if (confirm("Apakah Anda yakin ingin Delete dokumentasi HSE ini?")) {
+      router.delete(`/admin/hse-galleries/${id}`, {
+        preserveState: false,
+        onSuccess: () => alert("Dokumentasi HSE berhasil Delete!"),
+      });
+    }
+  };
+
+  const handleOpenEditHse = (item) => {
+  setEditingHse(item);
+  editHseForm.setData({
+    media_type: item.media_type || "Foto (Image)",
+    file: null,
+    description: item.description || "",
+    remove_file: false,
+  });
+};
+
   const handleAddSpecRow = () => setSpecRows([...specRows, { label: "", value: "" }]);
   const handleRemoveSpecRow = (index) => setSpecRows(specRows.filter((_, i) => i !== index));
 
@@ -1557,6 +1636,7 @@ const handleHistorySubmit = (e) => {
             { id: "jobvacancy", label: "7. Job Vacancy (Lowongan Kerja)" },
             { id: "testimonials", label: "8. Testimoni (Client, Karir, Magang)" },
             { id: "services", label: "9. Services (Layanan & Sub-Layanan)" },
+            { id: "hse", label: "10. Galeri HSE (Health & Safety)" },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -3761,6 +3841,153 @@ const handleHistorySubmit = (e) => {
                   </div>
                 )}
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 10: GALERI HSE ================= */}
+        {activeTab === "hse" && (
+          <div className="space-y-8">
+            <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
+              <div>
+                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola Dokumentasi Galeri HSE</h2>
+                <p className="text-xs text-slate-500">Unggah foto atau video dokumentasi K3, Safety Briefing, Pemeriksaan Kesehatan, dan lingkungan kerja.</p>
+              </div>
+
+              <form onSubmit={handleHseSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Tipe Media</label>
+                    <select 
+                      value={hseForm.data.media_type} 
+                      onChange={e => hseForm.setData('media_type', e.target.value)} 
+                      className="w-full h-11 px-3 rounded-xl border border-slate-200 text-xs outline-none bg-white font-medium"
+                    >
+                      <option value="Foto (Image)">Foto (Image)</option>
+                      <option value="Video (MP4)">Video (MP4)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Pilih File Dokumentasi (Foto / Video)</label>
+                  <input 
+                    type="file" 
+                    accept="image/*,video/mp4" 
+                    onChange={e => hseForm.setData('file', e.target.files[0])} 
+                    className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
+                    required 
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Keterangan / Deskripsi Kegiatan (Opsional)</label>
+                  <textarea 
+                    rows="3" 
+                    placeholder="Keterangan lengkap kegiatan HSE..." 
+                    value={hseForm.data.description} 
+                    onChange={e => hseForm.setData('description', e.target.value)} 
+                    className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
+                  />
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={hseForm.processing}
+                  className="px-8 py-3.5 bg-[#071b38] hover:bg-[#0f2b5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md transition cursor-pointer"
+                >
+                  {hseForm.processing ? "Mengunggah..." : "+ Simpan Dokumentasi HSE"}
+                </button>
+              </form>
+
+              <div className="space-y-4 pt-4 border-t border-slate-200">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c]">
+                  Daftar Galeri HSE Tersimpan ({hseGalleries.length})
+                </h3>
+
+                {hseGalleries.length === 0 ? (
+                  <p className="text-xs text-slate-400 italic">Belum ada dokumentasi Galeri HSE yang ditambahkan.</p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {hseGalleries.map(item => {
+                      const isVid = item.media_type?.toLowerCase().includes('video') || item.file_path?.endsWith('.mp4');
+                      const filePath = item.file_path ? (item.file_path.startsWith('http') ? item.file_path : `/${item.file_path}`) : '';
+
+                      return (
+                        <div key={item.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
+                          <div>
+                            {isVid ? (
+                              <video src={filePath} className="w-full h-32 object-cover rounded-xl mb-3 border bg-slate-900" controls />
+                            ) : (
+                              <img src={filePath || '/images/placeholder.jpg'} alt="HSE" className="w-full h-32 object-cover rounded-xl mb-3 border bg-white" />
+                            )}
+                            
+                            <p className="text-[11px] text-slate-500 line-clamp-2">{item.description || "-"}</p>
+                          </div>
+                          <div className="flex items-center gap-2 mt-4">
+                            <button 
+                              type="button" 
+                              onClick={() => handleOpenEditHse(item)} 
+                              className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button 
+                              type="button" 
+                              onClick={() => handleDeleteHse(item.id)} 
+                              className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================= MODAL POPUP EDIT GALERI HSE ================= */}
+        {editingHse && (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 className="text-lg font-black text-[#0f2b5c]">Edit Dokumentasi HSE</h3>
+                <button type="button" onClick={() => setEditingHse(null)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
+              </div>
+
+              <form onSubmit={handleUpdateHse} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Tipe Media</label>
+                    <select value={editHseForm.data.media_type} onChange={e => editHseForm.setData('media_type', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none">
+                      <option value="Foto (Image)">Foto (Image)</option>
+                      <option value="Video (MP4)">Video (MP4)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Ganti File Dokumentasi (Opsional)</label>
+                  <input type="file" accept="image/*,video/mp4" onChange={e => editHseForm.setData('file', e.target.files[0])} className="w-full text-xs text-slate-500 cursor-pointer" />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Keterangan / Deskripsi</label>
+                  <textarea rows="3" value={editHseForm.data.description} onChange={e => editHseForm.setData('description', e.target.value)} className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
+                </div>
+
+                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                  <button type="button" onClick={() => setEditingHse(null)} className="px-6 py-3 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Batal</button>
+                  <button type="submit" disabled={editHseForm.processing} className="px-8 py-3 bg-[#0f2b5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-pointer">Simpan Perubahan</button>
+                </div>
+              </form>
             </div>
           </div>
         )}

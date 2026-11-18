@@ -3,7 +3,7 @@ import { Head } from '@inertiajs/react';
 import Navbar from '@/Components/Navbar';
 import Footer from '@/Components/Footer';
 
-// 1. KOMPONEN HERO BANNER (DURASI MASUK LAMA & TEGAS DENGAN OVERLAY BIRU SPI)
+// 1. KOMPONEN HERO BANNER
 function AnimatedHeroBanner() {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -24,7 +24,7 @@ function AnimatedHeroBanner() {
                     isVisible ? 'scale-100' : 'scale-115'
                 }`}
             />
-            {/* Overlay Gradien Biru SPI menggantikan warna hitam */}
+            {/* Overlay Gradien Biru SPI */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#071b38]/90 via-[#071b38]/60 to-transparent" />
             
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full pt-16">
@@ -56,7 +56,7 @@ function AnimatedHeroBanner() {
     );
 }
 
-// 2. KOMPONEN 8 SECTION PROGRAM (DURASI MASUK 2 DETIK LEBIH - SANGAT KELIHATAN & TEGAS)
+// 2. KOMPONEN 8 SECTION PROGRAM HSE
 function AnimatedHseSection({ program, isEven }) {
     const sectionRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
@@ -89,26 +89,19 @@ function AnimatedHseSection({ program, isEven }) {
             ref={sectionRef}
             className="relative min-h-auto sm:min-h-screen w-full flex items-center justify-center py-12 sm:py-20 px-4 sm:px-12 lg:px-16 overflow-hidden"
         >
-            {/* 1. Background Image Full Screen */}
             <img 
                 src={program.bgImage} 
                 alt={`Background ${program.heading}`}
                 className="absolute inset-0 w-full h-full object-cover z-0"
             />
-
-            {/* 2. White Overlay Tipis */}
             <div className="absolute inset-0 bg-white/80 backdrop-blur-[1px] z-[1]" />
-
-            {/* 3. Gradient Blend Seamless Antar Section */}
             <div className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white z-[2] pointer-events-none opacity-90" />
 
-            {/* 4. Konten dengan Durasi Masuk 2000ms - 2200ms */}
             <div className="relative z-10 max-w-7xl mx-auto w-full">
                 <div className={`flex flex-col lg:items-center gap-8 sm:gap-12 lg:gap-20 ${
                     isEven ? 'lg:flex-row-reverse' : 'lg:flex-row'
                 }`}>
                     
-                    {/* ANIMASI FOTO: Durasi 2000ms, Meluncur Jauh */}
                     <div 
                         className={`w-full lg:w-1/2 flex justify-center transition-all duration-[2000ms] ease-[cubic-bezier(0.12,1,0.2,1)] ${
                             isVisible 
@@ -119,7 +112,6 @@ function AnimatedHseSection({ program, isEven }) {
                         }`}
                     >
                         <div className="relative w-full max-w-[500px] p-3 sm:p-8">
-                            {/* Garis Aksen Kuning Di Luar Foto */}
                             <svg 
                                 className={`absolute -top-1 -bottom-1 ${isEven ? '-right-1 -left-3' : '-left-1 -right-3'} h-[calc(100%+8px)] w-[calc(100%+16px)] pointer-events-none transition-transform duration-1000 ease-in-out ${
                                     isVisible ? 'scale-100 opacity-100' : 'scale-90 opacity-0'
@@ -138,7 +130,6 @@ function AnimatedHseSection({ program, isEven }) {
                                 />
                             </svg>
 
-                            {/* Kotak Foto Utama */}
                             <div className="relative rounded-xl sm:rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-slate-200 group z-10">
                                 <img 
                                     src={program.image} 
@@ -149,7 +140,6 @@ function AnimatedHseSection({ program, isEven }) {
                         </div>
                     </div>
 
-                    {/* ANIMASI TEKS: Durasi 2200ms, Naik Perlahan */}
                     <div 
                         className={`w-full lg:w-1/2 flex flex-col justify-center transition-all duration-[2200ms] delay-200 ease-[cubic-bezier(0.12,1,0.2,1)] ${
                             isVisible 
@@ -172,39 +162,26 @@ function AnimatedHseSection({ program, isEven }) {
     );
 }
 
-// 3. KOMPONEN GALLERY BERJALAN OTOMATIS (AUTO-SCROLL MENGGUNAKAN JAVASCRIPT)
-function HseGallerySection() {
+// 3. KOMPONEN GALLERY BERJALAN OTOMATIS (MENYESUAIKAN JUMLAH DATA DARI DATABASE)
+function HseGallerySection({ hseGalleries = [] }) {
     const galleryScrollRef = useRef(null);
-    const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedMedia, setSelectedMedia] = useState(null);
 
-    // 6 Foto Galeri Asli yang diduplikasi agar pergerakan looping tanpa henti dan mulus
-    const galleryImages = [
-        "/images/galleryhse1.jpeg",
-        "/images/galleryhse2.jpeg",
-        "/images/galleryhse3.jpeg",
-        "/images/galleryhse4.jpeg",
-        "/images/galleryhse5.jpeg",
-        "/images/galleryhse6.jpeg",
-        "/images/galleryhse1.jpeg",
-        "/images/galleryhse2.jpeg",
-        "/images/galleryhse3.jpeg",
-        "/images/galleryhse4.jpeg",
-        "/images/galleryhse5.jpeg",
-        "/images/galleryhse6.jpeg"
-    ];
+    // Jika data kurang dari 4, tampilkan apa adanya tanpa duplikasi berlebih agar tidak numpuk
+    const duplicatedGalleries = hseGalleries.length > 0 && hseGalleries.length < 4 
+        ? hseGalleries 
+        : [...hseGalleries, ...hseGalleries];
 
-    // Efek Auto-Scroll Berjalan Terus Secara Otomatis
     useEffect(() => {
         const scrollContainer = galleryScrollRef.current;
-        if (!scrollContainer) return;
+        if (!scrollContainer || hseGalleries.length === 0) return;
 
         let animationFrameId;
-        const scrollSpeed = 0.8; // Kecepatan geser otomatis
+        const scrollSpeed = 0.6;
 
         const autoScroll = () => {
             if (scrollContainer) {
                 scrollContainer.scrollLeft += scrollSpeed;
-                // Jika sudah mencapai setengah (titik akhir set pertama), reset ke awal secara instan
                 if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth / 2) {
                     scrollContainer.scrollLeft = 0;
                 }
@@ -214,7 +191,6 @@ function HseGallerySection() {
 
         animationFrameId = requestAnimationFrame(autoScroll);
 
-        // Berhenti sejenak saat kursor diarahkan ke galeri
         const handleMouseEnter = () => cancelAnimationFrame(animationFrameId);
         const handleMouseLeave = () => {
             animationFrameId = requestAnimationFrame(autoScroll);
@@ -230,13 +206,16 @@ function HseGallerySection() {
                 scrollContainer.removeEventListener('mouseleave', handleMouseLeave);
             }
         };
-    }, []);
+    }, [hseGalleries]);
+
+    if (hseGalleries.length === 0) {
+        return null; 
+    }
 
     return (
         <section className="relative w-full bg-white py-12 sm:py-20 px-4 sm:px-12 lg:px-16 border-t border-slate-200 overflow-hidden">
             <div className="max-w-7xl mx-auto w-full">
                 
-                {/* Header Galeri Tanpa Tombol Navigasi */}
                 <div className="mb-6 sm:mb-8">
                     <span className="text-[10px] sm:text-xs font-black tracking-widest text-[#0284c7] uppercase bg-sky-50 px-2.5 sm:px-3 py-1 rounded-none border-l-4 border-[#0284c7] inline-block mb-1 sm:mb-2">
                         Dokumentasi
@@ -246,39 +225,50 @@ function HseGallerySection() {
                     </h2>
                 </div>
 
-                {/* Baris Foto Berjalan Otomatis dengan JS */}
                 <div 
                     ref={galleryScrollRef}
                     className="flex overflow-x-hidden gap-4 sm:gap-6 pb-4 select-none cursor-grab active:cursor-grabbing"
                 >
-                    {galleryImages.map((imgSrc, idx) => (
-                        <div 
-                            key={idx}
-                            onClick={() => setSelectedImage(imgSrc)}
-                            className="flex-shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] snap-start group cursor-pointer"
-                        >
-                            <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden rounded-none border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300">
-                                <img 
-                                    src={imgSrc} 
-                                    alt={`Dokumentasi HSE ${idx + 1}`} 
-                                    className="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
-                                />
-                                <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ffc107] transition-colors duration-300 pointer-events-none rounded-none" />
+                    {duplicatedGalleries.map((item, idx) => {
+                        const isVid = item.media_type?.toLowerCase().includes('video') || item.file_path?.endsWith('.mp4');
+                        const filePath = item.file_path ? (item.file_path.startsWith('http') ? item.file_path : `/${item.file_path}`) : '';
+
+                        return (
+                            <div 
+                                key={idx}
+                                onClick={() => setSelectedMedia(item)}
+                                className="flex-shrink-0 w-[280px] sm:w-[360px] lg:w-[400px] snap-start group cursor-pointer"
+                            >
+                                <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden rounded-none border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300">
+                                    {isVid ? (
+                                        <video src={filePath} className="w-full h-full object-cover pointer-events-none" />
+                                    ) : (
+                                        <img 
+                                            src={filePath || '/images/placeholder.jpg'} 
+                                            alt="Dokumentasi HSE" 
+                                            className="w-full h-full object-cover rounded-none transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
+                                        />
+                                    )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                        <p className="text-white text-xs sm:text-sm font-bold truncate">{item.category}</p>
+                                    </div>
+                                    <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#ffc107] transition-colors duration-300 pointer-events-none rounded-none" />
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
 
             </div>
 
-            {/* MODAL LIGHTBOX FULL LAYAR SAAT FOTO DIKLIK */}
-            {selectedImage && (
+            {/* MODAL LIGHTBOX FULL LAYAR */}
+            {selectedMedia && (
                 <div 
                     className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
-                    onClick={() => setSelectedImage(null)}
+                    onClick={() => setSelectedMedia(null)}
                 >
                     <button 
-                        onClick={() => setSelectedImage(null)}
+                        onClick={() => setSelectedMedia(null)}
                         aria-label="Tutup Tampilan Penuh"
                         className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-[#ffc107] bg-white/10 hover:bg-white/20 w-10 h-10 sm:w-12 sm:h-12 rounded-none flex items-center justify-center transition-all duration-200 border border-white/20 cursor-pointer z-50"
                     >
@@ -288,14 +278,22 @@ function HseGallerySection() {
                     </button>
 
                     <div 
-                        className="relative max-w-6xl max-h-[90vh] flex items-center justify-center rounded-none shadow-2xl overflow-hidden border-2 border-white/20"
+                        className="relative max-w-6xl max-h-[90vh] flex flex-col items-center justify-center rounded-none shadow-2xl overflow-hidden border-2 border-white/20 bg-black p-4"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <img 
-                            src={selectedImage} 
-                            alt="Full View" 
-                            className="max-w-full max-h-[90vh] object-contain rounded-none select-none"
-                        />
+                        {selectedMedia.media_type?.toLowerCase().includes('video') || selectedMedia.file_path?.endsWith('.mp4') ? (
+                            <video src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} className="max-w-full max-h-[80vh] object-contain" controls autoPlay />
+                        ) : (
+                            <img 
+                                src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} 
+                                alt={selectedMedia.category} 
+                                className="max-w-full max-h-[80vh] object-contain rounded-none select-none"
+                            />
+                        )}
+                        <h3 className="text-white text-sm sm:text-base font-bold mt-4 text-center">{selectedMedia.category}</h3>
+                        {selectedMedia.description && (
+                            <p className="text-slate-300 text-xs sm:text-sm mt-1 text-center max-w-xl">{selectedMedia.description}</p>
+                        )}
                     </div>
                 </div>
             )}
@@ -303,7 +301,7 @@ function HseGallerySection() {
     );
 }
 
-export default function Hse() {
+export default function Hse({ hseGalleries = [] }) {
     const hsePrograms = [
         {
             heading: "General Safety Talk (GST): Membangun Budaya K3 Secara Berkelanjutan",
@@ -374,8 +372,8 @@ export default function Hse() {
                 ))}
             </div>
 
-            {/* SECTION GALLERY BERJALAN OTOMATIS TANPA TOMBOL */}
-            <HseGallerySection />
+            {/* SECTION GALLERY */}
+            <HseGallerySection hseGalleries={hseGalleries} />
 
             <Footer />
         </div>

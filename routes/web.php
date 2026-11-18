@@ -19,6 +19,7 @@ use App\Models\Customer;
 use App\Models\JobVacancy;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\HseGallery;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\JobApplicationController;
@@ -135,8 +136,11 @@ Route::get('/esg', function () {
     return Inertia::render('About/Esg');
 });
 
+// Rute Publik HSE
 Route::get('/hse', function () {
-    return Inertia::render('About/Hse');
+    return Inertia::render('About/Hse', [
+        'hseGalleries' => HseGallery::latest()->get(),
+    ]);
 });
 
 Route::get('/about', function () {
@@ -207,6 +211,7 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\MediaGalleryController;
 use App\Http\Controllers\Admin\JobVacancyController;
 use App\Http\Controllers\Admin\CatalogController;
+use App\Http\Controllers\Admin\HseController;
 
 Route::get('/admin', [DashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth']);
 
@@ -226,12 +231,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
 
     Route::resource('milestones', MilestoneController::class);
     
-    // Rute endpoint untuk Company History
     Route::post('/company-histories', [CompanyHistoryController::class, 'store'])->name('company-histories.store');
     Route::put('/company-histories/{companyHistory}', [CompanyHistoryController::class, 'update'])->name('company-histories.update');
     Route::delete('/company-histories/{companyHistory}', [CompanyHistoryController::class, 'destroy'])->name('company-histories.destroy');
 
-    // Rute Resource Team Members
     Route::resource('team-members', TeamMemberController::class);
     
     Route::resource('customers', CustomerController::class);
@@ -245,8 +248,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 
     Route::post('/media', [MediaGalleryController::class, 'store'])->name('media.store');
-    Route::put('/media/{media}', [MediaGalleryController::class, 'update'])->name('media.update'); // 👈 Rute Edit Media Gallery
+    Route::put('/media/{media}', [MediaGalleryController::class, 'update'])->name('media.update');
     Route::delete('/media/{media}', [MediaGalleryController::class, 'destroy'])->name('media.destroy');
+
+    // Rute CRUD Admin Galeri HSE (Diberikan nama rute secara eksplisit)
+    Route::post('/hse-galleries', [HseController::class, 'store'])->name('hse-galleries.store');
+    Route::put('/hse-galleries/{id}', [HseController::class, 'update'])->name('hse-galleries.update');
+    Route::delete('/hse-galleries/{id}', [HseController::class, 'destroy'])->name('hse-galleries.destroy');
 
     Route::post('/job-vacancies', [JobVacancyController::class, 'store'])->name('job-vacancies.store');
     Route::put('/job-vacancies/{jobVacancy}', [JobVacancyController::class, 'update'])->name('job-vacancies.update');
@@ -255,9 +263,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::post('/catalogs/update', [CatalogController::class, 'update'])->name('catalogs.update');
     Route::delete('/catalogs/delete', [CatalogController::class, 'destroy'])->name('catalogs.destroy');
 
-    // Rute Spare Parts
     Route::post('/spare-parts', [AdminSparePartController::class, 'store'])->name('spare-parts.store');
-    Route::put('/spare-parts/{sparePart}', [AdminSparePartController::class, 'update'])->name('spare-parts.update'); // 👈 Rute Edit Spare Parts
+    Route::put('/spare-parts/{sparePart}', [AdminSparePartController::class, 'update'])->name('spare-parts.update');
     Route::post('/spare-parts/catalog-config', [AdminSparePartController::class, 'storeCatalogConfig'])->name('spare-parts.catalog-config');
     Route::delete('/spare-parts/catalog-config/{assemblyName}', [AdminSparePartController::class, 'destroyCatalogConfig'])->name('spare-parts.catalog-config.destroy');
     Route::delete('/spare-parts/{sparePart}', [AdminSparePartController::class, 'destroy'])->name('spare-parts.destroy');

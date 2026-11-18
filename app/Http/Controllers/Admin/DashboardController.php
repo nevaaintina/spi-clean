@@ -22,6 +22,7 @@ use App\Models\JobVacancy;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\CompanyHistory;
+use App\Models\HseGallery; // <-- TAMBAHKAN MODEL HSE GALLERY DI SINI
 
 class DashboardController extends Controller
 {
@@ -43,11 +44,12 @@ class DashboardController extends Controller
             'activePoster'          => Poster::where('is_active', true)->latest()->first(),
             'posters'               => Poster::latest()->get(),
             'milestones'            => Milestone::latest()->get(),
-            'companyHistories'      => CompanyHistory::orderBy('year', 'asc')->get(), // Diubah dari 'histories' menjadi 'companyHistories'[cite: 11]
+            'companyHistories'      => CompanyHistory::orderBy('year', 'asc')->get(),
             'teamMembers'           => TeamMember::all(),
             'customers'             => Customer::all(),
             'jobVacancies'          => JobVacancy::latest()->get(),
             'services'              => Service::latest()->get(),
+            'hseGalleries'          => HseGallery::latest()->get(), // <-- TAMBAHKAN PROP INI AGAR TERKIRIM KE REACT
             
             // Menyediakan data katalog PDF utama secara terpisah untuk Produk dan Spare Part
             'productCatalogPdf'     => $productCatalog ? $productCatalog->value : null,
