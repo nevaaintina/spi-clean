@@ -294,11 +294,11 @@ export default function Index({ companyHistories = [], milestones = [], manageme
       <Head title="About Us - PT Servistama Pro Indonesia" />
       <Navbar />
 
-      {/* ============================== HERO (1 LAYAR FULL) ============================== */}
+     {/* ============================== HERO (1 LAYAR FULL) ============================== */}
       <section
         className="relative flex h-screen min-h-[550px] w-full items-center overflow-hidden"
         style={{  
-          backgroundImage: `linear-gradient(180deg, rgba(7,27,56,0.25) 0%, rgba(7,27,56,0.45) 50%, rgba(7,27,56,0.30) 100%), url('/images/about-hero.png')`,
+          backgroundImage: `linear-gradient(90deg, rgba(11,34,65,0.48) 0%, rgba(11,34,65,0.22) 55%, rgba(11,34,65,0.05) 100%), url('/images/about-hero.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center 40%",
           backgroundRepeat: "no-repeat",
@@ -308,23 +308,25 @@ export default function Index({ companyHistories = [], milestones = [], manageme
           <div className="flex flex-col justify-center max-w-2xl">
             
             <span 
-              className={`mb-2 sm:mb-4 inline-block w-fit text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107] transition-all duration-[1800ms] ease-[cubic-bezier(0.12,1,0.2,1)] ${
+              className={`mb-2 sm:mb-4 inline-flex items-center gap-3 w-fit text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107] drop-shadow-xs transition-all duration-[1800ms] ease-[cubic-bezier(0.12,1,0.2,1)] ${
                 isHeroLoaded ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
               }`}
             >
+              <span className="h-[1.5px] w-8 bg-[#FFC107]"></span>
               About Us
             </span>
 
             <h1 
-              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white transition-all duration-[1900ms] delay-300 ease-[cubic-bezier(0.12,1,0.2,1)] ${
+              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-[1.15] text-white drop-shadow-sm transition-all duration-[1900ms] delay-300 ease-[cubic-bezier(0.12,1,0.2,1)] ${
                 isHeroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
-              Building Trust Through Professional Heavy Equipment Services
+              Building Trust Through{" "}
+              <span className="text-[#FFC107]">Professional Heavy Equipment Services</span>
             </h1>
 
             <p 
-              className={`mt-3 sm:mt-5 text-xs sm:text-sm md:text-base leading-relaxed text-white/95 transition-all duration-[2000ms] delay-500 ease-[cubic-bezier(0.12,1,0.2,1)] ${
+              className={`mt-3 sm:mt-5 text-xs sm:text-sm md:text-base leading-relaxed text-white/95 font-normal drop-shadow-xs transition-all duration-[2000ms] delay-500 ease-[cubic-bezier(0.12,1,0.2,1)] ${
                 isHeroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
@@ -345,7 +347,7 @@ export default function Index({ companyHistories = [], milestones = [], manageme
               </a> 
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 rounded-md border border-white/40 px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+                className="group inline-flex items-center gap-2 rounded-md border border-white/60 bg-white/10 backdrop-blur-xs px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:border-white hover:bg-white/20"
               >
                 Our Services
                 <IconArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-500 group-hover:translate-x-1" />
@@ -454,37 +456,102 @@ export default function Index({ companyHistories = [], milestones = [], manageme
         </div>
       </section>
 
-      {/* ============================== COMPANY HISTORY ============================== */}
-      <section className="bg-white py-12 sm:pt-8 sm:pb-16 md:pt-10 md:pb-20 overflow-hidden">
+  {/* ============================== COMPANY HISTORY ============================== */}
+      <section className="relative bg-gradient-to-b from-[#F8FAFC] via-white to-[#F1F5F9]/60 py-14 sm:py-20 md:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="up">
-            <span className="mb-3 sm:mb-4 inline-block text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107]">
+            <span className="mb-3 sm:mb-4 inline-flex items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107]">
+              <span className="h-[2px] w-8 bg-[#FFC107]" />
               Company History
             </span>
           </Reveal>
 
-          <div className="relative mt-3 sm:mt-4">
-            <div className="absolute left-0 right-0 top-6 hidden h-0.5 bg-[#E2E8F0] sm:block" />
+          <div className="relative mt-8 sm:mt-12">
+            {/* Garis Timeline Utama di Bagian Bawah (Desktop) */}
+            <div className="absolute left-0 right-0 bottom-5 hidden h-1.5 rounded-full bg-[#0F2B5C] lg:block" />
 
-            <div className="grid grid-cols-1 gap-y-8 sm:gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-x-5 lg:items-end">
               {companyHistories.length === 0 ? (
-                <p className="text-center text-slate-400 text-xs col-span-full py-6">Belum ada data company history.</p>
+                <p className="text-center text-slate-400 text-xs col-span-full py-6">
+                  Belum ada data company history.
+                </p>
               ) : (
-                companyHistories.map((item, i) => (
-                  <Reveal key={item.id || i} delay={i * 220} direction="up">
-                    <div className="group relative flex cursor-pointer flex-col items-center text-center px-2">
-                      <div className="z-10 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#0F2B5C] text-[11px] sm:text-xs font-extrabold text-white shadow-md transition-all duration-700 group-hover:scale-110 group-hover:bg-[#FFC107] group-hover:text-[#0B1220] group-hover:shadow-lg group-hover:shadow-[#FFC107]/45 shrink-0">
-                        {item.year ? String(item.year).slice(-2) : ""}
+                companyHistories.map((item, i) => {
+                  // Variasi ketinggian tiang vertikal berselang-seling seperti referensi
+                  const poleHeights = [
+                    "lg:h-16",
+                    "lg:h-32",
+                    "lg:h-12",
+                    "lg:h-28",
+                    "lg:h-20",
+                  ];
+                  const poleHeightClass = poleHeights[i % poleHeights.length];
+                  const imgSrc = item.image_path || item.image || item.photo || item.thumbnail;
+
+                  return (
+                    <Reveal key={item.id || i} delay={i * 200} direction="up">
+                      <div className="group relative flex cursor-pointer flex-col items-start lg:items-center">
+                        {/* Konten Tahun, Foto, & Deskripsi */}
+                        <div className="w-full rounded-xl border border-[#E2E8F0]/90 bg-white/95 p-4 shadow-xs transition-all duration-500 group-hover:-translate-y-1.5 group-hover:border-[#FFC107] group-hover:shadow-xl group-hover:shadow-[#0F2B5C]/10">
+                          {/* Tahun Besar & Tebal */}
+                          <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F2B5C] transition-colors duration-500 group-hover:text-[#E5A900]">
+                            {item.year}
+                          </h3>
+
+                          {/* Garis Aksen Pendek */}
+                          <div className="mt-1.5 mb-3 h-1 w-8 rounded-full bg-[#FFC107] transition-all duration-500 group-hover:w-14" />
+
+                          {/* Slot Foto (Otomatis menampilkan gambar dari admin atau placeholder sementara) */}
+                          <div className="mb-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+                            {imgSrc ? (
+                              <img
+                                src={imgSrc.startsWith("http") || imgSrc.startsWith("/") ? imgSrc : `/${imgSrc}`}
+                                alt={String(item.year || "Company History")}
+                                className="h-24 sm:h-28 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                              />
+                            ) : (
+                              <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F2B5C]/5 to-[#FFC107]/10 text-[#64748B]">
+                                <svg
+                                  className="h-6 w-6 text-[#0F2B5C]/30 mb-1"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                  strokeWidth={1.5}
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+                                  />
+                                </svg>
+                                <span className="text-[10px] font-semibold tracking-wide text-[#0F2B5C]/45">
+                                  Milestone {item.year}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Teks Deskripsi / Title */}
+                          <p className="text-[11px] sm:text-xs text-[#64748B] transition-colors duration-500 group-hover:text-[#0F2B5C] whitespace-pre-line leading-relaxed break-words">
+                            {item.title || item.description}
+                          </p>
+                        </div>
+
+                        {/* Tiang Vertikal Penghubung ke Garis Timeline */}
+                        <div
+                          className={`hidden lg:block w-[2px] ${poleHeightClass} bg-[#0F2B5C] transition-colors duration-500 group-hover:bg-[#FFC107]`}
+                        />
+
+                        {/* Titik Pin / Ring Target di Atas Garis Timeline */}
+                        <div className="hidden lg:flex relative z-10 h-10 w-10 items-center justify-center rounded-full border-2 border-[#0F2B5C] bg-white shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:border-[#FFC107] group-hover:bg-[#FFC107]/15">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F2B5C] text-[10px] font-extrabold text-white transition-colors duration-500 group-hover:bg-[#FFC107] group-hover:text-[#0B1220]">
+                            {item.year ? String(item.year).slice(-2) : ""}
+                          </span>
+                        </div>
                       </div>
-                      <p className="mt-2 sm:mt-3 text-xs sm:text-sm font-extrabold text-[#0F2B5C] transition-colors duration-500 group-hover:text-[#FFC107]">
-                        {item.year}
-                      </p>
-                      <p className="mt-3 sm:mt-4 text-[11px] sm:text-xs text-[#64748B] transition-colors duration-500 group-hover:text-[#0F2B5C] whitespace-pre-line leading-relaxed break-words w-full max-w-[150px] mx-auto">
-                        {item.title || item.description}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))
+                    </Reveal>
+                  );
+                })
               )}
             </div>
           </div>
@@ -558,88 +625,127 @@ export default function Index({ companyHistories = [], milestones = [], manageme
 
           {/* ================= STRUKTUR ORGANISASI ================= */}
           <Reveal direction="scale">
-            <section className="w-full overflow-hidden bg-white py-10 sm:py-16 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm mb-12 sm:mb-16">
-              <div className="w-full overflow-x-auto overflow-y-hidden">
-                <div className="relative mx-auto min-w-[1380px] w-[1380px] h-[370px] bg-white">
+            <section className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white py-10 sm:py-14 shadow-sm mb-12 sm:mb-16">
+              {/* Garis Aksen Tipis di Paling Atas (Warna Navy SPI) */}
+              <div className="absolute inset-x-0 top-0 h-1 bg-[#0F2B5C]" />
 
-                  <div className="absolute top-[0px] left-0 w-full text-center text-[11px] font-medium tracking-[0.12em] text-[#0F2B5C]">
-                    Organization Structure
+              <div className="w-full overflow-x-auto lg:overflow-hidden px-2 sm:px-4">
+                {/* Wrapper tinggi disesuaikan dengan skala yang diperbesar agar utuh & tidak terpotong */}
+                <div className="mx-auto w-[1380px] lg:w-full lg:h-[265px] xl:h-[300px] 2xl:h-[325px] flex lg:justify-center">
+                  <div className="relative w-[1380px] min-w-[1380px] h-[310px] lg:origin-top lg:scale-[0.76] xl:scale-[0.88] 2xl:scale-[0.98]">
+                    {/* Label & Judul */}
+                    <div className="absolute top-[0px] left-0 flex w-full justify-center">
+                      <span className="inline-flex items-center rounded-full bg-[#0F2B5C]/5 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0F2B5C]">
+                        Organization Structure
+                      </span>
+                    </div>
+
+                    <h2 className="absolute top-[30px] left-0 w-full text-center text-[19px] font-extrabold tracking-wide text-[#0F2B5C]">
+                      STRUKTUR ORGANISASI PT SERVISTAMA PRO INDONESIA
+                    </h2>
+
+                    {/* Garis Penghubung Utama */}
+                    <div className="absolute left-[700px] top-[102px] h-[14px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[295px] top-[115px] h-[1.5px] w-[946px] bg-[#0F2B5C]/40" />
+
+                    {/* Garis Vertikal Turun dari Garis Utama */}
+                    <div className="absolute left-[295px] top-[115px] h-[13px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[700px] top-[115px] h-[13px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[943px] top-[115px] h-[13px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[1104px] top-[115px] h-[68px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[1241px] top-[115px] h-[68px] w-[1.5px] bg-[#0F2B5C]/40" />
+
+                    {/* Garis Cabang COO */}
+                    <div className="absolute left-[295px] top-[161px] h-[12px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[106px] top-[173px] h-[1.5px] w-[342px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[106px] top-[173px] h-[10px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[295px] top-[173px] h-[10px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[448px] top-[173px] h-[10px] w-[1.5px] bg-[#0F2B5C]/40" />
+
+                    {/* Garis Cabang CHRO */}
+                    <div className="absolute left-[700px] top-[161px] h-[12px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[621px] top-[173px] h-[1.5px] w-[144px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[621px] top-[173px] h-[10px] w-[1.5px] bg-[#0F2B5C]/40" />
+                    <div className="absolute left-[765px] top-[173px] h-[63px] w-[1.5px] bg-[#0F2B5C]/40" />
+
+                    {/* Garis Cabang CFO */}
+                    <div className="absolute left-[943px] top-[161px] h-[22px] w-[1.5px] bg-[#0F2B5C]/40" />
+
+                    {/* LEVEL 1: CEO (Navy SPI + Teks Putih Tanpa Garis Kuning) */}
+                    <OrganizationCard className="left-[621px] top-[63px] w-[158px] h-[39px] !bg-[#0F2B5C] !border !border-[#0F2B5C] !shadow-md [&_*]:!text-white [&_*]:!font-extrabold">
+                      <span className="text-white font-extrabold">
+                        Chief Executive Officer
+                      </span>
+                    </OrganizationCard>
+
+                    {/* LEVEL 2: C-LEVEL (Navy SPI + Teks Putih Tanpa Garis Kuning) */}
+                    <OrganizationCard className="left-[201.5px] top-[128px] w-[187px] h-[33px] !bg-[#0F2B5C] !border !border-[#0F2B5C] !shadow-sm [&_*]:!text-white [&_*]:!font-bold">
+                      <span className="text-white font-bold">
+                        Chief Operational Officer
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[621px] top-[128px] w-[158px] h-[33px] !bg-[#0F2B5C] !border !border-[#0F2B5C] !shadow-sm [&_*]:!text-white [&_*]:!font-bold">
+                      <span className="text-white font-bold leading-tight">
+                        Chief Human Resources <br /> Officer
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[880px] top-[128px] w-[125px] h-[33px] !bg-[#0F2B5C] !border !border-[#0F2B5C] !shadow-sm [&_*]:!text-white [&_*]:!font-bold">
+                      <span className="text-white font-bold">
+                        Chief Finance Officer
+                      </span>
+                    </OrganizationCard>
+
+                    {/* LEVEL 3: MANAGER & OFFICER (Putih Bersih + Strip Atas Navy & Teks Navy) */}
+                    <OrganizationCard className="left-[43px] top-[183px] w-[126px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold">
+                        Operasional Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[233px] top-[183px] w-[124px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold leading-tight">
+                        Technical Service <br /> Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[397px] top-[183px] w-[101px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold leading-tight">
+                        Quality Control <br /> Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[560px] top-[183px] w-[123px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold">
+                        HRGA Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[717px] top-[236px] w-[96px] h-[31px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/30 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-bold">
+                      <span className="text-[#0F2B5C] font-bold">
+                        Sr HSE Officer
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[880px] top-[183px] w-[125px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold">
+                        Finance Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[1041px] top-[183px] w-[126px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold">
+                        WH & Logistic Manager
+                      </span>
+                    </OrganizationCard>
+
+                    <OrganizationCard className="left-[1178px] top-[183px] w-[126px] h-[42px] !bg-[#F8FAFC] !border !border-[#0F2B5C]/25 !border-t-[3px] !border-t-[#0F2B5C] !shadow-xs hover:!bg-[#0F2B5C] hover:[&_*]:!text-white transition-all duration-300 [&_*]:!text-[#0F2B5C] [&_*]:!font-semibold">
+                      <span className="text-[#0F2B5C] font-semibold leading-tight">
+                        Part & Key Account <br /> Manager
+                      </span>
+                    </OrganizationCard>
                   </div>
-
-                  <h2 className="absolute top-[20px] left-0 w-full text-center text-[17px] font-semibold text-[#111827]">
-                    STRUKTUR ORGANISASI PT SERVISTAMA PRO INDONESIA
-                  </h2>
-
-                  <div className="absolute left-[700px] top-[90px] h-[12px] w-px bg-[#111827]" />
-                  <div className="absolute left-[295px] top-[101px] h-px w-[946px] bg-[#111827]" />
-
-                  <div className="absolute left-[295px] top-[101px] h-[13px] w-px bg-[#111827]" />
-                  <div className="absolute left-[700px] top-[101px] h-[13px] w-px bg-[#111827]" />
-                  <div className="absolute left-[943px] top-[101px] h-[13px] w-px bg-[#111827]" />
-                  <div className="absolute left-[1104px] top-[101px] h-[68px] w-px bg-[#111827]" />
-                  <div className="absolute left-[1241px] top-[101px] h-[68px] w-px bg-[#111827]" />
-
-                  <div className="absolute left-[295px] top-[147px] h-[12px] w-px bg-[#111827]" />
-                  <div className="absolute left-[106px] top-[159px] h-px w-[342px] bg-[#111827]" />
-                  <div className="absolute left-[106px] top-[159px] h-[10px] w-px bg-[#111827]" />
-                  <div className="absolute left-[295px] top-[159px] h-[10px] w-px bg-[#111827]" />
-                  <div className="absolute left-[448px] top-[159px] h-[10px] w-px bg-[#111827]" />
-
-                  <div className="absolute left-[700px] top-[147px] h-[12px] w-px bg-[#111827]" />
-                  <div className="absolute left-[621px] top-[159px] h-px w-[144px] bg-[#111827]" />
-                  <div className="absolute left-[621px] top-[159px] h-[10px] w-px bg-[#111827]" />
-                  <div className="absolute left-[765px] top-[159px] h-[63px] w-px bg-[#111827]" />
-
-                  <div className="absolute left-[943px] top-[147px] h-[22px] w-px bg-[#111827]" />
-
-                  <OrganizationCard className="left-[621px] top-[51px] w-[158px] h-[39px]">
-                    Chief Executive Officer
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[201.5px] top-[114px] w-[187px] h-[33px]">
-                    Chief Operational Officer
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[621px] top-[114px] w-[158px] h-[33px]">
-                    Chief Human Resources <br /> Officer
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[880px] top-[114px] w-[125px] h-[33px]">
-                    Chief Finance Officer
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[43px] top-[169px] w-[126px] h-[42px]">
-                    Operasional Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[233px] top-[169px] w-[124px] h-[42px]">
-                    Technical Service <br /> Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[397px] top-[169px] w-[101px] h-[42px]">
-                    Quality Control <br /> Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[560px] top-[169px] w-[123px] h-[42px]">
-                    HRGA Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[717px] top-[222px] w-[96px] h-[31px]">
-                    Sr HSE Officer
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[880px] top-[169px] w-[125px] h-[42px]">
-                    Finance Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[1041px] top-[169px] w-[126px] h-[42px]">
-                    WH & Logistic Manager
-                  </OrganizationCard>
-
-                  <OrganizationCard className="left-[1178px] top-[169px] w-[126px] h-[42px]">
-                    Part & Key Account <br /> Manager
-                  </OrganizationCard>
-
                 </div>
               </div>
             </section>

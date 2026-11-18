@@ -59,7 +59,7 @@ const createCustomIcon = (client, isActive) => {
 };
 
 export default function OurCustomers({ customers = [] }) {
-  // Koordinat dasar pusat wilayah (lengkap dengan South Sumatera)
+  // Koordinat dasar pusat wilayah (lengkap dengan South Sumatera & Bengkulu)
   const baseRegions = {
     "Central Kalimantan": [-1.6815, 113.3824],
     "East & North Kalimantan": [0.5387, 116.4194],
@@ -67,6 +67,7 @@ export default function OurCustomers({ customers = [] }) {
     "South-East Sulawesi": [-4.1449, 122.1746],
     "South Kalimantan": [-2.5920, 115.2692],
     "South Sumatera": [-3.3194, 104.9142],
+    "Bengkulu": [-3.7928, 102.2608],
   };
 
   // Helper cerdas untuk mengekstrak koordinat lat/lng dari Link Google Maps jika admin menginput URL maps
@@ -332,7 +333,7 @@ export default function OurCustomers({ customers = [] }) {
       </div>
 
       {/* Region Selector Tabs */}
-      <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5 border-b border-slate-200 pb-4 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5 border-b border-slate-200 pb-4 sm:grid-cols-3 lg:grid-cols-7">
         {regionsList.map((reg) => {
           const isActive = activeRegion === reg;
           const count = formattedClients.filter(c => c.region.trim().toLowerCase() === reg.trim().toLowerCase()).length;
@@ -344,7 +345,7 @@ export default function OurCustomers({ customers = [] }) {
                 setSelectedClientId(null);
                 setMapTarget({ coords: baseRegions[reg], zoom: 6 });
               }}
-              className={`flex w-full items-center justify-between gap-1 rounded-lg sm:rounded-xl px-2.5 py-2 sm:px-4 sm:py-3 text-[10px] sm:text-xs font-extrabold transition-all duration-200 cursor-pointer ${
+              className={`flex w-full items-center justify-between gap-1 rounded-lg sm:rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-3 text-[10px] sm:text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                 isActive
                   ? "bg-[#0F2B5C] text-[#FFC107] shadow-lg scale-[1.02]"
                   : "bg-slate-100 text-[#64748B] hover:bg-slate-200 hover:text-[#0F2B5C]"

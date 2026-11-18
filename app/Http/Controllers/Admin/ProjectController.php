@@ -14,14 +14,20 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validasi input dari form admin
+        // 1. Validasi input dari form admin (title, location, year, description opsional; image wajib)
         $validated = $request->validate([
-            'title'       => 'required|string|max:255',
-            'location'    => 'required|string|max:255',
-            'year'        => 'required|string|max:10',
+            'title'       => 'nullable|string|max:255',
+            'location'    => 'nullable|string|max:255',
+            'year'        => 'nullable|string|max:10',
             'image'       => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description' => 'nullable|string',
         ]);
+
+        // Ubah nilai null menjadi string kosong agar kompatibel dengan kolom database yang NOT NULL
+        $validated['title']       = $validated['title'] ?? '';
+        $validated['location']    = $validated['location'] ?? '';
+        $validated['year']        = $validated['year'] ?? '';
+        $validated['description'] = $validated['description'] ?? '';
 
         // 2. Proses upload file fisik ke folder public/images/projects
         if ($request->hasFile('image')) {
@@ -55,14 +61,20 @@ class ProjectController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // 1. Validasi input (image dibuat nullable saat update)
+        // 1. Validasi input (semua opsional saat update)
         $validated = $request->validate([
-            'title'       => 'required|string|max:255',
-            'location'    => 'required|string|max:255',
-            'year'        => 'required|string|max:10',
+            'title'       => 'nullable|string|max:255',
+            'location'    => 'nullable|string|max:255',
+            'year'        => 'nullable|string|max:10',
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description' => 'nullable|string',
         ]);
+
+        // Ubah nilai null menjadi string kosong agar tidak ditolak database
+        $validated['title']       = $validated['title'] ?? '';
+        $validated['location']    = $validated['location'] ?? '';
+        $validated['year']        = $validated['year'] ?? '';
+        $validated['description'] = $validated['description'] ?? '';
 
         $project = Project::findOrFail($id);
 

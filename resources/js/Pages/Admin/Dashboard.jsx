@@ -122,12 +122,14 @@ export default function AdminDashboard({
     remove_image: false,
   });
 
-  // STATE UNTUK MODAL EDIT COMPANY HISTORY
+// STATE UNTUK MODAL EDIT COMPANY HISTORY
   const [editingHistory, setEditingHistory] = useState(null);
   const editHistoryForm = useForm({
     year: "",
     title: "",
     description: "",
+    image: null,
+    remove_image: false,
   });
 
   // STATE UNTUK MODAL EDIT CUSTOMER
@@ -229,6 +231,7 @@ export default function AdminDashboard({
     year: "",
     title: "",
     description: "",
+    image: null,
   });
 
   const teamForm = useForm({
@@ -674,13 +677,18 @@ export default function AdminDashboard({
     }
   };
 
-  const handleHistorySubmit = (e) => {
+const handleHistorySubmit = (e) => {
     e.preventDefault();
-    router.post("/admin/company-histories", {
-      year: historyForm.data.year,
-      title: historyForm.data.description,
-      description: historyForm.data.description,
-    }, {
+    const formData = new FormData();
+    formData.append("year", historyForm.data.year);
+    formData.append("title", historyForm.data.description);
+    formData.append("description", historyForm.data.description);
+    if (historyForm.data.image) {
+      formData.append("image", historyForm.data.image);
+    }
+
+    router.post("/admin/company-histories", formData, {
+      forceFormData: true,
       preserveState: false,
       onSuccess: () => {
         alert("Company History berhasil ditambahkan!");
@@ -696,6 +704,8 @@ export default function AdminDashboard({
       year: h.year || "",
       title: h.title || h.description || "",
       description: h.description || h.title || "",
+      image: null,
+      remove_image: false,
     });
   };
 
@@ -703,11 +713,19 @@ export default function AdminDashboard({
     e.preventDefault();
     if (!editingHistory) return;
 
-    router.put(`/admin/company-histories/${editingHistory.id}`, {
-      year: editHistoryForm.data.year,
-      title: editHistoryForm.data.description,
-      description: editHistoryForm.data.description,
-    }, {
+    const formData = new FormData();
+    formData.append("_method", "PUT");
+    formData.append("year", editHistoryForm.data.year);
+    formData.append("title", editHistoryForm.data.description);
+    formData.append("description", editHistoryForm.data.description);
+    formData.append("remove_image", editHistoryForm.data.remove_image ? 1 : 0);
+
+    if (editHistoryForm.data.image) {
+      formData.append("image", editHistoryForm.data.image);
+    }
+
+    router.post(`/admin/company-histories/${editingHistory.id}`, formData, {
+      forceFormData: true,
       preserveState: false,
       onSuccess: () => {
         alert("Company History berhasil diperbarui!");
@@ -1635,6 +1653,7 @@ export default function AdminDashboard({
                       <input 
                         type="file" 
                         accept="image/*"
+                        required //
                         onChange={(e) => projectForm.setData("image", e.target.files[0])} 
                         className="w-full h-11 px-4 pt-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-500 cursor-pointer" 
                       />
@@ -1690,9 +1709,13 @@ export default function AdminDashboard({
                 {projects.map((proj) => (
                   <div key={proj.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
                     <div>
-                      <img src={`/${proj.image}`} alt={proj.title} className="w-full h-32 object-cover rounded-xl mb-3 border" />
-                      <h4 className="font-extrabold text-xs text-[#071b38] line-clamp-1">{proj.title}</h4>
-                      <p className="text-[11px] text-slate-500">{proj.location} • {proj.year}</p>
+                      <img src={`/${proj.image}`} alt={proj.title || "Proyek"} className="w-full h-32 object-cover rounded-xl mb-3 border" />
+                      <h4 className="font-extrabold text-xs text-[#071b38] line-clamp-1">
+                        {proj.title || "Tanpa Judul"}
+                      </h4>
+                      <p className="text-[11px] text-slate-500">
+                        {[proj.location, proj.year].filter(Boolean).join(" • ") || "-"}
+                      </p>
                     </div>
                     <div className="flex items-center gap-2 mt-4">
                       <button 
@@ -1937,6 +1960,16 @@ export default function AdminDashboard({
                   />
                 </div>
 
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Foto / Gambar Dokumentasi (Opsional)</label>
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={e => historyForm.setData('image', e.target.files[0])} 
+                    className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
+                  />
+                </div>
+
                 <button 
                   type="submit" 
                   disabled={historyForm.processing}
@@ -1946,7 +1979,7 @@ export default function AdminDashboard({
                 </button>
               </form>
 
-              {/* DAFTAR COMPANY HISTORY TERSIMPAN */}
+             {/* DAFTAR COMPANY HISTORY TERSIMPAN */}
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c] mb-4">
                   Daftar Company History Tersimpan ({companyHistories.length})
@@ -1956,34 +1989,44 @@ export default function AdminDashboard({
                   <p className="text-xs text-slate-400 italic">Belum ada riwayat company history yang ditambahkan.</p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {companyHistories.map(h => (
-                      <div key={h.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
-                        <div>
-                          <span className="inline-block text-xs font-black bg-[#0f2b5c] text-[#ffc107] px-3 py-1 rounded-lg mb-2">
-                            Tahun: {h.year}
-                          </span>
-                          <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line mt-2 font-medium">
-                            {h.description || h.title || "-"}
-                          </p>
+                    {companyHistories.map(h => {
+                      const imgSrc = h.image_path || h.image;
+                      return (
+                        <div key={h.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
+                          <div>
+                            {imgSrc && (
+                              <img
+                                src={imgSrc.startsWith('http') || imgSrc.startsWith('/') ? imgSrc : `/${imgSrc}`}
+                                alt={`History ${h.year}`}
+                                className="w-full h-32 object-cover rounded-xl mb-3 border bg-white"
+                              />
+                            )}
+                            <span className="inline-block text-xs font-black bg-[#0f2b5c] text-[#ffc107] px-3 py-1 rounded-lg mb-2">
+                              Tahun: {h.year}
+                            </span>
+                            <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line mt-2 font-medium">
+                              {h.description || h.title || "-"}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-200/60">
+                            <button 
+                              type="button"
+                              onClick={() => handleOpenEditHistory(h)}
+                              className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button 
+                              type="button"
+                              onClick={() => handleDeleteHistory(h.id)} 
+                              className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-200/60">
-                          <button 
-                            type="button"
-                            onClick={() => handleOpenEditHistory(h)}
-                            className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
-                          >
-                            Edit
-                          </button>
-                          <button 
-                            type="button"
-                            onClick={() => handleDeleteHistory(h.id)} 
-                            className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -2292,6 +2335,7 @@ export default function AdminDashboard({
                       <option value="South-East Sulawesi">South-East Sulawesi</option>
                       <option value="South Kalimantan">South Kalimantan</option>
                       <option value="South Sumatera">South Sumatera</option>
+                      <option value="Bengkulu">Bengkulu</option>
                     </select>
                   </div>
                 </div>
@@ -3721,32 +3765,32 @@ export default function AdminDashboard({
           </div>
         )}
 
-        {/* ================= MODAL POPUP EDIT PROYEK ================= */}
+       {/* ================= MODAL POPUP EDIT PROYEK ================= */}
         {editingProject && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
             <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <h3 className="text-lg font-black text-[#0f2b5c]">Edit Proyek: {editingProject.title}</h3>
+                <h3 className="text-lg font-black text-[#0f2b5c]">Edit Proyek: {editingProject.title || "Tanpa Judul"}</h3>
                 <button type="button" onClick={() => setEditingProject(null)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
               </div>
 
               <form onSubmit={handleUpdateProject} className="space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Judul Proyek</label>
-                  <input type="text" value={editProjectForm.data.title} onChange={e => editProjectForm.setData('title', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Judul Proyek (Opsional)</label>
+                  <input type="text" value={editProjectForm.data.title} onChange={e => editProjectForm.setData('title', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Lokasi</label>
-                    <input type="text" value={editProjectForm.data.location} onChange={e => editProjectForm.setData('location', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Lokasi (Opsional)</label>
+                    <input type="text" value={editProjectForm.data.location} onChange={e => editProjectForm.setData('location', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Tahun</label>
-                    <input type="text" value={editProjectForm.data.year} onChange={e => editProjectForm.setData('year', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Tahun (Opsional)</label>
+                    <input type="text" value={editProjectForm.data.year} onChange={e => editProjectForm.setData('year', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi (Opsional)</label>
                   <textarea rows="3" value={editProjectForm.data.description} onChange={e => editProjectForm.setData('description', e.target.value)} className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
                 </div>
                 <div>
@@ -3846,7 +3890,7 @@ export default function AdminDashboard({
           </div>
         )}
 
-        {/* ================= MODAL POPUP EDIT COMPANY HISTORY ================= */}
+       {/* ================= MODAL POPUP EDIT COMPANY HISTORY ================= */}
         {editingHistory && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
             <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
@@ -3870,6 +3914,36 @@ export default function AdminDashboard({
                     });
                   }} className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
                 </div>
+
+                {(editingHistory.image_path || editingHistory.image) && !editHistoryForm.data.remove_image && (
+                  <div className="space-y-2">
+                    <label className="block text-[11px] font-bold text-slate-600">Foto Saat Ini</label>
+                    <img
+                      src={`/${(editingHistory.image_path || editingHistory.image).replace(/^\//, '')}`}
+                      alt="Preview"
+                      className="h-28 w-auto object-cover rounded-xl border"
+                    />
+                    <label className="inline-flex items-center gap-2 text-xs text-red-600 font-semibold cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editHistoryForm.data.remove_image}
+                        onChange={e => editHistoryForm.setData('remove_image', e.target.checked)}
+                      />
+                      Hapus foto saat ini
+                    </label>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Ganti / Upload Foto Dokumentasi (Opsional)</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={e => editHistoryForm.setData('image', e.target.files[0])}
+                    className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"
+                  />
+                </div>
+
                 <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
                   <button type="button" onClick={() => setEditingHistory(null)} className="px-6 py-3 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Batal</button>
                   <button type="submit" disabled={editHistoryForm.processing} className="px-8 py-3 bg-[#0f2b5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-pointer">Simpan Perubahan</button>
@@ -3947,6 +4021,7 @@ export default function AdminDashboard({
                       <option value="South-East Sulawesi">South-East Sulawesi</option>
                       <option value="South Kalimantan">South Kalimantan</option>
                       <option value="South Sumatera">South Sumatera</option>
+                      <option value="Bengkulu">Bengkulu</option>
                     </select>
                   </div>
                 </div>

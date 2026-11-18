@@ -16,5 +16,8 @@ class CompanyHistory extends Model
     protected $fillable = [
         'year',
         'title',
+        'description',
+        'image_path',
+        'order',
     ];
 }
