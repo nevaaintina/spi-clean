@@ -13,7 +13,7 @@ class TestimonialController extends Controller
         $request->validate([
             'name'     => 'required|string|max:255',
             'role'     => 'required|string|max:255',
-            'category' => 'required|in:customer,employee,intern',
+            'category' => 'required|in:employee,intern',
             'quote'    => 'required|string',
             'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8120',
         ]);
@@ -43,7 +43,7 @@ class TestimonialController extends Controller
         $request->validate([
             'name'     => 'required|string|max:255',
             'role'     => 'required|string|max:255',
-            'category' => 'required|in:customer,employee,intern',
+            'category' => 'required|in:employee,intern',
             'quote'    => 'required|string',
             'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8120',
         ]);

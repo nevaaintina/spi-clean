@@ -70,12 +70,12 @@ export default function Navbar() {
       id: {
         home: "Home", homeTop: "Top of Home", homeIntro: "Pengenalan Perusahaan", homeStats: "Statistik Perusahaan", homeStrength: "Keunggulan Perusahaan", homeServices: "Layanan Unggulan", homeTestimonials: "Testimoni Pelanggan", homeProjects: "Galeri Proyek", homeNews: "Berita Terbaru", homeContact: "Informasi Kontak", homeBranch: "Kantor Cabang",
         about: "About Us", aboutOverview: "Company Profile Overview", aboutWhy: "Why Choose Us", aboutEsg: "Environment, Social & Governance (ESG)", aboutHse: "Health, Safety & Environment (HSE)",
-        products: "Products", services: "Services", parts: "Spare Parts", knowledge: "Knowledge", media: "Media", career: "Career", contact: "Contact", bahasa: "Bahasa:"
+        products: "Products", services: "Services", trainingCenter: "Training Center", knowledge: "Knowledge", media: "Media", career: "Career", contact: "Contact", bahasa: "Bahasa:"
       },
       en: {
         home: "Home", homeTop: "Top of Home", homeIntro: "Company Introduction", homeStats: "Company Statistics", homeStrength: "Company Strength", homeServices: "Featured Services", homeTestimonials: "Customer Testimonials", homeProjects: "Project Gallery", homeNews: "Latest News", homeContact: "Contact Information", homeBranch: "Branch Office",
         about: "About Us", aboutOverview: "Company Profile Overview", aboutWhy: "Why Choose Us", aboutEsg: "Environment, Social & Governance (ESG)", aboutHse: "Health, Safety & Environment (HSE)",
-        products: "Products", services: "Services", parts: "Spare Parts", knowledge: "Knowledge", media: "Media", career: "Career", contact: "Contact", bahasa: "Language:"
+        products: "Products", services: "Services", trainingCenter: "Training Center", knowledge: "Knowledge", media: "Media", career: "Career", contact: "Contact", bahasa: "Language:"
       }
     };
     return fallbackDict[locale]?.[key] || fallback || key;
@@ -177,9 +177,9 @@ export default function Navbar() {
               {t('services', 'Services')}
             </a>
 
-            {/* Spare Parts */}
-            <a href="/spare-parts" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isParentActive(['/spare-parts']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
-              {t('parts', 'Spare Parts')}
+            {/* Training Center */}
+            <a href="/training-center" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isParentActive(['/training-center']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+              {t('trainingCenter', 'Training Center')}
             </a>
 
             {/* Knowledge */}
@@ -290,7 +290,7 @@ export default function Navbar() {
             
             <a href="/products" className="py-2 border-b border-slate-100">{t('products', 'Products')}</a>
             <a href="/services" className="py-2 border-b border-slate-100">{t('services', 'Services')}</a>
-            <a href="/spare-parts" className="py-2 border-b border-slate-100">{t('parts', 'Spare Parts')}</a>
+            <a href="/training-center" className="py-2 border-b border-slate-100">{t('trainingCenter', 'Training Center')}</a>
             <a href="/knowledge" className="py-2 border-b border-slate-100">{t('knowledge', 'Knowledge')}</a>
             <a href="/media-gallery" className="py-2 border-b border-slate-100">{t('media', 'Media')}</a>
             <a href="/career" className="py-2 border-b border-slate-100">{t('career', 'Career')}</a>

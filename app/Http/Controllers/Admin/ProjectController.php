@@ -18,7 +18,7 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'title'       => 'nullable|string|max:255',
             'location'    => 'nullable|string|max:255',
-            'year'        => 'nullable|string|max:10',
+            'year'        => 'nullable|string|max:20',
             'image'       => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description' => 'nullable|string',
         ]);
@@ -65,7 +65,7 @@ class ProjectController extends Controller
         $validated = $request->validate([
             'title'       => 'nullable|string|max:255',
             'location'    => 'nullable|string|max:255',
-            'year'        => 'nullable|string|max:10',
+            'year'        => 'nullable|string|max:20',
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'description' => 'nullable|string',
         ]);

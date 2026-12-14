@@ -163,7 +163,7 @@ export default function AdminDashboard({
   const editTestimonialForm = useForm({
     name: "",
     role: "",
-    category: "customer",
+    category: "employee",
     quote: "",
     image: null,
     remove_image: false,
@@ -318,7 +318,7 @@ export default function AdminDashboard({
   const testimonialForm = useForm({
     name: "",
     role: "",
-    category: "customer",
+    category: "employee",
     quote: "",
     image: null,
   });
@@ -1521,7 +1521,7 @@ const handleHistorySubmit = (e) => {
     editTestimonialForm.setData({
       name: item.name || "",
       role: item.role || "",
-      category: item.category || "customer",
+      category: item.category || "employee",
       quote: item.quote || "",
       image: null,
       remove_image: false,
@@ -1634,7 +1634,7 @@ const handleHistorySubmit = (e) => {
             { id: "news", label: "5. Berita / Knowledge" },
             { id: "media", label: "6. Media Gallery" },
             { id: "jobvacancy", label: "7. Job Vacancy (Lowongan Kerja)" },
-            { id: "testimonials", label: "8. Testimoni (Client, Karir, Magang)" },
+            { id: "testimonials", label: "8. Testimoni (Karir, Magang)" },
             { id: "services", label: "9. Services (Layanan & Sub-Layanan)" },
             { id: "hse", label: "10. Galeri HSE (Health & Safety)" },
           ].map((tab) => (
@@ -3598,7 +3598,7 @@ const handleHistorySubmit = (e) => {
             <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
               <div>
                 <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola Testimoni & Ulasan</h2>
-                <p className="text-xs text-slate-500">Tambah dan kelola testimoni untuk Customer (Homepage), Employee (Karyawan), dan Mahasiswa Magang (Career).</p>
+               <p className="text-xs text-slate-500">Tambah dan kelola testimoni untuk Employee (Karyawan) dan Mahasiswa Magang (Career).</p>
               </div>
 
               <form onSubmit={handleTestimonialSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-6">
@@ -3634,7 +3634,6 @@ const handleHistorySubmit = (e) => {
                       onChange={e => testimonialForm.setData('category', e.target.value)} 
                       className="w-full h-11 px-3 rounded-xl border border-slate-200 text-xs outline-none bg-white font-medium"
                     >
-                      <option value="customer">Customer Testimonial (Home)</option>
                       <option value="employee">Employee Stories (Career)</option>
                       <option value="intern">Testimoni Magang (Career)</option>
                     </select>
@@ -3674,15 +3673,15 @@ const handleHistorySubmit = (e) => {
 
               <div className="space-y-4 pt-4 border-t border-slate-200">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c]">
-                  Daftar Testimoni Tersimpan ({testimonials.length})
-                </h3>
+  Daftar Testimoni Tersimpan ({testimonials.filter(item => item.category !== 'customer').length})
+</h3>
 
-                {testimonials.length === 0 ? (
-                  <p className="text-xs text-slate-400 italic">Belum ada testimoni yang ditambahkan.</p>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {testimonials.map(item => (
-                      <div key={item.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
+{testimonials.filter(item => item.category !== 'customer').length === 0 ? (
+  <p className="text-xs text-slate-400 italic">Belum ada testimoni yang ditambahkan.</p>
+) : (
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {testimonials.filter(item => item.category !== 'customer').map(item => (
+      <div key={item.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
                         <div>
                           {item.image_path ? (
                             <img src={`/${item.image_path}`} alt="" className="w-full h-28 object-cover rounded-xl mb-3 border bg-white" />
@@ -4412,7 +4411,7 @@ const handleHistorySubmit = (e) => {
           </div>
         )}
 
-        {/* ================= MODAL POPUP EDIT KNOWLEDGE ARTICLE ================= */}
+{/* ================= MODAL POPUP EDIT KNOWLEDGE ARTICLE ================= */}
         {editingArticle && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
             <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
@@ -4453,6 +4452,15 @@ const handleHistorySubmit = (e) => {
                   <input type="url" value={editArticleForm.data.instagram_link} onChange={e => editArticleForm.setData('instagram_link', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
                 </div>
                 <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Ringkasan (Excerpt)</label>
+                  <textarea 
+                    rows="3" 
+                    value={editArticleForm.data.excerpt} 
+                    onChange={e => editArticleForm.setData('excerpt', e.target.value)} 
+                    className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
+                  />
+                </div>
+                <div>
                   <label className="block text-[11px] font-bold text-slate-600 mb-1">Isi Konten</label>
                   <textarea rows="5" value={editArticleForm.data.content} onChange={e => editArticleForm.setData('content', e.target.value)} className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
                 </div>
@@ -4472,7 +4480,6 @@ const handleHistorySubmit = (e) => {
             </div>
           </div>
         )}
-
         {/* ================= MODAL POPUP EDIT MEDIA GALLERY ================= */}
         {editingMedia && (
   <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -4623,7 +4630,6 @@ const handleHistorySubmit = (e) => {
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori Testimoni</label>
                   <select value={editTestimonialForm.data.category} onChange={e => editTestimonialForm.setData('category', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none">
-                    <option value="customer">Customer Testimonial (Home)</option>
                     <option value="employee">Employee Stories (Career)</option>
                     <option value="intern">Testimoni Magang (Career)</option>
                   </select>

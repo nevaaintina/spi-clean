@@ -16,10 +16,14 @@ return new class extends Migration
                 $table->id();
                 $table->string('title')->nullable();
                 $table->string('location')->nullable();
-                $table->string('year')->nullable();
+                $table->string('year', 20)->nullable();
                 $table->string('image');
                 $table->text('description')->nullable();
                 $table->timestamps();
+            });
+        } else {    
+            Schema::table('projects', function (Blueprint $table) {
+                $table->string('year', 20)->nullable()->change();
             });
         }
     }

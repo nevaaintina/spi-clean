@@ -6,48 +6,59 @@ import VisionMission from "./VisionMission";
 import Management from "./Management";
 import OurCustomers from "./OurCustomers";
 
-// Komponen Counter Angka Otomatis saat di-scroll (Dilindungi dari Translate Browser)
+// Komponen Counter Angka Otomatis (Algoritma disamakan dengan Home: requestAnimationFrame & berputar ulang saat di-scroll)
 function CounterNumber({ value }) {
   const [count, setCount] = useState(0);
   const elementRef = useRef(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
 
-  // Pastikan angka target diambil murni dari prop asli (tidak terpengaruh translate browser)
   const numericTarget = parseInt(String(value).replace(/[^0-9]/g, ""), 10) || 0;
   const suffix = String(value).replace(/[0-9]/g, "");
 
   useEffect(() => {
+    let animationFrameId;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCount(0);
+          let startTime;
+          const duration = 2500;
 
-          let start = 0;
-          const duration = 3500; // Sangat santai dan halus
-          const steps = 90;
-          const increment = numericTarget / steps;
-          const stepTime = duration / steps;
+          const updateCount = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const progress = timestamp - startTime;
+            const currentCount = Math.min(Math.floor((progress / duration) * numericTarget), numericTarget);
 
-          const timer = setInterval(() => {
-            start += increment;
-            if (start >= numericTarget) {
-              setCount(numericTarget);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
+            setCount(currentCount);
+
+            if (progress < duration) {
+              animationFrameId = requestAnimationFrame(updateCount);
             }
-          }, stepTime);
+          };
+
+          animationFrameId = requestAnimationFrame(updateCount);
+        } else {
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+          }
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.3 }
     );
 
     if (elementRef.current) {
       observer.observe(elementRef.current);
     }
 
-    return () => observer.disconnect();
-  }, [numericTarget, hasAnimated]);
+    return () => {
+      if (elementRef.current) {
+        observer.unobserve(elementRef.current);
+      }
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
+  }, [numericTarget]);
 
   return (
     <span ref={elementRef} translate="no" className="notranslate">
@@ -230,8 +241,13 @@ function OrganizationCard({ children, className = "" }) {
   );
 }
 
-export default function Index({ companyHistories = [], milestones = [], managementTeam = [], customers = [] }) {
+export default function Index({ companyHistories = [], milestones = [], managementTeam = [], customers = [], totalVisitors = 0 }) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [selectedHistoryIndex, setSelectedHistoryIndex] = useState(null);
+  const [historyCamera, setHistoryCamera] = useState({ x: 0, y: 0, scale: 1 });
+  const [historyViewportHeight, setHistoryViewportHeight] = useState(null);
+  const historyViewportRef = useRef(null);
+  const historyItemRefs = useRef([]);
   const [isHeroLoaded, setIsHeroLoaded] = useState(false);
 
   useEffect(() => {
@@ -239,15 +255,74 @@ export default function Index({ companyHistories = [], milestones = [], manageme
     return () => clearTimeout(timer);
   }, []);
 
+  const handleResetHistoryZoom = () => {
+    setSelectedHistoryIndex(null);
+    setHistoryCamera({ x: 0, y: 0, scale: 1 });
+    setHistoryViewportHeight(null);
+  };
+
+  const handleFlyToHistory = (index, e) => {
+    if (e) e.stopPropagation();
+
+    if (selectedHistoryIndex === index) {
+      handleResetHistoryZoom();
+      return;
+    }
+
+    const viewportEl = historyViewportRef.current;
+    const targetEl = historyItemRefs.current[index];
+    if (!viewportEl || !targetEl) return;
+
+    const cardBoxEl = targetEl.querySelector("[data-history-card]") || targetEl;
+
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    const zoomScale = isMobile ? 1.2 : 1.45;
+
+    const viewportW = viewportEl.clientWidth;
+    const cardW = cardBoxEl.offsetWidth;
+    const cardH = cardBoxEl.offsetHeight;
+
+    // Posisi kartu relatif terhadap viewport (sebelum transform)
+    const cardLeft = targetEl.offsetLeft + cardBoxEl.offsetLeft;
+    const cardTop = targetEl.offsetTop + cardBoxEl.offsetTop;
+
+    const verticalPadding = isMobile ? 48 : 64;
+    const targetViewportH = Math.ceil(cardH * zoomScale + verticalPadding * 2);
+
+    const cardCenterX = cardLeft + cardW / 2;
+    const cardCenterY = cardTop + cardH / 2;
+
+    const translateX = viewportW / 2 - cardCenterX * zoomScale;
+    const translateY = targetViewportH / 2 - cardCenterY * zoomScale;
+
+    setSelectedHistoryIndex(index);
+    setHistoryViewportHeight(targetViewportH);
+    setHistoryCamera({
+      x: translateX,
+      y: translateY,
+      scale: zoomScale,
+    });
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && selectedHistoryIndex !== null) {
+        handleResetHistoryZoom();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedHistoryIndex]);
+
   // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME ---
-  const foundingYear = 2022; // Tahun perusahaan berdiri sesuai data perusahaan
+  const foundingYear = 2022; // Ubah tahun ini sesuai dengan tahun perusahaan mulai dibangun
   const currentYear = new Date().getFullYear();
-  const calculatedExperienceYears = `${Math.max(1, currentYear - foundingYear)}+`;
+  const calculatedExperienceYears = Math.max(1, currentYear - foundingYear);
 
   const whoWeAreStats = [
     { icon: IconCheckBadge, value: "100%", label: "Dukungan Teknis" },
-    { icon: IconCalendar, value: calculatedExperienceYears, label: "Tahun Pengalaman" },
-    { icon: IconMap, value: "27", label: "Lokasi Operasional" },
+    { icon: IconCalendar, value: `${calculatedExperienceYears}+`, label: "Tahun Pengalaman" },
+    { icon: IconMap, value: `${totalVisitors}+`, label: "Jangkauan Digital" },
     { icon: IconAward, value: "100%", label: "Layanan Terpercaya" },
   ];
 
@@ -460,99 +535,195 @@ export default function Index({ companyHistories = [], milestones = [], manageme
       <section className="relative bg-gradient-to-b from-[#F8FAFC] via-white to-[#F1F5F9]/60 py-14 sm:py-20 md:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal direction="up">
-            <span className="mb-3 sm:mb-4 inline-flex items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107]">
-              <span className="h-[2px] w-8 bg-[#FFC107]" />
-              Company History
-            </span>
+            <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FFC107]">
+                <span className="h-[2px] w-8 bg-[#FFC107]" />
+                Company History
+              </span>
+
+              {selectedHistoryIndex !== null && (
+                <button
+                  type="button"
+                  onClick={handleResetHistoryZoom}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2B5C] px-3 py-1.5 text-[10px] sm:text-xs font-bold text-white shadow-md transition-all hover:bg-[#1E3A8A] hover:text-[#FFC107] active:scale-95 cursor-pointer"
+                >
+                  Reset View
+                </button>
+              )}
+            </div>
           </Reveal>
 
-          <div className="relative mt-8 sm:mt-12">
-            {/* Garis Timeline Utama di Bagian Bawah (Desktop) */}
-            <div className="absolute left-0 right-0 bottom-5 hidden h-1.5 rounded-full bg-[#0F2B5C] lg:block" />
+          {/* Viewport Panggung Kamera FlyTo Zoom In / Zoom Out */}
+          <div
+            ref={historyViewportRef}
+            onClick={() => {
+              if (selectedHistoryIndex !== null) handleResetHistoryZoom();
+            }}
+            style={
+              selectedHistoryIndex !== null && historyViewportHeight
+                ? { height: `${historyViewportHeight}px` }
+                : undefined
+            }
+            className={`relative mt-6 sm:mt-10 rounded-2xl transition-all duration-700 ${
+              selectedHistoryIndex !== null
+                ? "overflow-hidden bg-[#0F2B5C]/[0.03] ring-1 ring-[#0F2B5C]/15 px-3 sm:px-6"
+                : "overflow-visible py-2"
+            }`}
+          >
+            {/* Kanvas Kamera yang Bergerak & Meluncur (FlyTo) ke Kartu yang Diklik */}
+            <div
+              style={{
+                transform: `translate3d(${historyCamera.x}px, ${historyCamera.y}px, 0) scale(${historyCamera.scale})`,
+                transformOrigin: "0 0",
+              }}
+              className="relative will-change-transform transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              {/* Garis Timeline Utama di Bagian Bawah (Desktop) */}
+              <div className="absolute left-0 right-0 bottom-5 hidden h-1.5 rounded-full bg-[#0F2B5C] lg:block" />
 
-            <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-x-5 lg:items-end">
-              {companyHistories.length === 0 ? (
-                <p className="text-center text-slate-400 text-xs col-span-full py-6">
-                  Belum ada data company history.
-                </p>
-              ) : (
-                companyHistories.map((item, i) => {
-                  // Variasi ketinggian tiang vertikal berselang-seling seperti referensi
-                  const poleHeights = [
-                    "lg:h-16",
-                    "lg:h-32",
-                    "lg:h-12",
-                    "lg:h-28",
-                    "lg:h-20",
-                  ];
-                  const poleHeightClass = poleHeights[i % poleHeights.length];
-                  const imgSrc = item.image_path || item.image || item.photo || item.thumbnail;
+              <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-x-5 lg:items-end">
+                {companyHistories.length === 0 ? (
+                  <p className="text-center text-slate-400 text-xs col-span-full py-6">
+                    Belum ada data company history.
+                  </p>
+                ) : (
+                  companyHistories.map((item, i) => {
+                    // Variasi ketinggian tiang vertikal berselang-seling seperti referensi
+                    const poleHeights = [
+                      "lg:h-16",
+                      "lg:h-32",
+                      "lg:h-12",
+                      "lg:h-28",
+                      "lg:h-20",
+                    ];
+                    const poleHeightClass = poleHeights[i % poleHeights.length];
+                    const imgSrc = item.image_path || item.image || item.photo || item.thumbnail;
+                    const isFocused = selectedHistoryIndex === i;
+                    const isDimmed = selectedHistoryIndex !== null && !isFocused;
 
-                  return (
-                    <Reveal key={item.id || i} delay={i * 200} direction="up">
-                      <div className="group relative flex cursor-pointer flex-col items-start lg:items-center">
-                        {/* Konten Tahun, Foto, & Deskripsi */}
-                        <div className="w-full rounded-xl border border-[#E2E8F0]/90 bg-white/95 p-4 shadow-xs transition-all duration-500 group-hover:-translate-y-1.5 group-hover:border-[#FFC107] group-hover:shadow-xl group-hover:shadow-[#0F2B5C]/10">
-                          {/* Tahun Besar & Tebal */}
-                          <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F2B5C] transition-colors duration-500 group-hover:text-[#E5A900]">
-                            {item.year}
-                          </h3>
+                    return (
+                      <div
+                        key={item.id || i}
+                        ref={(el) => {
+                          historyItemRefs.current[i] = el;
+                        }}
+                        className="relative"
+                      >
+                        <Reveal delay={i * 200} direction="up">
+                          <div
+                            onClick={(e) => handleFlyToHistory(i, e)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                handleFlyToHistory(i, e);
+                              }
+                            }}
+                            title={isFocused ? "Klik lagi untuk zoom out" : "Klik untuk zoom ke tahun ini"}
+                            className={`group relative flex cursor-pointer flex-col items-start lg:items-center transition-all duration-700 ${
+                              isDimmed ? "opacity-30 blur-[1px] scale-95" : "opacity-100"
+                            }`}
+                          >
+                            {/* Konten Tahun, Foto, & Deskripsi */}
+                            <div
+                              data-history-card
+                              className={`w-full rounded-xl border bg-white/95 p-4 transition-all duration-700 ${
+                                isFocused
+                                  ? "border-2 border-[#FFC107] shadow-2xl shadow-[#0F2B5C]/25 ring-4 ring-[#FFC107]/25"
+                                  : "border-[#E2E8F0]/90 shadow-xs group-hover:-translate-y-1.5 group-hover:border-[#FFC107] group-hover:shadow-xl group-hover:shadow-[#0F2B5C]/10"
+                              }`}
+                            >
+                              {/* Tahun Besar & Tebal */}
+                              <h3
+                                className={`text-2xl sm:text-3xl font-black tracking-tight transition-colors duration-500 ${
+                                  isFocused ? "text-[#E5A900]" : "text-[#0F2B5C] group-hover:text-[#E5A900]"
+                                }`}
+                              >
+                                {item.year}
+                              </h3>
 
-                          {/* Garis Aksen Pendek */}
-                          <div className="mt-1.5 mb-3 h-1 w-8 rounded-full bg-[#FFC107] transition-all duration-500 group-hover:w-14" />
-
-                          {/* Slot Foto (Otomatis menampilkan gambar dari admin atau placeholder sementara) */}
-                          <div className="mb-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
-                            {imgSrc ? (
-                              <img
-                                src={imgSrc.startsWith("http") || imgSrc.startsWith("/") ? imgSrc : `/${imgSrc}`}
-                                alt={String(item.year || "Company History")}
-                                className="h-24 sm:h-28 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                              {/* Garis Aksen Pendek */}
+                              <div
+                                className={`mt-1.5 mb-3 h-1 rounded-full bg-[#FFC107] transition-all duration-500 ${
+                                  isFocused ? "w-14" : "w-8 group-hover:w-14"
+                                }`}
                               />
-                            ) : (
-                              <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F2B5C]/5 to-[#FFC107]/10 text-[#64748B]">
-                                <svg
-                                  className="h-6 w-6 text-[#0F2B5C]/30 mb-1"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                  strokeWidth={1.5}
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+
+                              {/* Slot Foto (Otomatis menampilkan gambar dari admin atau placeholder sementara) */}
+                              <div className="mb-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]">
+                                {imgSrc ? (
+                                  <img
+                                    src={imgSrc.startsWith("http") || imgSrc.startsWith("/") ? imgSrc : `/${imgSrc}`}
+                                    alt={String(item.year || "Company History")}
+                                    className={`h-24 sm:h-28 w-full object-cover transition-transform duration-700 ${
+                                      isFocused ? "scale-105" : "group-hover:scale-105"
+                                    }`}
                                   />
-                                </svg>
-                                <span className="text-[10px] font-semibold tracking-wide text-[#0F2B5C]/45">
-                                  Milestone {item.year}
-                                </span>
+                                ) : (
+                                  <div className="flex h-24 sm:h-28 w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F2B5C]/5 to-[#FFC107]/10 text-[#64748B]">
+                                    <svg
+                                      className="h-6 w-6 text-[#0F2B5C]/30 mb-1"
+                                      fill="none"
+                                      viewBox="0 0 24 24"
+                                      stroke="currentColor"
+                                      strokeWidth={1.5}
+                                    >
+                                      <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+                                      />
+                                    </svg>
+                                    <span className="text-[10px] font-semibold tracking-wide text-[#0F2B5C]/45">
+                                      Milestone {item.year}
+                                    </span>
+                                  </div>
+                                )}
                               </div>
-                            )}
+
+                              {/* Teks Deskripsi / Title */}
+                              <p
+                                className={`text-[11px] sm:text-xs transition-colors duration-500 whitespace-pre-line leading-relaxed break-words ${
+                                  isFocused ? "text-[#0F2B5C] font-medium" : "text-[#64748B] group-hover:text-[#0F2B5C]"
+                                }`}
+                              >
+                                {item.title || item.description}
+                              </p>
+                            </div>
+
+                            {/* Tiang Vertikal Penghubung ke Garis Timeline */}
+                            <div
+                              className={`hidden lg:block w-[2px] ${poleHeightClass} transition-colors duration-500 ${
+                                isFocused ? "bg-[#FFC107]" : "bg-[#0F2B5C] group-hover:bg-[#FFC107]"
+                              }`}
+                            />
+
+                            {/* Titik Pin / Ring Target di Atas Garis Timeline */}
+                            <div
+                              className={`hidden lg:flex relative z-10 h-10 w-10 items-center justify-center rounded-full border-2 bg-white shadow-sm transition-all duration-500 ${
+                                isFocused
+                                  ? "scale-125 border-[#FFC107] bg-[#FFC107]/20"
+                                  : "border-[#0F2B5C] group-hover:scale-110 group-hover:border-[#FFC107] group-hover:bg-[#FFC107]/15"
+                              }`}
+                            >
+                              <span
+                                className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-extrabold transition-colors duration-500 ${
+                                  isFocused
+                                    ? "bg-[#FFC107] text-[#0B1220]"
+                                    : "bg-[#0F2B5C] text-white group-hover:bg-[#FFC107] group-hover:text-[#0B1220]"
+                                }`}
+                              >
+                                {item.year ? String(item.year).slice(-2) : ""}
+                              </span>
+                            </div>
                           </div>
-
-                          {/* Teks Deskripsi / Title */}
-                          <p className="text-[11px] sm:text-xs text-[#64748B] transition-colors duration-500 group-hover:text-[#0F2B5C] whitespace-pre-line leading-relaxed break-words">
-                            {item.title || item.description}
-                          </p>
-                        </div>
-
-                        {/* Tiang Vertikal Penghubung ke Garis Timeline */}
-                        <div
-                          className={`hidden lg:block w-[2px] ${poleHeightClass} bg-[#0F2B5C] transition-colors duration-500 group-hover:bg-[#FFC107]`}
-                        />
-
-                        {/* Titik Pin / Ring Target di Atas Garis Timeline */}
-                        <div className="hidden lg:flex relative z-10 h-10 w-10 items-center justify-center rounded-full border-2 border-[#0F2B5C] bg-white shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:border-[#FFC107] group-hover:bg-[#FFC107]/15">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F2B5C] text-[10px] font-extrabold text-white transition-colors duration-500 group-hover:bg-[#FFC107] group-hover:text-[#0B1220]">
-                            {item.year ? String(item.year).slice(-2) : ""}
-                          </span>
-                        </div>
+                        </Reveal>
                       </div>
-                    </Reveal>
-                  );
-                })
-              )}
+                    );
+                  })
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -912,7 +1083,7 @@ export default function Index({ companyHistories = [], milestones = [], manageme
         >
           <div 
             className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()} 
           >
             <button
               onClick={() => setIsVideoOpen(false)}

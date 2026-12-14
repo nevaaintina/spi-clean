@@ -1,13 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Models\HomeSetting;
 use App\Models\Project;
 use App\Models\Branch;
 use App\Models\Product;
-use App\Models\SparePart;
 use App\Models\Article;
 use App\Models\MediaGallery;
 use App\Models\Testimonial;
@@ -28,12 +28,13 @@ use App\Http\Controllers\Admin\JobApplicationController;
 
 Route::get('/', function () {
     return Inertia::render('Home', [
-        'homeSetting'  => HomeSetting::first(),
-        'projects'     => Project::all(),
-        'branches'     => Branch::all(),
-        'testimonials' => Testimonial::where('category', 'customer')->get(),
-        'latestPosts'  => Article::latest()->take(4)->get(),
-        'activePoster' => Poster::where('is_active', true)->latest()->first(),
+        'homeSetting'   => HomeSetting::first(),
+        'projects'      => Project::all(),
+        'branches'      => Branch::all(),
+        'testimonials'  => Testimonial::where('category', 'customer')->get(),
+        'latestPosts'   => Article::latest()->take(4)->get(),
+        'activePoster'  => Poster::where('is_active', true)->latest()->first(),
+        'totalVisitors' => DB::table('visitors')->count(),
     ]);
 });
 
@@ -149,44 +150,14 @@ Route::get('/about', function () {
         'milestones'       => Milestone::orderBy('year', 'desc')->get(),
         'managementTeam'   => TeamMember::all(),
         'customers'        => Customer::all(),
+        'totalVisitors'    => DB::table('visitors')->count(),
     ]);
 });
 
-// ==================== RUTE PUBLIK SPARE PARTS ====================
-Route::get('/spare-parts', function (Request $request) {
-    $query = SparePart::query();
-
-    if ($request->has('search')) {
-        $search = $request->input('search');
-        $query->where('part_number', 'like', "%{$search}%")
-              ->orWhere('name', 'like', "%{$search}%");
-    }
-
-    if ($request->has('category') && $request->input('category') !== 'Semua') {
-        $query->where('category', $request->input('category'));
-    }
-
-    $sparePartCatalog = Setting::where('key', 'spare_part_catalog_pdf')->first();
-
-    return Inertia::render('SpareParts/Index', [
-        'spareParts'        => $query->get(),
-        'filters'           => $request->only(['search', 'category']),
-        'catalogPdfUrl'     => $sparePartCatalog ? $sparePartCatalog->value : null,
-        'explodedImages'    => session('spare_part_exploded_images', []),
-        'explodedPartsData' => session('spare_part_exploded_parts_data', []),
-    ]);
-});
-
-Route::get('/spare-parts/{sparePart}', function (SparePart $sparePart) {
-    $sparePartCatalog = Setting::where('key', 'spare_part_catalog_pdf')->first();
-
-    return Inertia::render('SpareParts/Show', [
-        'sparePart'            => $sparePart,
-        'catalogPdfUrl'        => $sparePartCatalog ? $sparePartCatalog->value : null,
-        'explodedImagesMap'    => session('spare_part_exploded_images', []),
-        'explodedPartsDataMap' => session('spare_part_exploded_parts_data', []),
-    ]);
-});
+// ==================== RUTE PUBLIK TRAINING CENTER ====================
+Route::get('/training-center', function () {
+    return Inertia::render('TrainingCenter');
+})->name('training-center');
 
 
 // ==================== RUTE AUTHENTICATION ====================

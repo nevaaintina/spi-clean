@@ -137,7 +137,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
     } else if (spareParts.length > 0) {
       const printWindow = window.open('', '_blank');
       if (!printWindow) {
-        alert("Mohon izinkan pop-up pada browser Anda untuk mendownload katalog PDF.");
+        alert("Mohon izinkan pop-up pada browser Anda untuk mendownload brosur PDF.");
         return;
       }
 
@@ -150,7 +150,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
       });
 
       if (allImages.length === 0) {
-        alert("Belum ada foto spare parts yang tersedia untuk digabungkan ke katalog.");
+        alert("Belum ada foto spare parts yang tersedia untuk digabungkan ke brosur.");
         printWindow.close();
         return;
       }
@@ -159,14 +159,14 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
         <!DOCTYPE html>
         <html>
           <head>
-            <title>Katalog Suku Cadang - PT. Servistama Pro Indonesia</title>
+            <title>Brosur Suku Cadang - PT. Servistama Pro Indonesia</title>
             <style>
               body { font-family: Arial, sans-serif; margin: 20px; color: #0f2b5c; }
               .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #ffc107; padding-bottom: 15px; }
               .header h1 { margin: 0; font-size: 24px; }
               .header p { margin: 5px 0 0; font-size: 14px; color: #555; }
               .page { page-break-after: always; text-align: center; margin-bottom: 40px; }
-              .page img { max-width: 100%; max-height: 700px; object-fit: contain; border: 1px solid #ddd; border-radius: 8px; padding: 10px; background: #fff; }
+              .page img { max-width: 100%; max-height: 700px; object-align: contain; border: 1px solid #ddd; border-radius: 8px; padding: 10px; background: #fff; }
               .title { font-size: 14px; font-weight: bold; margin-bottom: 10px; color: #071b38; }
               .footer { font-size: 11px; color: #888; margin-top: 10px; }
             </style>
@@ -174,13 +174,13 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
           <body>
             <div class="header">
               <h1>PT. SERVISTAMA PRO INDONESIA</h1>
-              <p>Katalog Resmi Suku Cadang Alat Berat & Komponen XCMG</p>
+              <p>Brosur Resmi Suku Cadang Alat Berat & Komponen XCMG</p>
             </div>
             ${allImages.map((item, idx) => `
               <div class="page">
                 <div class="title">${idx + 1}.${item.title}</div>
                 <img src="${window.location.origin}${item.url}" alt="Part Image" />
-                <div class="footer">Halaman ${idx + 1} dari${allImages.length} | PT. Servistama Pro Indonesia</div>
+                <div class="footer">Halaman ${idx + 1} dari ${allImages.length} | PT. Servistama Pro Indonesia</div>
               </div>
             `).join('')}
             <script>
@@ -195,7 +195,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
       printWindow.document.write(htmlContent);
       printWindow.document.close();
     } else {
-      alert("Belum ada data spare parts atau file katalog PDF yang tersedia.");
+      alert("Belum ada data spare parts atau file brosur PDF yang tersedia.");
     }
   };
 
@@ -208,7 +208,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
 
   return (
     <div className="min-h-screen bg-white text-slate-700 font-sans overflow-x-hidden">
-      <Head title="Spare Parts Catalog - PT. Servistama Pro Indonesia" />
+      <Head title="Spare Parts Brochure - PT. Servistama Pro Indonesia" />
       <Navbar />
 
       {/* HERO BANNER */}
@@ -250,7 +250,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
                 className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl bg-[#ffc107] text-[#071b38] text-[11px] sm:text-xs font-medium hover:bg-white transition-all duration-300 shadow-lg shadow-black/20 cursor-pointer"
               >
                 <DownloadIcon />
-                Download Katalog
+                Download Brosur
               </button>
 
               <a
@@ -265,7 +265,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
         </div>
       </section>
 
-      {/* CATALOG SECTION */}
+      {/* CATALOG / BROCHURE SECTION */}
       <section id="katalog-section" className="relative bg-[#f7f9fc] py-12 sm:py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 xl:px-16">
           <FadeReveal>
@@ -273,7 +273,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
               <div className="max-w-2xl">
                 <div className="flex items-center gap-2 sm:gap-2.5 mb-2 sm:mb-3">
                   <span className="w-6 sm:w-7 h-[2px] bg-[#ffc107]" />
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#a97800] font-medium">Parts Catalog</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#a97800] font-medium">Parts Brochure</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#071b38] font-medium tracking-tight">Daftar Suku Cadang</h2>
                 <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-slate-500 max-w-xl">
@@ -381,7 +381,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl text-[#071b38] font-bold tracking-tight">
-                Katalog & Exploded View
+                Brosur & Exploded View
               </h2>
             </div>
           </FadeReveal>
@@ -395,7 +395,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
                       <DownloadIcon />
                     </div>
                   </div>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#071b38] mb-2 sm:mb-3">Download Parts Catalog</h3>
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#071b38] mb-2 sm:mb-3">Download Parts Brochure</h3>
                   <p className="text-xs md:text-sm text-slate-500 leading-relaxed mb-6 sm:mb-8">
                     Simpan daftar referensi suku cadang untuk kebutuhan pengecekan kode dan kompatibilitas unit.
                   </p>
@@ -407,7 +407,7 @@ export default function Index({ spareParts = [], filters = {}, catalogPdfUrl = n
                     className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#071b38] text-white hover:bg-[#ffc107] hover:text-[#071b38] font-bold text-xs transition-all shadow cursor-pointer"
                   >
                     <DownloadIcon />
-                    Download Catalog
+                    Download Brosur
                   </button>
                 </div>
               </div>

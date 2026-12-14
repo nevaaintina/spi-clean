@@ -15,7 +15,7 @@ class HomeSettingController extends Controller
         // 1. Validasi input form
         $request->validate([
             'youtube_url' => 'nullable|string|max:255',
-            'video_file'  => 'nullable|file|mimes:mp4,mov,ogg,qt|max:101200', // Maksimal 50MB
+            'video_file'  => 'nullable|file|mimes:mp4,mov,ogg,qt|max:101200', // Maksimal 100MB
         ]);
 
         // 2. Ambil data pengaturan pertama atau buat baru

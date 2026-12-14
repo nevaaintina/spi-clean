@@ -8,6 +8,7 @@ use App\Models\Milestone;
 use App\Models\TeamMember;
 use App\Models\Customer;
 use App\Models\Branch;
+use App\Models\Visitor;
 
 class AboutController extends Controller
 {
@@ -19,6 +20,7 @@ class AboutController extends Controller
             'operationalTeam' => TeamMember::where('category', 'operational')->get(),
             'customers' => Customer::all(),
             'branches' => Branch::all(), // Untuk peta interaktif pelanggan
+            'totalVisitors' => Visitor::count(),
         ]);
     }
 }

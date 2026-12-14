@@ -63,119 +63,7 @@ function AnimatedCounter({ targetNumber, suffix = "" }) {
   );
 }
 
-// Komponen Helper Khusus Slider Testimoni (Dinamis dari Database)
-function TestimonialsSlider({ testimonials }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [fade, setFade] = useState(true);
-
-  if (!testimonials || testimonials.length === 0) {
-    return <p className="text-center text-slate-400 text-xs mt-10">Belum ada testimoni customer yang ditambahkan.</p>;
-  }
-
-  const itemsPerPage = 3;
-  const totalPages = Math.ceil(testimonials.length / itemsPerPage);
-
-  const handlePrev = () => {
-    setFade(false);
-    setTimeout(() => {
-      setCurrentIndex((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
-      setFade(true);
-    }, 300);
-  };
-
-  const handleNext = () => {
-    setFade(false);
-    setTimeout(() => {
-      setCurrentIndex((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
-      setFade(true);
-    }, 300);
-  };
-
-  const visibleTestimonials = testimonials.slice(
-    currentIndex * itemsPerPage,
-    (currentIndex + 1) * itemsPerPage
-  );
-
-  return (
-    <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center">
-      
-      {testimonials.length > itemsPerPage && (
-        <button 
-          onClick={handlePrev} 
-          className="absolute -left-2 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 text-[#0f2b5c] border border-slate-200 flex items-center justify-center shadow-md hover:bg-[#ffc107] transition cursor-pointer text-xs sm:text-base"
-          aria-label="Previous"
-        >
-          ←
-        </button>
-      )}
-
-      <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 w-full px-2 sm:px-6 transition-opacity duration-500 ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
-        {visibleTestimonials.map((t, idx) => {
-          const profileImg = t.image_path ? (t.image_path.startsWith('http') ? t.image_path : `/${t.image_path}`) : null;
-          return (
-            <div key={t.id || idx} className="w-full flex justify-center">
-              <div className="group relative flex flex-col justify-between p-4 sm:p-8 rounded-[16px] sm:rounded-[24px] bg-slate-50/80 shadow-[0_10px_30px_rgba(15,43,92,0.06)] border border-slate-200/60 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(15,43,92,0.12)] hover:bg-white w-full max-w-[360px] sm:max-w-[380px] min-h-[220px] sm:min-h-[360px]">
-                
-                <div className="overflow-hidden">
-                  <div className="text-[#ffc107] mb-1 sm:mb-2 text-2xl sm:text-4xl font-serif font-black leading-none select-none">“</div>
-                  <p className="text-slate-600 text-xs sm:text-xs md:text-sm leading-relaxed mb-4 sm:mb-6 font-normal break-words overflow-hidden">
-                    {t.quote}
-                  </p>
-                </div>
-
-                <div className="pt-3 sm:pt-4 border-t border-slate-200/60 mt-auto flex items-center gap-3">
-                  {profileImg && (
-                    <img src={profileImg} alt={t.name} className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border border-slate-200 shrink-0 shadow-sm" />
-                  )}
-                  <div>
-                    <h4 className="font-extrabold text-xs sm:text-xs md:text-sm text-[#0f2b5c] truncate">
-                      {t.name}
-                    </h4>
-                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5 truncate">
-                      {t.role}
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {testimonials.length > itemsPerPage && (
-        <button 
-          onClick={handleNext} 
-          className="absolute -right-2 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-100 text-[#0f2b5c] border border-slate-200 flex items-center justify-center shadow-md hover:bg-[#ffc107] transition cursor-pointer text-xs sm:text-base"
-          aria-label="Next"
-        >
-          →
-        </button>
-      )}
-
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 mt-8 sm:mt-12 z-20">
-          {[...Array(totalPages)].map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => {
-                setFade(false);
-                setTimeout(() => {
-                  setCurrentIndex(idx);
-                  setFade(true);
-                }, 300);
-              }}
-              className={`h-2 rounded-full transition-all cursor-pointer ${currentIndex === idx ? 'w-6 sm:w-8 bg-[#ffc107]' : 'w-2 bg-slate-300'}`}
-              aria-label={`Go to page ${idx + 1}`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export default function Home({ homeSetting, projects = [], branches = [], testimonials = [], activePoster, latestPosts = [] }) {
+export default function Home({ homeSetting, projects = [], branches = [], activePoster, latestPosts = [], totalVisitors = 0 }) {
   const [showAll, setShowAll] = useState(false);
 
   // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME ---
@@ -421,7 +309,7 @@ export default function Home({ homeSetting, projects = [], branches = [], testim
               <span>Lihat Semua Layanan</span>
               <span>→</span>
             </a>
-          </div>
+            </div>
         </div>
       </section>
 
@@ -475,15 +363,16 @@ export default function Home({ homeSetting, projects = [], branches = [], testim
               </p>
             </div>
 
+            {/* --- BAGIAN JANGKAUAN DIGITAL (DATA REAL PENGUNJUNG WEBSITE) --- */}
             <div className="flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
               <div className="relative w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full border-4 border-white/10 border-t-[#ffc107] border-r-[#ffc107] p-2 flex flex-col items-center justify-center bg-[#0f2b5c]/40 backdrop-blur-sm shadow-lg group-hover:scale-105 transition-transform duration-500">
                 <div className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-none mb-1 flex items-center">
-                  <AnimatedCounter targetNumber={27} suffix="" />
+                  <AnimatedCounter targetNumber={totalVisitors} suffix="+" />
                 </div>
-                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Lokasi Operasional</div>
+                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Jangkauan Digital</div>
               </div>
               <p className="text-white text-[10px] sm:text-xs leading-relaxed mt-3 sm:mt-4 max-w-[160px]">
-                Menjangkau berbagai wilayah operasional untuk memberikan dukungan layanan terbaik di Indonesia.
+                Total kunjungan pengguna yang mengakses layanan dan informasi melalui platform digital kami.
               </p>
             </div>
 
@@ -604,7 +493,7 @@ export default function Home({ homeSetting, projects = [], branches = [], testim
               {
                 id: 4,
                 slug: "konsultasi-teknis",
-                title: "servis unit",
+                title: "Servis Unit",
                 image_path: "/images/featured-service4.jpg"
               }
             ].map((srv, idx) => (
@@ -625,24 +514,26 @@ export default function Home({ homeSetting, projects = [], branches = [], testim
         </div>
       </section>
 
-      {/* 7. SECTION CUSTOMER TESTIMONIALS (DINAMIS DARI DATABASE) */}
+      {/* 7. SECTION VALUE PROPOSITION (STATIS - TANPA SLIDER TESTIMONI) */}
       <section id="testimonials" className="relative w-full overflow-hidden bg-white py-28 sm:py-24 md:py-32" data-aos="fade-up" data-aos-duration="2000">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-10 xl:px-14">
-          <div className="mx-auto max-w-3xl text-center mb-14 sm:mb-16" data-aos="fade-up">
+          <div className="mx-auto max-w-4xl text-center mb-14 sm:mb-16" data-aos="fade-up">
             <div className="mb-3 sm:mb-4 flex items-center justify-center gap-3 sm:gap-4">
               <span className="h-[2px] w-6 sm:w-8 bg-[#ffc107]"></span>
-              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-[#ffc107]" translate="no">CUSTOMER TESTIMONIALS</span>
+              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-[#ffc107]" translate="no">THE FUTURE OF SMART HEAVY EQUIPMENT SERVICE</span>
               <span className="h-[2px] w-6 sm:w-8 bg-[#ffc107]"></span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black leading-tight tracking-tight text-[#0f2b5c] sm:text-4xl md:text-5xl">
-              Apa Kata <span className="text-[#ffc107]">Mereka?</span>
+              Building a Smarter Future for <span className="text-[#ffc107]">Heavy Equipment Services</span>
             </h2>
             <div className="mx-auto mt-4 sm:mt-5 h-1 w-10 sm:w-12 rounded-full bg-[#ffc107]"></div>
-            <p className="mx-auto mt-4 sm:mt-5 max-w-xl text-xs sm:text-sm leading-relaxed text-slate-600">
-              Kepercayaan pelanggan adalah bagian penting dari perjalanan kami. Berikut pengalaman mereka bekerja sama dengan tim kami.
+            <p className="mx-auto mt-4 sm:mt-5 max-w-3xl text-xs sm:text-sm leading-relaxed text-slate-600">
+              PT Servistama Pro Indonesia berkomitmen untuk memberikan layanan terbaik dalam mendukung kebutuhan industri pertambangan melalui perawatan, perbaikan, garansi, dan dukungan teknis alat berat XCMG. Dengan tenaga profesional dan pengalaman di bidangnya, kami terus mengutamakan kualitas layanan, keandalan, serta kepuasan pelanggan.
             </p>
           </div>
-          <TestimonialsSlider testimonials={testimonials} />
+          <p className="text-center font-bold text-[#0f2b5c] text-xs sm:text-sm mt-8 sm:mt-10 tracking-wide">
+            Smart Service. Maximum Uptime. Trusted Performance.
+          </p>
         </div>
       </section>
 

@@ -641,7 +641,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
                 <div className="flex items-center justify-center gap-3 mb-4">
                   <span className="w-8 h-[2px] bg-[#ffc107]" />
                   <span className="text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-[#0b2348]">
-                    TESTIMONI MAHASISWA MAGANG
+                    INTERNSHIP STUDENT TESTIMONIALS
                   </span>
                   <span className="w-8 h-[2px] bg-[#ffc107]" />
                 </div>
