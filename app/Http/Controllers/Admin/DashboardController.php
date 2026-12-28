@@ -10,7 +10,6 @@ use App\Models\HomeSetting;
 use App\Models\Project;
 use App\Models\Branch;
 use App\Models\Product;
-use App\Models\SparePart;
 use App\Models\Article;
 use App\Models\MediaGallery;
 use App\Models\Testimonial;
@@ -22,22 +21,24 @@ use App\Models\JobVacancy;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\CompanyHistory;
-use App\Models\HseGallery; // <-- TAMBAHKAN MODEL HSE GALLERY DI SINI
+use App\Models\HseGallery; 
+use App\Models\TrainingProgram;
+use App\Models\TrainingGallery;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        // Mengambil path file PDF katalog produk dan spare part secara permanen dari database
+        // Mengambil path file PDF katalog produk secara permanen dari database
         $productCatalog = Setting::where('key', 'product_catalog_pdf')->first();
-        $sparePartCatalog = Setting::where('key', 'spare_part_catalog_pdf')->first();
+        // Mengambil path file PDF Company Profile secara permanen dari database
+        $companyProfile = Setting::where('key', 'company_profile_catalog_pdf')->first();
 
         return Inertia::render('Admin/Dashboard', [
             'homeSetting'           => HomeSetting::first(),
             'projects'              => Project::latest()->get(),
             'branches'              => Branch::all(),
             'products'              => Product::all(),
-            'spareParts'            => SparePart::all(),
             'articles'              => Article::latest()->get(), 
             'mediaGalleries'        => MediaGallery::all(),
             'testimonials'          => Testimonial::latest()->get(),
@@ -49,15 +50,14 @@ class DashboardController extends Controller
             'customers'             => Customer::all(),
             'jobVacancies'          => JobVacancy::latest()->get(),
             'services'              => Service::latest()->get(),
-            'hseGalleries'          => HseGallery::latest()->get(), // <-- TAMBAHKAN PROP INI AGAR TERKIRIM KE REACT
+            'hseGalleries'          => HseGallery::latest()->get(), 
+            'trainingPrograms'      => TrainingProgram::latest()->get(),
+            'trainingGalleries'     => TrainingGallery::latest()->get(),
             
-            // Menyediakan data katalog PDF utama secara terpisah untuk Produk dan Spare Part
+            // Menyediakan data katalog PDF utama untuk Produk
             'productCatalogPdf'     => $productCatalog ? $productCatalog->value : null,
-            'sparePartCatalogPdf'   => $sparePartCatalog ? $sparePartCatalog->value : null,
-            
-            // Variabel pendukung lainnya
-            'explodedImagesMap'     => session('spare_part_exploded_images', []),
-            'explodedPartsDataMap'  => session('spare_part_exploded_parts_data', []),
+            // Menyediakan data PDF Company Profile untuk halaman About
+            'companyProfileFile'    => $companyProfile ? $companyProfile->value : null,
         ]);
     }
 }

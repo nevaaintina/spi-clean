@@ -66,10 +66,20 @@ function AnimatedCounter({ targetNumber, suffix = "" }) {
 export default function Home({ homeSetting, projects = [], branches = [], activePoster, latestPosts = [], totalVisitors = 0 }) {
   const [showAll, setShowAll] = useState(false);
 
-  // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME ---
-  const foundingYear = 2022; // Ubah tahun ini sesuai dengan tahun perusahaan mulai dibangun
-  const currentYear = new Date().getFullYear();
-  const calculatedExperienceYears = Math.max(1, currentYear - foundingYear);
+  // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME (LAHIR SPI: 15 APRIL 2022) ---
+  const today = new Date();
+  const foundingYear = 2022;
+  const foundingMonth = 3; // April (0 = Januari, 1 = Februari, 2 = Maret, 3 = April)
+  const foundingDay = 15;
+
+  let yearsDiff = today.getFullYear() - foundingYear;
+  if (
+    today.getMonth() < foundingMonth ||
+    (today.getMonth() === foundingMonth && today.getDate() < foundingDay)
+  ) {
+    yearsDiff -= 1;
+  }
+  const calculatedExperienceYears = Math.max(1, yearsDiff);
 
   // Inisialisasi AOS (Animate On Scroll)
   useEffect(() => {

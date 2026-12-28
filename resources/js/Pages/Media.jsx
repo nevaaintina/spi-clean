@@ -364,11 +364,11 @@ export default function Media({ mediaGalleries = [] }) {
     const cat = item.category?.trim().toLowerCase() || '';
     const path = item.file_path || '';
     const isVid = item.media_type?.toLowerCase().includes('video') || path.endsWith('.mp4') || path.endsWith('.mov') || path.endsWith('.avi');
-    return !isVid && cat !== 'drone video';
+    return !item.instagram_url && Boolean(path) && !isVid && cat !== 'drone video';
   });
 
   const getRandomStoryImages = () => {
-    const sourceList = nonDroneMediaList.length > 0 ? nonDroneMediaList : activeMediaList;
+    const sourceList = nonDroneMediaList.length > 0 ? nonDroneMediaList : fallbackMediaItems.filter(i => i.category !== 'Drone Video');
     const shuffled = [...sourceList].sort(() => 0.5 - Math.random());
     return shuffled.slice(0, 3);
   };
@@ -376,7 +376,7 @@ export default function Media({ mediaGalleries = [] }) {
   const [randomStoryImages] = useState(getRandomStoryImages);
 
   const droneVideoList = activeMediaList.filter(item => 
-    item.category?.trim().toLowerCase() === 'drone video'
+    item.category?.trim().toLowerCase() === 'drone video' && Boolean(item.file_path)
   );
 
   const fallbackDroneVideos = [
@@ -776,7 +776,7 @@ export default function Media({ mediaGalleries = [] }) {
           </button>
 
           <div 
-            className="relative max-w-xl w-full flex flex-col items-center my-auto py-4" 
+            className={`relative ${modalImage.isInstagram ? 'max-w-xl' : 'max-w-7xl'} w-full flex flex-col items-center my-auto py-4`} 
             onClick={e => e.stopPropagation()}
           >
             {modalImage.isInstagram ? (
@@ -812,7 +812,7 @@ export default function Media({ mediaGalleries = [] }) {
                 <img 
                   src={modalImage.url} 
                   alt={modalImage.title} 
-                  className="max-w-full max-h-[85vh] object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/10" 
+                  className="w-auto max-w-[95vw] h-[80vh] sm:h-[88vh] object-contain rounded-xl sm:rounded-2xl shadow-2xl border border-white/10" 
                 />
                 <p className="text-white text-xs sm:text-sm font-semibold mt-3 text-center">{modalImage.title}</p>
               </div>

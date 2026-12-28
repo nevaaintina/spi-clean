@@ -152,7 +152,7 @@ export default function ProductIndex({ products = [], catalogPdfUrl = null }) {
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
                 </svg>
-                DOWNLOAD KATALOG
+                DOWNLOAD PRODUCT SHOWCASE
               </button>
             </div>
           </div>

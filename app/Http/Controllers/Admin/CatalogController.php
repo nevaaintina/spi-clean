@@ -12,7 +12,7 @@ class CatalogController extends Controller
     public function update(Request $request)
     {
         $request->validate([
-            'type' => 'required|in:product,spare_part',
+            'type' => 'required|in:product,company_profile',
             'catalog_pdf' => 'required|mimes:pdf|max:25600',
         ], [
             'catalog_pdf.required' => 'Silakan pilih file PDF terlebih dahulu.',
@@ -44,7 +44,10 @@ class CatalogController extends Controller
             ['value' => $relativePath]
         );
 
-        $labelName = $type === 'product' ? 'Katalog Produk' : 'Katalog Spare Part';
+        $labelName = match ($type) {
+            'product' => 'Katalog Produk',
+            'company_profile' => 'Company Profile',
+        };
 
         return redirect()->back()->with('success', $labelName . ' berhasil diperbarui dan disimpan secara permanen!');
     }
@@ -53,7 +56,7 @@ class CatalogController extends Controller
     public function destroy(Request $request)
     {
         $request->validate([
-            'type' => 'required|in:product,spare_part',
+            'type' => 'required|in:product,company_profile',
         ]);
 
         $type = $request->type;
@@ -68,7 +71,10 @@ class CatalogController extends Controller
             $setting->delete();
         }
 
-        $labelName = $type === 'product' ? 'Katalog Produk' : 'Katalog Spare Part';
+        $labelName = match ($type) {
+            'product' => 'Katalog Produk',
+            'company_profile' => 'Company Profile',
+        };
 
         return redirect()->back()->with('success', $labelName . ' berhasil dihapus.');
     }

@@ -20,6 +20,8 @@ use App\Models\JobVacancy;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\HseGallery;
+use App\Models\TrainingProgram;
+use App\Models\TrainingGallery;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\JobApplicationController;
@@ -146,17 +148,21 @@ Route::get('/hse', function () {
 
 Route::get('/about', function () {
     return Inertia::render('About/Index', [
-        'companyHistories' => CompanyHistory::orderBy('year', 'asc')->get(),
-        'milestones'       => Milestone::orderBy('year', 'desc')->get(),
-        'managementTeam'   => TeamMember::all(),
-        'customers'        => Customer::all(),
-        'totalVisitors'    => DB::table('visitors')->count(),
+        'companyHistories'   => CompanyHistory::orderBy('year', 'asc')->get(),
+        'milestones'         => Milestone::orderBy('year', 'desc')->get(),
+        'managementTeam'     => TeamMember::all(),
+        'customers'          => Customer::all(),
+        'totalVisitors'      => DB::table('visitors')->count(),
+        'companyProfileFile' => Setting::where('key', 'company_profile_catalog_pdf')->value('value'),
     ]);
 });
 
 // ==================== RUTE PUBLIK TRAINING CENTER ====================
 Route::get('/training-center', function () {
-    return Inertia::render('TrainingCenter');
+    return Inertia::render('TrainingCenter', [
+        'trainingPrograms'  => TrainingProgram::latest()->get(),
+        'trainingGalleries' => TrainingGallery::latest()->get(),
+    ]);
 })->name('training-center');
 
 
@@ -177,12 +183,12 @@ use App\Http\Controllers\Admin\MilestoneController;
 use App\Http\Controllers\Admin\CompanyHistoryController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\CustomerController;
-use App\Http\Controllers\Admin\SparePartController as AdminSparePartController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\MediaGalleryController;
 use App\Http\Controllers\Admin\JobVacancyController;
 use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\Admin\HseController;
+use App\Http\Controllers\Admin\TrainingCenterController;
 
 Route::get('/admin', [DashboardController::class, 'index'])->name('admin.dashboard')->middleware(['auth']);
 
@@ -227,16 +233,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::put('/hse-galleries/{id}', [HseController::class, 'update'])->name('hse-galleries.update');
     Route::delete('/hse-galleries/{id}', [HseController::class, 'destroy'])->name('hse-galleries.destroy');
 
+    // Rute CRUD Admin Training Center
+    Route::post('/training-programs', [TrainingCenterController::class, 'storeProgram'])->name('training-programs.store');
+    Route::put('/training-programs/{id}', [TrainingCenterController::class, 'updateProgram'])->name('training-programs.update');
+    Route::delete('/training-programs/{id}', [TrainingCenterController::class, 'destroyProgram'])->name('training-programs.destroy');
+
+    Route::post('/training-galleries', [TrainingCenterController::class, 'storeGallery'])->name('training-galleries.store');
+    Route::delete('/training-galleries/{id}', [TrainingCenterController::class, 'destroyGallery'])->name('training-galleries.destroy');
+
     Route::post('/job-vacancies', [JobVacancyController::class, 'store'])->name('job-vacancies.store');
     Route::put('/job-vacancies/{jobVacancy}', [JobVacancyController::class, 'update'])->name('job-vacancies.update');
     Route::delete('/job-vacancies/{jobVacancy}', [JobVacancyController::class, 'destroy'])->name('job-vacancies.destroy');
 
     Route::post('/catalogs/update', [CatalogController::class, 'update'])->name('catalogs.update');
     Route::delete('/catalogs/delete', [CatalogController::class, 'destroy'])->name('catalogs.destroy');
-
-    Route::post('/spare-parts', [AdminSparePartController::class, 'store'])->name('spare-parts.store');
-    Route::put('/spare-parts/{sparePart}', [AdminSparePartController::class, 'update'])->name('spare-parts.update');
-    Route::post('/spare-parts/catalog-config', [AdminSparePartController::class, 'storeCatalogConfig'])->name('spare-parts.catalog-config');
-    Route::delete('/spare-parts/catalog-config/{assemblyName}', [AdminSparePartController::class, 'destroyCatalogConfig'])->name('spare-parts.catalog-config.destroy');
-    Route::delete('/spare-parts/{sparePart}', [AdminSparePartController::class, 'destroy'])->name('spare-parts.destroy');
 });

@@ -233,6 +233,14 @@ const IconArrow = (props) => (
   </svg>
 );
 
+const IconDownload = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+);
+
 function OrganizationCard({ children, className = "" }) {
   return (
     <div className={`absolute bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-center p-2 text-center transition-all hover:border-[#FFC107] hover:shadow-md ${className}`}>
@@ -241,14 +249,33 @@ function OrganizationCard({ children, className = "" }) {
   );
 }
 
-export default function Index({ companyHistories = [], milestones = [], managementTeam = [], customers = [], totalVisitors = 0 }) {
+export default function Index({
+  companyHistories = [],
+  milestones = [],
+  managementTeam = [],
+  customers = [],
+  totalVisitors = 0,
+  companyProfileFile = null,
+}) {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isProfilePdfOpen, setIsProfilePdfOpen] = useState(false);
   const [selectedHistoryIndex, setSelectedHistoryIndex] = useState(null);
   const [historyCamera, setHistoryCamera] = useState({ x: 0, y: 0, scale: 1 });
   const [historyViewportHeight, setHistoryViewportHeight] = useState(null);
   const historyViewportRef = useRef(null);
   const historyItemRefs = useRef([]);
   const [isHeroLoaded, setIsHeroLoaded] = useState(false);
+
+  // Normalisasi URL file PDF Company Profile dari dashboard admin
+  const rawProfileFileUrl =
+    typeof companyProfileFile === "string"
+      ? companyProfileFile
+      : companyProfileFile?.file_path || companyProfileFile?.url || "";
+  const profileFileUrl = rawProfileFileUrl
+    ? rawProfileFileUrl.startsWith("http") || rawProfileFileUrl.startsWith("/")
+      ? rawProfileFileUrl
+      : `/${rawProfileFileUrl}`
+    : "";
 
   useEffect(() => {
     const timer = setTimeout(() => setIsHeroLoaded(true), 200);
@@ -306,18 +333,33 @@ export default function Index({ companyHistories = [], milestones = [], manageme
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && selectedHistoryIndex !== null) {
-        handleResetHistoryZoom();
+      if (e.key === "Escape") {
+        if (selectedHistoryIndex !== null) {
+          handleResetHistoryZoom();
+        }
+        if (isProfilePdfOpen) {
+          setIsProfilePdfOpen(false);
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedHistoryIndex]);
+  }, [selectedHistoryIndex, isProfilePdfOpen]);
 
-  // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME ---
-  const foundingYear = 2022; // Ubah tahun ini sesuai dengan tahun perusahaan mulai dibangun
-  const currentYear = new Date().getFullYear();
-  const calculatedExperienceYears = Math.max(1, currentYear - foundingYear);
+  // --- HITUNG TAHUN PENGALAMAN SECARA OTOMATIS & REAL-TIME (LAHIR SPI: 15 APRIL 2022) ---
+  const today = new Date();
+  const foundingYear = 2022;
+  const foundingMonth = 3; // April (0 = Januari, 1 = Februari, 2 = Maret, 3 = April)
+  const foundingDay = 15;
+
+  let yearsDiff = today.getFullYear() - foundingYear;
+  if (
+    today.getMonth() < foundingMonth ||
+    (today.getMonth() === foundingMonth && today.getDate() < foundingDay)
+  ) {
+    yearsDiff -= 1;
+  }
+  const calculatedExperienceYears = Math.max(1, yearsDiff);
 
   const whoWeAreStats = [
     { icon: IconCheckBadge, value: "100%", label: "Dukungan Teknis" },
@@ -413,13 +455,26 @@ export default function Index({ companyHistories = [], milestones = [], manageme
                 isHeroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
             >
-              <a 
-                href="#company-profile"
-                className="group inline-flex items-center gap-2 rounded-md bg-[#FFC107] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0B1220] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#e6ac00] hover:shadow-lg"
-              >
-                Company Profile
-                <IconArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-500 group-hover:translate-x-1" />
-              </a> 
+              {profileFileUrl ? (
+                <a
+                  href={profileFileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#FFC107] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0B1220] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#e6ac00] hover:shadow-lg cursor-pointer"
+                >
+                  Company Profile
+                  <IconArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-500 group-hover:translate-x-1" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsProfilePdfOpen(true)}
+                  className="group inline-flex items-center gap-2 rounded-md bg-[#FFC107] px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0B1220] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#e6ac00] hover:shadow-lg cursor-pointer"
+                >
+                  Company Profile
+                  <IconArrow className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-500 group-hover:translate-x-1" />
+                </button>
+              )}
               <Link
                 href="/services"
                 className="group inline-flex items-center gap-2 rounded-md border border-white/60 bg-white/10 backdrop-blur-xs px-4 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white transition-all duration-500 hover:-translate-y-0.5 hover:border-white hover:bg-white/20"
@@ -1074,6 +1129,66 @@ export default function Index({ companyHistories = [], milestones = [], manageme
           </div>
         </section>
       </Reveal>
+
+      {/* ============================== MODAL POP-UP PDF COMPANY PROFILE ============================== */}
+      {isProfilePdfOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setIsProfilePdfOpen(false)}
+        >
+          <div
+            className="relative flex h-[85vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header Modal */}
+            <div className="flex items-center justify-between border-b border-slate-200 bg-[#0F2B5C] px-4 py-3 text-white sm:px-6">
+              <h3 className="text-sm font-bold sm:text-base">
+                Company Profile - PT Servistama Pro Indonesia
+              </h3>
+              <div className="flex items-center gap-2">
+                {profileFileUrl && (
+                  <a
+                    href={profileFileUrl}
+                    download
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#FFC107] px-3 py-1.5 text-xs font-bold text-[#0B1220] transition hover:bg-[#e6ac00]"
+                  >
+                    <IconDownload className="h-3.5 w-3.5" />
+                    Download PDF
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsProfilePdfOpen(false)}
+                  aria-label="Tutup PDF"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-[#0F2B5C] cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            {/* Isi Modal (PDF Viewer / Placeholder) */}
+            <div className="relative flex-1 bg-slate-100">
+              {profileFileUrl ? (
+                <iframe
+                  src={profileFileUrl}
+                  title="Company Profile PDF"
+                  className="h-full w-full border-0"
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+                  <p className="text-base font-bold text-[#0F2B5C]">
+                    File PDF Company Profile Belum Tersedia
+                  </p>
+                  <p className="mt-2 max-w-md text-xs sm:text-sm text-slate-600">
+                    Buku Company Profile sedang disiapkan. Setelah diunggah melalui dashboard admin, file PDF akan otomatis tampil di sini.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ============================== MODAL POP-UP VIDEO ============================== */}
       {isVideoOpen && (

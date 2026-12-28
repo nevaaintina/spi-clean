@@ -9,6 +9,7 @@ use App\Models\TeamMember;
 use App\Models\Customer;
 use App\Models\Branch;
 use App\Models\Visitor;
+use App\Models\Setting;
 
 class AboutController extends Controller
 {
@@ -21,6 +22,7 @@ class AboutController extends Controller
             'customers' => Customer::all(),
             'branches' => Branch::all(), // Untuk peta interaktif pelanggan
             'totalVisitors' => Visitor::count(),
+            'companyProfileFile' => Setting::where('key', 'company_profile_catalog_pdf')->value('value'),
         ]);
     }
 }

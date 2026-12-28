@@ -92,10 +92,10 @@ export default function Navbar() {
             : 'bg-white/85 backdrop-blur-sm border-slate-100 shadow-sm py-2.5 sm:py-3.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-2">
           
           {/* LOGO & NAMA PT SISI KIRI (RESPONSIF MOBILE & DESKTOP) */}
-          <a href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 lg:mr-6 notranslate">
+          <a href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0 lg:mr-3 xl:mr-6 notranslate">
             <div className="h-7 sm:h-9 md:h-10 flex items-center shrink-0">
               <img 
                 src="/images/logo.png" 
@@ -104,20 +104,20 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col justify-center">
-              <span className="text-xs sm:text-sm md:text-base font-black text-[#0f2b5c] tracking-tight leading-none group-hover:text-[#ffc107] transition-colors">
+              <span className="text-xs sm:text-sm md:text-base font-black text-[#0f2b5c] tracking-tight leading-none group-hover:text-[#ffc107] transition-colors whitespace-nowrap">
                 PT. Servistama Pro Indonesia
               </span>
             </div>
           </a>
 
           {/* MENU UTAMA (DESKTOP) */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2 font-bold text-xs md:text-sm text-[#0f2b5c]">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 font-bold text-xs xl:text-sm text-[#0f2b5c]">
             
             {/* Home Dropdown */}
             <div className="relative">
               <button 
                 onClick={() => handleMenuClick('home')} 
-                className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 flex items-center gap-1 focus:outline-none hover:text-[#ffc107] ${
+                className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 flex items-center gap-1 whitespace-nowrap focus:outline-none hover:text-[#ffc107] ${
                   activeMenu === 'home' || isActive('/') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'
                 }`}
               >
@@ -147,7 +147,7 @@ export default function Navbar() {
             <div className="relative">
               <button 
                 onClick={() => handleMenuClick('about')} 
-                className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 flex items-center gap-1 focus:outline-none hover:text-[#ffc107] cursor-pointer ${
+                className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 flex items-center gap-1 whitespace-nowrap focus:outline-none hover:text-[#ffc107] cursor-pointer ${
                   activeMenu === 'about' || isParentActive(['/about', '/why-choose-us', '/esg', '/hse']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'
                 }`}
               >
@@ -168,43 +168,43 @@ export default function Navbar() {
             </div>
 
             {/* Products */}
-            <a href="/products" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isParentActive(['/products']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/products" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isParentActive(['/products']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('products', 'Products')}
             </a>
 
             {/* Services */}
-            <a href="/services" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isParentActive(['/services']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/services" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isParentActive(['/services']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('services', 'Services')}
             </a>
 
             {/* Training Center */}
-            <a href="/training-center" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isParentActive(['/training-center']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/training-center" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isParentActive(['/training-center']) ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('trainingCenter', 'Training Center')}
             </a>
 
             {/* Knowledge */}
-            <a href="/knowledge" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isActive('/knowledge') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/knowledge" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isActive('/knowledge') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('knowledge', 'Knowledge')}
             </a>
 
             {/* Media */}
-            <a href="/media-gallery" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isActive('/media-gallery') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/media-gallery" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isActive('/media-gallery') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('media', 'Media')}
             </a>
 
             {/* Career */}
-            <a href="/career" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isActive('/career') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/career" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isActive('/career') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('career', 'Career')}
             </a>
 
             {/* Contact */}
-            <a href="/contact-us" className={`px-2.5 py-1.5 transition-all duration-200 border-b-2 hover:text-[#ffc107] ${isActive('/contact-us') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
+            <a href="/contact-us" className={`px-2 xl:px-2.5 py-1.5 transition-all duration-200 border-b-2 whitespace-nowrap hover:text-[#ffc107] ${isActive('/contact-us') ? 'border-[#ffc107] text-[#ffc107]' : 'border-transparent text-[#0f2b5c]'}`}>
               {t('contact', 'Contact')}
             </a>
           </nav>
 
           {/* BENDERA SAJA (DESKTOP) */}
-          <div className="hidden lg:flex items-center space-x-2.5 text-sm shrink-0">
+          <div className="hidden lg:flex items-center space-x-2 xl:space-x-2.5 text-sm shrink-0 ml-2">
             <button 
               onClick={() => changeLanguage('id')} 
               className="flex items-center transition cursor-pointer opacity-100 hover:scale-110 focus:outline-none" 

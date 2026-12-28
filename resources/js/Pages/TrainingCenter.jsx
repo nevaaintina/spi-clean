@@ -4,11 +4,15 @@ import Navbar from "@/Components/Navbar";
 import Footer from "@/Components/Footer";
 
 /**
- * HELPER ASSET PUBLIC LARAVEL
- * Memastikan path selalu mengarah langsung ke folder `public/` aplikasi
- * baik di environment local (`127.0.0.1:8000`) maupun production.
+- HELPER ASSET PUBLIC LARAVEL
+- Memastikan path selalu mengarah langsung ke folder `public/` aplikasi
+- baik di environment local (`127.0.0.1:8000`) maupun production.
  */
 function publicAsset(path) {
+  if (!path) return "";
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   if (typeof window !== "undefined" && window.location?.origin) {
     return `${window.location.origin}${cleanPath}`;
@@ -17,9 +21,9 @@ function publicAsset(path) {
 }
 
 /**
- * KONFIGURASI ASSET GAMBAR (FOLDER `public/images/training/`)
- * Cukup letakkan atau ganti file foto Anda di folder `public/images/training/`
- * sesuai nama file di bawah ini (mendukung .jpg, .jpeg, .png, dan .webp).
+- KONFIGURASI ASSET GAMBAR (FOLDER `public/images/training/`)
+- Cukup letakkan atau ganti file foto Anda di folder `public/images/training/`
+- sesuai nama file di bawah ini (mendukung .jpg, .jpeg, .png, dan .webp).
  */
 const TRAINING_IMAGES = {
   // Hero Banner -> public/images/training/hero-mining-training.jpg
@@ -51,7 +55,7 @@ const TRAINING_IMAGES = {
 };
 
 /**
- * Fallback URL gambar industri alat berat apabila file di `public/images/training/` belum diisi
+- Fallback URL gambar industri alat berat apabila file di `public/images/training/` belum diisi
  */
 const FALLBACK_IMAGES = {
   miningEquipment:
@@ -69,9 +73,9 @@ const FALLBACK_IMAGES = {
 };
 
 /**
- * DATA PROGRAM PELATIHAN
+- DATA DEFAULT PROGRAM PELATIHAN (DIGUNAKAN JIKA DATABASE MASIH KOSONG)
  */
-const CUSTOMER_PROGRAMS = [
+const DEFAULT_CUSTOMER_PROGRAMS = [
   {
     id: "on-site-operator",
     title: "On-Site Operator Training",
@@ -101,7 +105,7 @@ const CUSTOMER_PROGRAMS = [
   },
 ];
 
-const EMPLOYEE_PROGRAMS = [
+const DEFAULT_EMPLOYEE_PROGRAMS = [
   {
     id: "xcmg-principal",
     title: "XCMG Principal Training",
@@ -140,7 +144,7 @@ const EMPLOYEE_PROGRAMS = [
   },
 ];
 
-const GALLERY_ACTIVITIES = [
+const DEFAULT_GALLERY_ACTIVITIES = [
   {
     id: "activity-1",
     title: "Operator Training di Area Pertambangan",
@@ -184,16 +188,17 @@ const GALLERY_ACTIVITIES = [
 ];
 
 /**
- * KOMPONEN REUSABLE: PUBLIC IMAGE WITH AUTO EXTENSION & FALLBACK
- * Membaca gambar langsung dari folder `public/`, otomatis mencoba ekstensi umum
- * (.jpg, .jpeg, .png, .webp) jika file asli di `public` memakai ekstensi berbeda,
- * dan hanya memakai fallback jika file benar-benar belum ada di `public`.
+- KOMPONEN REUSABLE: PUBLIC IMAGE WITH AUTO EXTENSION & FALLBACK
+- Membaca gambar langsung dari folder `public/`, otomatis mencoba ekstensi umum
+- (.jpg, .jpeg, .png, .webp) jika file asli di `public` memakai ekstensi berbeda,
+- dan hanya memakai fallback jika file benar-benar belum ada di `public`.
  */
 function SafeImage({ src, fallback, alt, className }) {
   const [attemptIndex, setAttemptIndex] = useState(0);
 
   const candidates = React.useMemo(() => {
     const resolved = publicAsset(src);
+    if (!resolved) return [fallback];
     const match = resolved.match(/^(.*)\.(jpg|jpeg|png|webp)$/i);
     if (!match) {
       return [resolved, fallback];
@@ -232,8 +237,8 @@ function SafeImage({ src, fallback, alt, className }) {
 }
 
 /**
- * KOMPONEN REUSABLE: REVEAL ON SCROLL
- * Memberikan animasi masuk yang halus dan profesional saat section terlihat di viewport
+- KOMPONEN REUSABLE: REVEAL ON SCROLL
+- Memberikan animasi masuk yang halus dan profesional saat section terlihat di viewport
  */
 function RevealSection({ children, className = "" }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -270,24 +275,24 @@ function RevealSection({ children, className = "" }) {
 }
 
 /**
- * HELPER: Menghitung string CSS grid-template-columns dinamis berbasis fr
- * Browser menginterpolasi perubahan unit `fr` secara native dan sangat halus
+- HELPER: Menghitung string CSS grid-template-columns dinamis berbasis fr
+- Browser menginterpolasi perubahan unit `fr` secara native dan sangat halus
  */
 function getGridTemplateColumns(total, activeIndex) {
-  if (activeIndex === null) {
-    return Array(total).fill("1fr").join(" ");
+  if (activeIndex === null || total <= 1) {
+    return Array(Math.max(total, 1)).fill("1fr").join(" ");
   }
-  const expandedRatio = total === 3 ? "2fr" : "2.15fr";
-  const collapsedRatio = total === 3 ? "1fr" : "0.95fr";
+  const expandedRatio = total <= 3 ? "2fr" : "2.15fr";
+  const collapsedRatio = total <= 3 ? "1fr" : "0.95fr";
   return Array.from({ length: total }, (_, idx) =>
     idx === activeIndex ? expandedRatio : collapsedRatio
   ).join(" ");
 }
 
 /**
- * KOMPONEN REUSABLE: EXPANDABLE TRAINING CARD
- * Menggunakan tinggi tetap (fixed height di desktop) agar elemen di bawahnya
- * tidak pernah ikut naik-turun saat kartu melebar & menyempit
+- KOMPONEN REUSABLE: EXPANDABLE TRAINING CARD
+- Menggunakan tinggi tetap (fixed height di desktop) agar elemen di bawahnya
+- tidak pernah ikut naik-turun saat kartu melebar & menyempit
  */
 function TrainingCard({ program, isExpanded, hasActiveCard, onActivate }) {
   return (
@@ -306,8 +311,8 @@ function TrainingCard({ program, isExpanded, hasActiveCard, onActivate }) {
       <div className="relative h-44 sm:h-48 lg:h-52 w-full overflow-hidden bg-[#E9EDF2] shrink-0">
         <SafeImage
           src={program.image}
-          fallback={program.fallback}
-          alt={program.alt}
+          fallback={program.fallback || FALLBACK_IMAGES.miningEquipment}
+          alt={program.alt || program.title}
           className="w-full h-full object-cover object-center"
         />
         <div
@@ -341,11 +346,74 @@ function TrainingCard({ program, isExpanded, hasActiveCard, onActivate }) {
 }
 
 /**
- * KOMPONEN UTAMA HALAMAN TRAINING CENTER
+- KOMPONEN UTAMA HALAMAN TRAINING CENTER
  */
-export default function TrainingCenter() {
+export default function TrainingCenter({
+  trainingPrograms = [],
+  trainingGalleries = [],
+}) {
   const [activeCustomerIndex, setActiveCustomerIndex] = useState(null);
   const [activeEmployeeIndex, setActiveEmployeeIndex] = useState(null);
+  const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSelectedGalleryImage(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Filter data program dari database berdasarkan kategori
+  const dbCustomerPrograms = (trainingPrograms || [])
+    .filter((item) => item.category === "Customer & Operator Training")
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      image: item.image ? `/${item.image.replace(/^\//, "")}` : "",
+      fallback: FALLBACK_IMAGES.miningEquipment,
+      alt: item.title,
+    }));
+
+  const dbEmployeePrograms = (trainingPrograms || [])
+    .filter((item) => item.category === "Employee Training & Development")
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      image: item.image ? `/${item.image.replace(/^\//, "")}` : "",
+      fallback: FALLBACK_IMAGES.classroomTech,
+      alt: item.title,
+    }));
+
+  // Map data galeri dokumentasi dari database
+  const dbGalleryActivities = (trainingGalleries || []).map((item) => ({
+    id: item.id,
+    title: item.caption || "Training Activity & Documentation",
+    category: "Training Documentation",
+    image: item.image ? `/${item.image.replace(/^\//, "")}` : "",
+    fallback: FALLBACK_IMAGES.miningEquipment,
+    alt: item.caption || "Kegiatan Training Center PT. Servistama Pro Indonesia",
+  }));
+
+  // Gunakan data database jika ada, jika masih kosong gunakan data default bawaan
+  const customerPrograms =
+    dbCustomerPrograms.length > 0
+      ? dbCustomerPrograms
+      : DEFAULT_CUSTOMER_PROGRAMS;
+
+  const employeePrograms =
+    dbEmployeePrograms.length > 0
+      ? dbEmployeePrograms
+      : DEFAULT_EMPLOYEE_PROGRAMS;
+
+  const galleryActivities =
+    dbGalleryActivities.length > 0
+      ? dbGalleryActivities
+      : DEFAULT_GALLERY_ACTIVITIES;
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#0B2345] font-sans antialiased selection:bg-[#FFC400] selection:text-[#0B2345] overflow-x-hidden">
@@ -355,54 +423,50 @@ export default function TrainingCenter() {
 
       <main>
         {/* =================================================================
-    SECTION 2 — HERO BANNER (FULL 1 LAYAR / 100VH)
-================================================================== */}
-<section
-  aria-label="Training Center Hero"
-  className="relative w-full min-h-screen bg-[#0B2345] overflow-hidden flex items-center"
->
-  {/* Background Foto Pelatihan Operator Alat Berat XCMG di Area Tambang */}
-  <SafeImage
-    src="/images/hero-training.png"
-    fallback={FALLBACK_IMAGES.miningEquipment}
-    alt="Pelatihan operator dan teknisi alat berat XCMG PT Servistama Pro Indonesia"
-    className="absolute inset-0 w-full h-full object-cover object-center"
-  />
+            SECTION 2 — HERO BANNER (FULL 1 LAYAR / 100VH)
+        ================================================================== */}
+        <section
+          aria-label="Training Center Hero"
+          className="relative w-full min-h-screen bg-[#0B2345] overflow-hidden flex items-center"
+        >
+          {/* Background Foto Pelatihan Operator Alat Berat XCMG di Area Tambang */}
+          <SafeImage
+            src="/images/hero-training.png"
+            fallback={FALLBACK_IMAGES.miningEquipment}
+            alt="Pelatihan operator dan teknisi alat berat XCMG PT Servistama Pro Indonesia"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
 
-  {/* Dark Navy Overlay Sisi Kiri (Lebih ramping ke kiri agar wajah di tengah & kanan lebih terang) */}
-  <div
-    className="absolute inset-0 bg-gradient-to-r from-[#0B2345] via-[#0B2345]/80 via-35% to-transparent to-65%"
-    aria-hidden="true"
-  />
+          {/* Dark Navy Overlay Sisi Kiri */}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#0B2345] via-[#0B2345]/80 via-35% to-transparent to-65%"
+            aria-hidden="true"
+          />
 
-  {/* Konten Teks Hero */}
-  <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-12 lg:py-0">
-    <div className="max-w-2xl">
-      {/* Label & Heading Utama */}
-      <span className="sr-only">TRAINING CENTER</span>
-      <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold uppercase tracking-tight text-white leading-tight">
-        <span className="inline-block">
-          {/* Accent Garis Kuning tepat sepanjang kata TRAINING */}
-          <span className="block w-full h-1.5 bg-[#FFC400] mb-4" />
-          TRAINING
-        </span>{" "}
-        CENTER
-      </h1>
+          {/* Konten Teks Hero */}
+          <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-12 lg:py-0">
+            <div className="max-w-2xl">
+              <span className="sr-only">TRAINING CENTER</span>
+              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold uppercase tracking-tight text-white leading-tight">
+                <span className="inline-block">
+                  <span className="block w-full h-1.5 bg-[#FFC400] mb-4" />
+                  TRAINING
+                </span>{" "}
+                CENTER
+              </h1>
 
-      {/* Subheading */}
-      <p className="mt-2.5 text-base sm:text-lg lg:text-[20px] font-bold italic text-white/95">
-        Developing Skills. Strengthening Performance.
-      </p>
+              <p className="mt-2.5 text-base sm:text-lg lg:text-[20px] font-bold italic text-white/95">
+                Developing Skills. Strengthening Performance.
+              </p>
 
-      {/* Description */}
-      <p className="mt-3.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-lg">
-        PT. Servistama Pro Indonesia berkomitmen untuk meningkatkan kompetensi teknis pelanggan, operator, serta 
-        karyawan internal melalui program pelatihan dan pengembangan keterampilan di bidang 
-        alat berat XCMG
-      </p>
-    </div>
-  </div>
-</section>
+              <p className="mt-3.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-lg">
+                PT. Servistama Pro Indonesia berkomitmen untuk meningkatkan kompetensi teknis pelanggan, operator, serta 
+                karyawan internal melalui program pelatihan dan pengembangan keterampilan di bidang 
+                alat berat XCMG
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* =================================================================
             SECTION 3 — ABOUT OUR TRAINING
@@ -420,7 +484,6 @@ export default function TrainingCenter() {
                   className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#0B2345] leading-tight tracking-tight"
                 >
                   <span className="inline-block">
-                    {/* Accent Garis Kuning tepat sepanjang kata Building */}
                     <span className="block w-full h-1 bg-[#FFC400] mb-4" />
                     Building
                   </span>{" "}
@@ -429,7 +492,7 @@ export default function TrainingCenter() {
 
                 <p className="mt-4 text-sm sm:text-[15px] text-[#5F6B7A] leading-relaxed">
                   PT Servistama Pro Indonesia menyediakan program pelatihan yang berfokus 
-                  pada peningkatan kompetensi dalam pengoperasian, pemeliharaan, dan pemahaman 
+                  pada peningkatan kompetensi dalam pengoperasian, pemeliharaan dan pemahaman 
                   teknologi alat berat XCMG. Program pelatihan ini terbagi menjadi dua kategori 
                   utama, yaitu pelatihan untuk pelanggan dan operator serta pengembangan kompetensi 
                   teknis bagi karyawan internal SPI.
@@ -454,21 +517,18 @@ export default function TrainingCenter() {
 
               {/* Kolom Kanan: Foto Kegiatan Pengarahan dengan Potongan Geometris Modern */}
               <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[340px] lg:min-h-[370px] bg-[#E9EDF2]">
-                {/* Potongan diagonal industrial di sisi kiri foto pada desktop */}
                 <div
                   className="hidden lg:block absolute inset-y-0 left-0 w-24 bg-[#FFFFFF] z-10 pointer-events-none"
                   style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
                   aria-hidden="true"
                 />
 
-                {/* Garis aksen diagonal Industrial Gray di sisi kiri */}
                 <div
                   className="hidden lg:block absolute inset-y-0 left-0 w-28 bg-[#E9EDF2]/80 z-0 pointer-events-none"
                   style={{ clipPath: "polygon(0 0, 100% 0, 18% 100%, 0 100%)" }}
                   aria-hidden="true"
                 />
 
-                {/* Foto Instruktur Memberikan Pengarahan */}
                 <SafeImage
                   src="/images/about-training.png"
                   fallback={FALLBACK_IMAGES.fieldBriefing}
@@ -495,7 +555,6 @@ export default function TrainingCenter() {
                 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#0B2345] tracking-tight"
               >
                 <span className="inline-block">
-                  {/* Accent Garis Kuning tepat sepanjang frasa Our Training */}
                   <span className="block w-full h-1 bg-[#FFC400] mb-3.5" />
                   Our Training
                 </span>{" "}
@@ -506,12 +565,10 @@ export default function TrainingCenter() {
             {/* Susunan Vertikal: Kategori A di Atas, Kategori B di Bawah */}
             <div className="space-y-14 lg:space-y-16">
               {/* -----------------------------------------------------------
-                  CATEGORY A — CUSTOMER & OPERATOR TRAINING (3 Cards)
+                  CATEGORY A — CUSTOMER & OPERATOR TRAINING
               ------------------------------------------------------------ */}
               <div className="flex flex-col">
-                {/* Header Bar Kategori A */}
                 <div className="relative bg-[#0B2345] text-white px-5 py-4 flex items-center gap-3 overflow-hidden">
-                  {/* Inline SVG Icon: Operator / Safety Helmet */}
                   <span className="text-[#FFC400] shrink-0" aria-hidden="true">
                     <svg
                       className="w-6 h-6"
@@ -533,19 +590,17 @@ export default function TrainingCenter() {
                   </h3>
                 </div>
 
-                {/* Deskripsi Kategori A */}
                 <p className="mt-4 mb-7 text-sm sm:text-[15px] text-[#5F6B7A] leading-relaxed max-w-3xl">
                   Program pelatihan yang ditujukan bagi pelanggan dan operator
                   untuk meningkatkan keterampilan dalam pengoperasian serta
                   pemeliharaan alat berat XCMG di area pertambangan.
                 </p>
 
-                {/* Row 3 Interactive Sliding Cards Kategori A (CSS Grid Smooth Transition) */}
                 <div
                   onMouseLeave={() => setActiveCustomerIndex(null)}
                   style={{
                     gridTemplateColumns: getGridTemplateColumns(
-                      CUSTOMER_PROGRAMS.length,
+                      customerPrograms.length,
                       activeCustomerIndex
                     ),
                     transition:
@@ -553,7 +608,7 @@ export default function TrainingCenter() {
                   }}
                   className="grid grid-cols-1 lg:grid-cols-none gap-5 lg:gap-6 items-stretch"
                 >
-                  {CUSTOMER_PROGRAMS.map((program, index) => (
+                  {customerPrograms.map((program, index) => (
                     <TrainingCard
                       key={program.id}
                       program={program}
@@ -566,12 +621,10 @@ export default function TrainingCenter() {
               </div>
 
               {/* -----------------------------------------------------------
-                  CATEGORY B — EMPLOYEE TRAINING & DEVELOPMENT (4 Cards)
+                  CATEGORY B — EMPLOYEE TRAINING & DEVELOPMENT
               ------------------------------------------------------------ */}
               <div className="flex flex-col">
-                {/* Header Bar Kategori B */}
                 <div className="relative bg-[#0B2345] text-white px-5 py-4 flex items-center gap-3 overflow-hidden">
-                  {/* Inline SVG Icon: Engineering Team / Specialists */}
                   <span className="text-[#FFC400] shrink-0" aria-hidden="true">
                     <svg
                       className="w-6 h-6"
@@ -593,19 +646,17 @@ export default function TrainingCenter() {
                   </h3>
                 </div>
 
-                {/* Deskripsi Kategori B */}
                 <p className="mt-4 mb-7 text-sm sm:text-[15px] text-[#5F6B7A] leading-relaxed max-w-3xl">
                   Program pengembangan bagi karyawan internal untuk menjaga
                   standar kualitas layanan teknis dan meningkatkan kompetensi
                   tim SPI.
                 </p>
 
-                {/* Row 4 Interactive Sliding Cards Kategori B (CSS Grid Smooth Transition) */}
                 <div
                   onMouseLeave={() => setActiveEmployeeIndex(null)}
                   style={{
                     gridTemplateColumns: getGridTemplateColumns(
-                      EMPLOYEE_PROGRAMS.length,
+                      employeePrograms.length,
                       activeEmployeeIndex
                     ),
                     transition:
@@ -613,7 +664,7 @@ export default function TrainingCenter() {
                   }}
                   className="grid grid-cols-1 lg:grid-cols-none gap-5 lg:gap-6 items-stretch"
                 >
-                  {EMPLOYEE_PROGRAMS.map((program, index) => (
+                  {employeePrograms.map((program, index) => (
                     <TrainingCard
                       key={program.id}
                       program={program}
@@ -636,14 +687,12 @@ export default function TrainingCenter() {
           className="bg-[#FFFFFF] py-14 lg:py-16"
         >
           <RevealSection className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
-            {/* Heading Gallery */}
             <div className="mb-8">
               <h2
                 id="training-gallery-heading"
                 className="text-2xl sm:text-3xl lg:text-[32px] font-extrabold text-[#0B2345] tracking-tight"
               >
                 <span className="inline-block">
-                  {/* Accent Garis Kuning tepat sepanjang kata Training */}
                   <span className="block w-full h-1 bg-[#FFC400] mb-3.5" />
                   Training
                 </span>{" "}
@@ -651,21 +700,28 @@ export default function TrainingCenter() {
               </h2>
             </div>
 
-            {/* Horizontal Gallery: 5 Kolom Desktop, 2 Kolom Mobile */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-              {GALLERY_ACTIVITIES.map((item) => (
+              {galleryActivities.map((item) => (
                 <figure
                   key={item.id}
-                  className="group relative aspect-[4/3] bg-[#E9EDF2] rounded-[4px] overflow-hidden border border-slate-200/80 shadow-xs"
+                  onClick={() => setSelectedGalleryImage(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedGalleryImage(item);
+                    }
+                  }}
+                  className="group relative aspect-[4/3] bg-[#E9EDF2] rounded-[4px] overflow-hidden border border-slate-200/80 shadow-xs cursor-zoom-in"
                 >
                   <SafeImage
                     src={item.image}
-                    fallback={item.fallback}
-                    alt={item.alt}
+                    fallback={item.fallback || FALLBACK_IMAGES.miningEquipment}
+                    alt={item.alt || item.title}
                     className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
 
-                  {/* Overlay Judul Kegiatan saat Hover */}
                   <figcaption className="absolute inset-0 bg-gradient-to-t from-[#0B2345]/95 via-[#0B2345]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3.5 sm:p-4">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFC400] mb-1">
                       {item.category}
@@ -680,6 +736,49 @@ export default function TrainingCenter() {
           </RevealSection>
         </section>
 
+        {/* MODAL ZOOM FOTO (KHUSUS TRAINING ACTIVITIES & DOCUMENTATION) */}
+        {selectedGalleryImage && (
+          <div
+            onClick={() => setSelectedGalleryImage(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4 cursor-zoom-out"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedGalleryImage.title}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full flex flex-col items-center cursor-default"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedGalleryImage(null)}
+                aria-label="Tutup foto"
+                className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 z-10 w-9 h-9 rounded-full bg-slate-900/90 text-white hover:bg-red-600 flex items-center justify-center font-bold text-sm transition shadow-xl cursor-pointer"
+              >
+                ✕
+              </button>
+
+              <SafeImage
+                src={selectedGalleryImage.image}
+                fallback={
+                  selectedGalleryImage.fallback || FALLBACK_IMAGES.miningEquipment
+                }
+                alt={selectedGalleryImage.alt || selectedGalleryImage.title}
+                className="max-h-[80vh] w-auto max-w-full object-contain rounded-lg shadow-2xl bg-slate-900"
+              />
+
+              <div className="mt-3 text-center text-white">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-[#FFC400]">
+                  {selectedGalleryImage.category}
+                </span>
+                <p className="text-sm sm:text-base font-bold mt-0.5">
+                  {selectedGalleryImage.title}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* =================================================================
             SECTION 6 — CLOSING STATEMENT
         ================================================================== */}
@@ -687,7 +786,6 @@ export default function TrainingCenter() {
           aria-label="Closing Statement"
           className="relative w-full bg-[#0B2345] overflow-hidden"
         >
-          {/* Background Foto Dump Truck / Excavator XCMG di Area Pertambangan */}
           <SafeImage
             src={TRAINING_IMAGES.closingMiningTruck}
             fallback={FALLBACK_IMAGES.dumpTruckMining}
@@ -695,13 +793,11 @@ export default function TrainingCenter() {
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
 
-          {/* Dark Navy Overlay */}
           <div
             className="absolute inset-0 bg-gradient-to-r from-[#0B2345]/95 via-[#0B2345]/85 to-[#0B2345]/35"
             aria-hidden="true"
           />
 
-          {/* Konten Closing Statement */}
           <RevealSection className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-16 lg:py-20">
             <div className="max-w-3xl">
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold italic text-white leading-tight tracking-tight">
@@ -713,7 +809,7 @@ export default function TrainingCenter() {
               <p className="mt-4 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-xl">
                 Melalui pelatihan dan pengembangan kompetensi secara berkelanjutan, PT. Servistama Pro Indonesia 
                 berkomitmen meningkatkan kemampuan karyawan dan pelanggan guna mendukung pengoperasian serta 
-                pemeliharaan alat berat yang aman, optimal, dan andal.
+                pemeliharaan alat berat yang aman, optimal dan andal.
               </p>
             </div>
           </RevealSection>

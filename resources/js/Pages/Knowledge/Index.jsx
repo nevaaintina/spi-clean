@@ -211,55 +211,40 @@ export default function Index({ articles = [], featuredArticle = null, filters =
                     </section>
                 )}
 
-                {/* ================= 2. CATEGORY NAVIGATION BAR ================= */}
-                <section className="sticky top-16 sm:top-20 z-30 w-full bg-[#0F2B5C] shadow-md border-b-2 border-[#FFC107]">
-                    <div className="mx-auto flex max-w-[1440px] items-center justify-between px-3 sm:px-8">
-                        {/* List Menu Bar Kategori Horizontal */}
-                        <div className="flex items-center overflow-x-auto scrollbar-none whitespace-nowrap py-0">
-                            {/* Tombol Beranda / Semua Topik */}
-                            <button
-                                type="button"
-                                onClick={() => handleCategoryClick('')}
-                                className={`flex h-11 sm:h-[52px] items-center px-3.5 sm:px-5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                                    activeCategory === ''
-                                        ? 'bg-[#FFC107] text-[#0F2B5C] shadow-inner font-extrabold'
-                                        : 'text-white/85 hover:bg-white/10 hover:text-white'
-                                }`}
-                            >
-                                Semua Topik
-                            </button>
-
-                            {/* Daftar Kategori Berita/Artikel */}
-                            {categories.map((cat, index) => {
-                                const isSelected = activeCategory === cat;
-                                return (
-                                    <button
-                                        key={index}
-                                        type="button"
-                                        onClick={() => handleCategoryClick(cat)}
-                                        className={`flex h-11 sm:h-[52px] items-center px-3 sm:px-4 text-[11px] sm:text-xs font-semibold tracking-wide transition-all duration-200 border-l border-white/10 cursor-pointer ${
-                                            isSelected
-                                                ? 'bg-[#FFC107] text-[#0F2B5C] font-extrabold shadow-inner'
-                                                : 'text-white/90 hover:bg-white/10 hover:text-[#FFC107]'
-                                        }`}
-                                    >
-                                        {cat}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        {/* Search Icon / Quick Filter Box di Sisi Kanan */}
-                        <div className="hidden lg:flex items-center pl-4">
-                            <div className="relative flex items-center">
+                {/* ================= 2. CATEGORY & SEARCH BAR (CLEAN SPI BLUE) ================= */}
+                <section className="relative z-20 w-full bg-[#F8FAFC] px-4 sm:px-10 lg:px-16 pt-8 sm:pt-12">
+                    <div className="mx-auto max-w-[1440px]">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 rounded-xl border-b-2 border-[#FFC107] bg-[#0F2B5C] p-3 sm:p-4 shadow-md">
+                            {/* Kolom Pencarian */}
+                            <div className="relative flex-1">
+                                <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/60" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    placeholder="Cari artikel..."
-                                    className="h-8 w-44 rounded-md bg-white/10 pl-8 pr-3 text-xs text-white placeholder-white/50 border border-white/20 focus:border-[#FFC107] focus:bg-white/20 focus:outline-none focus:ring-0 transition"
+                                    placeholder="Cari judul atau isi artikel..."
+                                    className="h-11 w-full rounded-lg border border-white/20 bg-white/10 pl-10 pr-4 text-xs sm:text-sm text-white placeholder-white/60 transition focus:border-[#FFC107] focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#FFC107]/30"
                                 />
-                                <IconSearch className="absolute left-2.5 h-3.5 w-3.5 text-white/60 pointer-events-none" />
+                            </div>
+
+                            {/* Dropdown Kategori */}
+                            <div className="relative w-full sm:w-72 shrink-0">
+                                <select
+                                    value={activeCategory}
+                                    onChange={(e) => {
+                                        const newCat = e.target.value;
+                                        setActiveCategory(newCat);
+                                        router.get('/knowledge', newCat ? { category: newCat } : {}, { preserveState: true, replace: true });
+                                    }}
+                                    className="h-11 w-full cursor-pointer rounded-lg border border-white/20 bg-white/10 px-4 text-xs sm:text-sm font-semibold text-white transition focus:border-[#FFC107] focus:bg-[#071A35] focus:outline-none focus:ring-2 focus:ring-[#FFC107]/30"
+                                >
+                                    <option value="" className="bg-[#0F2B5C] text-white">Semua Kategori Topik</option>
+                                    {categories.map((cat, index) => (
+                                        <option key={index} value={cat} className="bg-[#0F2B5C] text-white">
+                                            {cat}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </div>
                     </div>

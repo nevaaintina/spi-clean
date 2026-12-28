@@ -11,7 +11,6 @@ export default function AdminDashboard({
   teamMembers = [], 
   customers = [], 
   products = [], 
-  spareParts = [], 
   articles = [], 
   mediaGalleries = [], 
   testimonials = [],
@@ -19,10 +18,11 @@ export default function AdminDashboard({
   services = [],
   hseGalleries = [],
   productCatalogPdf = null,
-  sparePartCatalogPdf = null,
-  explodedImagesMap = {}, 
-  explodedPartsDataMap = {} 
+  companyProfileFile = null,
+  trainingPrograms = [],
+  trainingGalleries = [],
 }) {
+
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get("tab") || "homepage";
@@ -47,23 +47,6 @@ export default function AdminDashboard({
     description: "",
     remove_image: false,
     remove_video: false,
-  });
-
-  // STATE UNTUK MODAL EDIT SPARE PART
-  const [editingSparePart, setEditingSparePart] = useState(null);
-  const editSparePartForm = useForm({
-    category: "Maintenance Tips",
-    part_number: "",
-    name: "",
-    brand: "XCMG",
-    image: null,
-    gallery_images: [],
-    delivery_time: "1-90 DAYS",
-    supply_capacity: "10,000 Pieces/Year, Waiting for Your Order in Stock",
-    product_origin: "China",
-    package_type: "Carton or Wooden Box",
-    shipping_methods: "Air Transport, Sea Transport, Express Delivery, Truck Transportation",
-    remove_image: false,
   });
 
   // STATE UNTUK MODAL EDIT MEDIA GALLERY
@@ -270,20 +253,6 @@ export default function AdminDashboard({
     description: "",
   });
 
-  const sparePartForm = useForm({
-    category: "Maintenance Tips",
-    part_number: "",
-    name: "",
-    brand: "XCMG",
-    image: null,
-    gallery_images: [],
-    delivery_time: "1-90 DAYS",
-    supply_capacity: "10,000 Pieces/Year, Waiting for Your Order in Stock",
-    product_origin: "China",
-    package_type: "Carton or Wooden Box",
-    shipping_methods: "Air Transport, Sea Transport, Express Delivery, Truck Transportation",
-  });
-
   const articleForm = useForm({
     title: "",
     category: "Maintenance Tips",
@@ -336,8 +305,8 @@ export default function AdminDashboard({
     catalog_pdf: null,
   });
 
-  const sparePartCatalogForm = useForm({
-    type: "spare_part",
+  const companyProfileForm = useForm({
+    type: "company_profile",
     catalog_pdf: null,
   });
 
@@ -349,6 +318,127 @@ export default function AdminDashboard({
 
   const mapRef = useRef(null);
   const markerRef = useRef(null);
+
+  // STATE & FORM TRAINING PROGRAMS
+  const [editingTraining, setEditingTraining] = useState(null);
+
+  const trainingForm = useForm({
+    category: "Customer & Operator Training",
+    title: "",
+    description: "",
+    image: null,
+  });
+
+  const editTrainingForm = useForm({
+    category: "Customer & Operator Training",
+    title: "",
+    description: "",
+    image: null,
+  });
+
+  // FORM TRAINING GALLERY (DOKUMENTASI)
+  const trainingGalleryForm = useForm({
+    image: null,
+    caption: "",
+  });
+
+  // HANDLER TAMBAH PROGRAM TRAINING
+  const handleTrainingSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append("category", trainingForm.data.category);
+    formData.append("title", trainingForm.data.title);
+    formData.append("description", trainingForm.data.description);
+    if (trainingForm.data.image) formData.append("image", trainingForm.data.image);
+
+    router.post("/admin/training-programs", formData, {
+      forceFormData: true,
+      preserveState: false,
+      onSuccess: () => {
+        alert("Program Training berhasil ditambahkan!");
+        trainingForm.reset();
+        router.reload();
+      },
+    });
+  };
+
+  // HANDLER BUKA MODAL EDIT PROGRAM
+  const handleOpenEditTraining = (item) => {
+    setEditingTraining(item);
+    editTrainingForm.setData({
+      category: item.category || "Customer & Operator Training",
+      title: item.title || "",
+      description: item.description || "",
+      image: null,
+    });
+  };
+
+  // HANDLER UPDATE PROGRAM TRAINING
+  const handleUpdateTraining = (e) => {
+    e.preventDefault();
+    if (!editingTraining) return;
+
+    const formData = new FormData();
+    formData.append("_method", "PUT");
+    formData.append("category", editTrainingForm.data.category);
+    formData.append("title", editTrainingForm.data.title);
+    formData.append("description", editTrainingForm.data.description);
+    if (editTrainingForm.data.image) formData.append("image", editTrainingForm.data.image);
+
+    router.post(`/admin/training-programs/${editingTraining.id}`, formData, {
+      forceFormData: true,
+      preserveState: false,
+      onSuccess: () => {
+        alert("Program Training berhasil diperbarui!");
+        setEditingTraining(null);
+        router.reload();
+      },
+    });
+  };
+
+  // HANDLER HAPUS PROGRAM TRAINING
+  const handleDeleteTraining = (id) => {
+    if (confirm("Apakah Anda yakin ingin menghapus program training ini?")) {
+      router.delete(`/admin/training-programs/${id}`, {
+        preserveState: false,
+        onSuccess: () => {
+          alert("Program Training berhasil dihapus!");
+          router.reload();
+        },
+      });
+    }
+  };
+
+  // HANDLER TAMBAH FOTO DOKUMENTASI TRAINING
+  const handleTrainingGallerySubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    if (trainingGalleryForm.data.image) formData.append("image", trainingGalleryForm.data.image);
+    formData.append("caption", trainingGalleryForm.data.caption || "");
+
+    router.post("/admin/training-galleries", formData, {
+      forceFormData: true,
+      preserveState: false,
+      onSuccess: () => {
+        alert("Foto dokumentasi training berhasil diunggah!");
+        trainingGalleryForm.reset();
+        router.reload();
+      },
+    });
+  };
+
+  // HANDLER HAPUS FOTO DOKUMENTASI TRAINING
+  const handleDeleteTrainingGallery = (id) => {
+    if (confirm("Hapus foto dokumentasi ini?")) {
+      router.delete(`/admin/training-galleries/${id}`, {
+        preserveState: false,
+        onSuccess: () => {
+          alert("Foto dokumentasi berhasil dihapus!");
+          router.reload();
+        },
+      });
+    }
+  };
 
   const handleLogout = (e) => {
     e.preventDefault();
@@ -1222,100 +1312,6 @@ const handleHistorySubmit = (e) => {
     }
   };
 
-  const handleSparePartSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData();
-    formData.append("category", sparePartForm.data.category);
-    formData.append("part_number", sparePartForm.data.part_number);
-    formData.append("name", sparePartForm.data.name);
-    formData.append("brand", sparePartForm.data.brand);
-    if (sparePartForm.data.image) formData.append("image", sparePartForm.data.image);
-    if (sparePartForm.data.gallery_images) {
-      for (let i = 0; i < sparePartForm.data.gallery_images.length; i++) {
-        formData.append("gallery_images[]", sparePartForm.data.gallery_images[i]);
-      }
-    }
-    formData.append("delivery_time", sparePartForm.data.delivery_time || "");
-    formData.append("supply_capacity", sparePartForm.data.supply_capacity || "");
-    formData.append("product_origin", sparePartForm.data.product_origin || "");
-    formData.append("package_type", sparePartForm.data.package_type || "");
-    formData.append("shipping_methods", sparePartForm.data.shipping_methods || "");
-
-    router.post("/admin/spare-parts", formData, {
-      forceFormData: true,
-      preserveState: false,
-      onSuccess: () => {
-        alert("Spare Part berhasil ditambahkan!");
-        sparePartForm.reset();
-        router.reload();
-      },
-    });
-  };
-
-  const handleOpenEditSparePart = (part) => {
-    setEditingSparePart(part);
-    editSparePartForm.setData({
-      category: part.category || "Maintenance Tips",
-      part_number: part.part_number || "",
-      name: part.name || "",
-      brand: part.brand || "XCMG",
-      image: null,
-      gallery_images: [],
-      delivery_time: part.delivery_time || "1-90 DAYS",
-      supply_capacity: part.supply_capacity || "10,000 Pieces/Year, Waiting for Your Order in Stock",
-      product_origin: part.product_origin || "China",
-      package_type: part.package_type || "Carton or Wooden Box",
-      shipping_methods: part.shipping_methods || "Air Transport, Sea Transport, Express Delivery, Truck Transportation",
-      remove_image: false,
-    });
-  };
-
-  const handleUpdateSparePart = (e) => {
-    e.preventDefault();
-    if (!editingSparePart) return;
-
-    const formData = new FormData();
-    formData.append("_method", "PUT");
-    formData.append("category", editSparePartForm.data.category);
-    formData.append("part_number", editSparePartForm.data.part_number);
-    formData.append("name", editSparePartForm.data.name);
-    formData.append("brand", editSparePartForm.data.brand);
-    formData.append("delivery_time", editSparePartForm.data.delivery_time || "");
-    formData.append("supply_capacity", editSparePartForm.data.supply_capacity || "");
-    formData.append("product_origin", editSparePartForm.data.product_origin || "");
-    formData.append("package_type", editSparePartForm.data.package_type || "");
-    formData.append("shipping_methods", editSparePartForm.data.shipping_methods || "");
-    formData.append("remove_image", editSparePartForm.data.remove_image ? 1 : 0);
-
-    if (editSparePartForm.data.image) {
-      formData.append("image", editSparePartForm.data.image);
-    }
-    if (editSparePartForm.data.gallery_images && editSparePartForm.data.gallery_images.length > 0) {
-      for (let i = 0; i < editSparePartForm.data.gallery_images.length; i++) {
-        formData.append("gallery_images[]", editSparePartForm.data.gallery_images[i]);
-      }
-    }
-
-    router.post(`/admin/spare-parts/${editingSparePart.id}`, formData, {
-      forceFormData: true,
-      preserveState: false,
-      onSuccess: () => {
-        alert("Spare Part berhasil diperbarui!");
-        setEditingSparePart(null);
-        router.reload();
-      },
-    });
-  };
-
-  const handleDeleteSparePart = (id) => {
-    if (confirm("Apakah Anda yakin ingin Delete spare part ini?")) {
-      router.delete(`/admin/spare-parts/${id}`, {
-        preserveState: false,
-        onSuccess: () => alert("Spare Part berhasil Delete!"),
-      });
-    }
-  };
-
   const handleArticleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData();
@@ -1564,43 +1560,6 @@ const handleHistorySubmit = (e) => {
     }
   };
 
-  const catalogForm = useForm({
-    catalog_pdf: null,
-    assembly_name: "Hydraulic System",
-    exploded_image: null,
-    exploded_parts: [{ no: "01", component: "" }]
-  });
-
-  const handleAddExplodedRow = () => {
-    catalogForm.setData("exploded_parts", [
-      ...catalogForm.data.exploded_parts,
-      { no: String(catalogForm.data.exploded_parts.length + 1).padStart(2, '0'), component: "" }
-    ]);
-  };
-
-  const handleRemoveExplodedRow = (index) => {
-    const updated = catalogForm.data.exploded_parts.filter((_, i) => i !== index);
-    catalogForm.setData("exploded_parts", updated);
-  };
-
-  const handleCatalogSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData();
-    formData.append("assembly_name", catalogForm.data.assembly_name);
-    if (catalogForm.data.catalog_pdf) formData.append("catalog_pdf", catalogForm.data.catalog_pdf);
-    if (catalogForm.data.exploded_image) formData.append("exploded_image", catalogForm.data.exploded_image);
-    formData.append("exploded_parts", JSON.stringify(catalogForm.data.exploded_parts));
-
-    router.post("/admin/spare-parts/catalog-config", formData, {
-      forceFormData: true,
-      onSuccess: () => {
-        alert("Konfigurasi Katalog & Exploded View berhasil diperbarui!");
-        catalogForm.reset("catalog_pdf", "exploded_image");
-        router.reload();
-      },
-    });
-  };
-
   const ceoList = teamMembers.filter(t => t.role.toLowerCase().includes('ceo') || t.role.toLowerCase().includes('executive'));
   const directorList = teamMembers.filter(t => !t.role.toLowerCase().includes('ceo') && !t.role.toLowerCase().includes('executive') && (t.role.toLowerCase().includes('director') || t.role.toLowerCase().includes('officer')));
   const managerList = teamMembers.filter(t => !t.role.toLowerCase().includes('ceo') && !t.role.toLowerCase().includes('executive') && !t.role.toLowerCase().includes('director') && !t.role.toLowerCase().includes('officer'));
@@ -1630,7 +1589,7 @@ const handleHistorySubmit = (e) => {
             { id: "homepage", label: "1. Homepage (Video, Proyek, Cabang)" },
             { id: "about", label: "2. About (Company History, Tim, Klien)" },
             { id: "products", label: "3. Produk & Katalog" },
-            { id: "spareparts", label: "4. Spare Parts Katalog" },
+            { id: "trainingcenter", label: "4. Training Center" },
             { id: "news", label: "5. Berita / Knowledge" },
             { id: "media", label: "6. Media Gallery" },
             { id: "jobvacancy", label: "7. Job Vacancy (Lowongan Kerja)" },
@@ -2005,7 +1964,61 @@ const handleHistorySubmit = (e) => {
         {/* ================= TAB ABOUT (COMPANY HISTORY, MILESTONE, TIM, KLIEN) ================= */}
         {activeTab === "about" && (
           <div className="space-y-10">
-            
+
+            {/* 0. KELOLA & UPLOAD FILE COMPANY PROFILE (.PDF) */}
+            <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
+              <div>
+                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola & Upload File Company Profile (.PDF)</h2>
+                <p className="text-xs text-slate-500">Unggah file PDF Company Profile yang akan ditampilkan dan bisa diunduh saat pengunjung mengklik tombol &quot;Company Profile&quot; di halaman About.</p>
+              </div>
+
+              <div className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-4">
+                <div>
+                  <span className="text-[11px] font-bold text-slate-600 block mb-1">Status File PDF Company Profile Aktif:</span>
+                  {companyProfileFile ? (
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                      <a
+                        href={`/${companyProfileFile.replace(/^\//, '')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:underline"
+                      >
+                        📥 Download / Lihat PDF Company Profile yang Aktif
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleCatalogDelete('company_profile', 'Company Profile')}
+                        className="px-3.5 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[11px] font-bold transition shadow-sm cursor-pointer self-start sm:self-auto"
+                      >
+                        🗑️ Delete Company Profile
+                      </button>
+                    </div>
+                  ) : (
+                    <span className="text-xs text-slate-400 italic block mb-3">Belum ada file PDF Company Profile yang diunggah.</span>
+                  )}
+                </div>
+
+                <form onSubmit={(e) => { e.preventDefault(); handleCatalogUpdate(companyProfileForm, 'Company Profile'); }} className="space-y-4 pt-3 border-t border-slate-200">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Upload / Ganti File Company Profile (.PDF)</label>
+                    <input
+                      type="file"
+                      accept="application/pdf"
+                      onChange={e => companyProfileForm.setData('catalog_pdf', e.target.files[0])}
+                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={companyProfileForm.processing}
+                    className="px-6 py-3 bg-[#0f2b5c] hover:bg-[#071b38] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer"
+                  >
+                    {companyProfileForm.processing ? "Mengunggah..." : "Simpan / Perbarui Company Profile"}
+                  </button>
+                </form>
+              </div>
+            </div>
+
             {/* 1. KELOLA COMPANY HISTORY */}
             <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-8">
               <div>
@@ -2751,326 +2764,109 @@ const handleHistorySubmit = (e) => {
           </div>
         )}
 
-        {/* ================= TAB 4: SPARE PARTS KATALOG ================= */}
-        {activeTab === "spareparts" && (
+        {/* ================= TAB 4: TRAINING CENTER ================= */}
+        {activeTab === "trainingcenter" && (
           <div className="space-y-8">
+            
+            {/* BAGIAN A: KELOLA PROGRAM TRAINING */}
             <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
               <div>
-                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola & Upload File Katalog Spare Part Utama (.PDF)</h2>
-                <p className="text-xs text-slate-500">Unggah file PDF katalog spare part utama yang nantinya akan tampil dan bisa di-download melalui halaman publik spare parts.</p>
+                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola Program Training Center</h2>
+                <p className="text-xs text-slate-500">Tambah dan atur kartu program untuk kategori Customer & Operator Training maupun Employee Training & Development.</p>
               </div>
 
-              <div className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-4">
-                <div>
-                  <span className="text-[11px] font-bold text-slate-600 block mb-1">Status File Katalog PDF Spare Part Aktif:</span>
-                  {sparePartCatalogPdf ? (
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                      <a 
-                        href={`/${sparePartCatalogPdf.replace(/^\//, '')}`} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:underline"
-                      >
-                        📥 Download / Lihat Katalog PDF Spare Part yang Aktif
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => handleCatalogDelete('spare_part', 'Katalog Spare Part')}
-                        className="px-3.5 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[11px] font-bold transition shadow-sm cursor-pointer self-start sm:self-auto"
-                      >
-                        🗑️ Delete Katalog Spare Part
-                      </button>
-                    </div>
-                  ) : (
-                    <span className="text-xs text-slate-400 italic block mb-3">Belum ada file PDF katalog spare part yang diunggah.</span>
-                  )}
-                </div>
-
-                <form onSubmit={(e) => { e.preventDefault(); handleCatalogUpdate(sparePartCatalogForm, 'Katalog Spare Part'); }} className="space-y-4 pt-3 border-t border-slate-200">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Upload / Ganti File Katalog Spare Part (.PDF)</label>
-                    <input 
-                      type="file" 
-                      accept="application/pdf" 
-                      onChange={e => sparePartCatalogForm.setData('catalog_pdf', e.target.files[0])} 
-                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
-                    />
-                  </div>
-                  <button 
-                    type="submit" 
-                    disabled={sparePartCatalogForm.processing}
-                    className="px-6 py-3 bg-[#0f2b5c] hover:bg-[#071b38] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer"
-                  >
-                    {sparePartCatalogForm.processing ? "Mengunggah..." : "Simpan / Perbarui Katalog Spare Part"}
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
-              <div>
-                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Tambah & Kelola Suku Cadang Satuan</h2>
-                <p className="text-xs text-slate-500">Tambah, atur, dan hapus suku cadang alat berat beserta spesifikasi lengkap, foto utama, dan galeri fotonya.</p>
-              </div>
-
-              <form onSubmit={handleSparePartSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-6">
+              <form onSubmit={handleTrainingSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Nomor Part / Part No.</label>
-                    <input 
-                      type="text" 
-                      placeholder="Cth: 800155719" 
-                      value={sparePartForm.data.part_number} 
-                      onChange={e => sparePartForm.setData('part_number', e.target.value)} 
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
-                      required 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Nama Komponen</label>
-                    <input 
-                      type="text" 
-                      placeholder="Cth: Air Filter / Hydraulic Pump" 
-                      value={sparePartForm.data.name} 
-                      onChange={e => sparePartForm.setData('name', e.target.value)} 
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
-                      required 
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori Sistem</label>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori Program</label>
                     <select 
-                      value={sparePartForm.data.category} 
-                      onChange={e => sparePartForm.setData('category', e.target.value)} 
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs outline-none bg-white font-medium"
+                      value={trainingForm.data.category} 
+                      onChange={e => trainingForm.setData('category', e.target.value)} 
+                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs outline-none bg-white font-bold text-[#0f2b5c]"
                     >
-                      <option value="Maintenance Tips">Maintenance Tips</option>
-                      <option value="Heavy Equipment Knowledge">Heavy Equipment Knowledge</option>
-                      <option value="Mining Technology">Mining Technology</option>
-                      <option value="Hydraulic System">Hydraulic System</option>
-                      <option value="Engine Maintenance">Engine Maintenance</option>
-                      <option value="Lubrication Guide">Lubrication Guide</option>
-                      <option value="Predictive Maintenance">Predictive Maintenance</option>
-                      <option value="Failure Analysis">Failure Analysis</option>
-                      <option value="Safety">Safety</option>
-                      <option value="Operator Tips">Operator Tips</option>
-                      <option value="Technical Bulletin">Technical Bulletin</option>
+                      <option value="Customer & Operator Training">Customer & Operator Training</option>
+                      <option value="Employee Training & Development">Employee Training & Development</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Brand</label>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Judul Program Training</label>
                     <input 
                       type="text" 
-                      value={sparePartForm.data.brand} 
-                      onChange={e => sparePartForm.setData('brand', e.target.value)} 
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Delivery Time</label>
-                    <input 
-                      type="text" 
-                      value={sparePartForm.data.delivery_time} 
-                      onChange={e => sparePartForm.setData('delivery_time', e.target.value)} 
-                      placeholder="Cth: 1-90 DAYS"
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Supply Capacity</label>
-                    <input 
-                      type="text" 
-                      value={sparePartForm.data.supply_capacity} 
-                      onChange={e => sparePartForm.setData('supply_capacity', e.target.value)} 
-                      placeholder="Cth: 10,000 Pieces/Year"
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Product Origin</label>
-                    <input 
-                      type="text" 
-                      value={sparePartForm.data.product_origin} 
-                      onChange={e => sparePartForm.setData('product_origin', e.target.value)} 
-                      placeholder="Cth: China"
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Package</label>
-                    <input 
-                      type="text" 
-                      value={sparePartForm.data.package_type} 
-                      onChange={e => sparePartForm.setData('package_type', e.target.value)} 
-                      placeholder="Cth: Carton or Wooden Box"
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
+                      placeholder="Cth: On-Site Operator Training / Simulator Training" 
+                      value={trainingForm.data.title} 
+                      onChange={e => trainingForm.setData('title', e.target.value)} 
+                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
+                      required 
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Shipping Methods</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Foto Sampul Program</label>
                   <input 
-                    type="text" 
-                    value={sparePartForm.data.shipping_methods} 
-                    onChange={e => sparePartForm.setData('shipping_methods', e.target.value)} 
-                    placeholder="Cth: Air Transport, Sea Transport, Express Delivery"
-                    className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={e => trainingForm.setData('image', e.target.files[0])} 
+                    className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
+                    required
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Foto Utama Spare Part</label>
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      onChange={e => sparePartForm.setData('image', e.target.files[0])} 
-                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Galeri Foto Tambahan</label>
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      multiple 
-                      onChange={e => sparePartForm.setData('gallery_images', e.target.files)} 
-                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
-                    />
-                  </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi Singkat Program</label>
+                  <textarea 
+                    rows="3" 
+                    placeholder="Penjelasan singkat materi pelatihan..." 
+                    value={trainingForm.data.description} 
+                    onChange={e => trainingForm.setData('description', e.target.value)} 
+                    className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
+                    required 
+                  />
                 </div>
 
-                <button type="submit" className="w-full py-3.5 bg-[#071b38] hover:bg-[#0f2b5c] text-[#ffc107] font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer">
-                  + Tambah Spare Part ke Katalog
+                <button 
+                  type="submit" 
+                  disabled={trainingForm.processing}
+                  className="px-8 py-3.5 bg-[#071b38] hover:bg-[#0f2b5c] text-[#ffc107] font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md transition cursor-pointer"
+                >
+                  {trainingForm.processing ? "Menyimpan..." : "+ Tambah Program Training"}
                 </button>
               </form>
 
-              <div className="pt-6 border-t border-slate-200 space-y-4">
-                <div>
-                  <h3 className="text-sm font-black text-[#0f2b5c] mb-1">Konfigurasi Diagram Exploded View</h3>
-                  <p className="text-xs text-slate-500">Atur diagram dan daftar baris komponen interaktif.</p>
-                </div>
-
-                <form onSubmit={handleCatalogSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-6">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Nama Kategori / Assembly (Input Teks Bebas)</label>
-                    <input 
-                      type="text" 
-                      value={catalogForm.data.assembly_name} 
-                      onChange={e => catalogForm.setData('assembly_name', e.target.value)} 
-                      placeholder="Cth: Hydraulic System"
-                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs outline-none bg-white mb-2 font-medium"
-                      required
-                    />
-
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1 mt-3">Upload Gambar Diagram (Exploded View Preview)</label>
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      onChange={e => catalogForm.setData('exploded_image', e.target.files[0])} 
-                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
-                    />
-                  </div>
-
-                  <div className="space-y-3 pt-4 border-t border-slate-200">
-                    <div className="flex items-center justify-between">
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">Daftar Baris Komponen Exploded View</label>
-                      <button type="button" onClick={handleAddExplodedRow} className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-[10px] font-bold cursor-pointer hover:bg-emerald-700">+ Tambah Baris Komponen</button>
-                    </div>
-
-                    {catalogForm.data.exploded_parts.map((part, idx) => (
-                      <div key={idx} className="flex gap-2 items-center bg-white p-3 rounded-xl border border-slate-200">
-                        <input type="text" placeholder="No (Cth: 01)" value={part.no} onChange={e => { const updated = [...catalogForm.data.exploded_parts]; updated[idx].no = e.target.value; catalogForm.setData("exploded_parts", updated); }} className="w-24 h-10 px-3 rounded-lg border border-slate-200 text-xs" />
-                        <input type="text" placeholder="Nama Component (Cth: Hydraulic Pump)" value={part.component} onChange={e => { const updated = [...catalogForm.data.exploded_parts]; updated[idx].component = e.target.value; catalogForm.setData("exploded_parts", updated); }} className="flex-1 h-10 px-3 rounded-lg border border-slate-200 text-xs" />
-                        {catalogForm.data.exploded_parts.length > 1 && (
-                          <button type="button" onClick={() => handleRemoveExplodedRow(idx)} className="px-3 py-2 bg-red-500 text-white rounded-lg text-xs cursor-pointer">✕</button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  <button type="submit" className="w-full py-3.5 bg-[#0f2b5c] hover:bg-[#071b38] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer">
-                    Simpan Konfigurasi Diagram Exploded View
-                  </button>
-                </form>
-
-                <div className="space-y-4 pt-6 border-t border-slate-200">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c]">
-                    Daftar Konfigurasi Exploded View Tersimpan
-                  </h3>
-
-                  {(!explodedImagesMap || Object.keys(explodedImagesMap).length === 0) ? (
-                    <p className="text-xs text-slate-400 italic">Belum ada konfigurasi exploded view yang disimpan.</p>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {Object.entries(explodedImagesMap).map(([assemblyName, imgPath], idx) => (
-                        <div key={idx} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
-                          <div>
-                            <img src={`/${imgPath.replace(/^\//, '')}`} alt={assemblyName} className="w-full h-32 object-contain rounded-xl mb-3 bg-white p-1 border" />
-                            <span className="inline-block text-[10px] font-extrabold bg-[#071b38] text-[#ffc107] px-2.5 py-0.5 rounded-md mb-1 uppercase">{assemblyName}</span>
-                            <p className="text-[11px] text-slate-500 mt-0.5">Jumlah Komponen: {explodedPartsDataMap?.[assemblyName]?.length || 0} baris</p>
-                          </div>
-                          <button 
-                            type="button" 
-                            onClick={() => {
-                              if (confirm(`Delete konfigurasi untuk ${assemblyName}?`)) {
-                                router.delete(`/admin/spare-parts/catalog-config/${encodeURIComponent(assemblyName)}`, {
-                                  onSuccess: () => alert("Konfigurasi berhasil Delete!")
-                                });
-                              }
-                            }} 
-                            className="mt-4 px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer self-start"
-                          >
-                            Delete Konfigurasi
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
+              {/* DAFTAR PROGRAM TERSIMPAN */}
               <div className="space-y-4 pt-4 border-t border-slate-200">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c]">
-                  Daftar Spare Parts Tersimpan ({spareParts.length})
+                  Daftar Program Training Tersimpan ({trainingPrograms.length})
                 </h3>
 
-                {spareParts.length === 0 ? (
-                  <p className="text-xs text-slate-400 italic">Belum ada suku cadang yang ditambahkan ke katalog.</p>
+                {trainingPrograms.length === 0 ? (
+                  <p className="text-xs text-slate-400 italic">Belum ada program training yang ditambahkan.</p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {spareParts.map(part => (
-                      <div key={part.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
+                    {trainingPrograms.map(prog => (
+                      <div key={prog.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
                         <div>
-                          {part.image && <img src={`/${part.image}`} alt="" className="w-full h-28 object-contain rounded-xl mb-3 bg-white p-1 border" />}
-                          <span className="inline-block text-[10px] font-extrabold bg-amber-500 text-[#071b38] px-2.5 py-0.5 rounded-md mb-1 uppercase">{part.category}</span>
-                          <h4 className="font-extrabold text-xs text-[#0f2b5c]">{part.name}</h4>
-                          <p className="text-[11px] text-slate-500 mt-0.5 font-mono">No: {part.part_number}</p>
+                          {prog.image && <img src={`/${prog.image}`} alt="" className="w-full h-32 object-cover rounded-xl mb-3 border bg-white" />}
+                          <span className="inline-block text-[10px] font-extrabold bg-[#071b38] text-[#ffc107] px-2.5 py-0.5 rounded-md mb-1.5 uppercase">
+                            {prog.category}
+                          </span>
+                          <h4 className="font-extrabold text-xs text-[#0f2b5c]">{prog.title}</h4>
+                          <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{prog.description}</p>
                         </div>
                         <div className="flex items-center gap-2 mt-4">
                           <button 
                             type="button" 
-                            onClick={() => handleOpenEditSparePart(part)} 
+                            onClick={() => handleOpenEditTraining(prog)} 
                             className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
                           >
                             Edit
                           </button>
                           <button 
                             type="button" 
-                            onClick={() => handleDeleteSparePart(part.id)} 
-                            className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer self-start"
+                            onClick={() => handleDeleteTraining(prog.id)} 
+                            className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
                           >
-                            Delete Part
+                            Delete
                           </button>
                         </div>
                       </div>
@@ -3078,8 +2874,76 @@ const handleHistorySubmit = (e) => {
                   </div>
                 )}
               </div>
-
             </div>
+
+            {/* BAGIAN B: KELOLA TRAINING ACTIVITIES & DOCUMENTATION */}
+            <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
+              <div>
+                <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Training Activities & Documentation</h2>
+                <p className="text-xs text-slate-500">Unggah foto-foto kegiatan pelatihan untuk ditampilkan pada galeri bagian bawah halaman Training Center.</p>
+              </div>
+
+              <form onSubmit={handleTrainingGallerySubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Upload Foto Dokumentasi</label>
+                    <input 
+                      type="file" 
+                      accept="image/*" 
+                      onChange={e => trainingGalleryForm.setData('image', e.target.files[0])} 
+                      className="w-full text-xs text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200 cursor-pointer" 
+                      required 
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Keterangan Foto / Caption (Opsional)</label>
+                    <input 
+                      type="text" 
+                      placeholder="Cth: Praktik Simulator XCMG" 
+                      value={trainingGalleryForm.data.caption} 
+                      onChange={e => trainingGalleryForm.setData('caption', e.target.value)} 
+                      className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none focus:border-[#ffc107]" 
+                    />
+                  </div>
+                </div>
+
+                <button 
+                  type="submit" 
+                  disabled={trainingGalleryForm.processing}
+                  className="px-7 py-3 bg-[#071b38] hover:bg-[#0f2b5c] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow transition cursor-pointer"
+                >
+                  {trainingGalleryForm.processing ? "Mengunggah..." : "+ Upload Dokumentasi"}
+                </button>
+              </form>
+
+              <div className="space-y-4 pt-4 border-t border-slate-200">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0f2b5c]">
+                  Foto Dokumentasi Tersimpan ({trainingGalleries.length})
+                </h3>
+                {trainingGalleries.length === 0 ? (
+                  <p className="text-xs text-slate-400 italic">Belum ada foto dokumentasi training yang ditambahkan.</p>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    {trainingGalleries.map(gal => (
+                      <div key={gal.id} className="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+                        <div>
+                          <img src={`/${gal.image}`} alt={gal.caption || "Training"} className="w-full h-28 object-cover rounded-xl mb-2 border bg-white" />
+                          <p className="text-[10px] text-slate-600 line-clamp-1">{gal.caption || "Tanpa keterangan"}</p>
+                        </div>
+                        <button 
+                          type="button" 
+                          onClick={() => handleDeleteTrainingGallery(gal.id)} 
+                          className="mt-2 w-full py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-[10px] font-bold transition cursor-pointer"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
           </div>
         )}
 
@@ -4342,75 +4206,6 @@ const handleHistorySubmit = (e) => {
           </div>
         )}
 
-        {/* ================= MODAL POPUP EDIT SPARE PART ================= */}
-        {editingSparePart && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                <h3 className="text-lg font-black text-[#0f2b5c]">Edit Spare Part: {editingSparePart.name}</h3>
-                <button type="button" onClick={() => setEditingSparePart(null)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
-              </div>
-
-              <form onSubmit={handleUpdateSparePart} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Part Number</label>
-                    <input type="text" value={editSparePartForm.data.part_number} onChange={e => editSparePartForm.setData('part_number', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Nama Komponen</label>
-                    <input type="text" value={editSparePartForm.data.name} onChange={e => editSparePartForm.setData('name', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
-                    <select value={editSparePartForm.data.category} onChange={e => editSparePartForm.setData('category', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none">
-                     <option value="Maintenance Tips">Maintenance Tips</option>
-                      <option value="Heavy Equipment Knowledge">Heavy Equipment Knowledge</option>
-                      <option value="Mining Technology">Mining Technology</option>
-                      <option value="Hydraulic System">Hydraulic System</option>
-                      <option value="Engine Maintenance">Engine Maintenance</option>
-                      <option value="Lubrication Guide">Lubrication Guide</option>
-                      <option value="Predictive Maintenance">Predictive Maintenance</option>
-                      <option value="Failure Analysis">Failure Analysis</option>
-                      <option value="Safety">Safety</option>
-                      <option value="Operator Tips">Operator Tips</option>
-                      <option value="Technical Bulletin">Technical Bulletin</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Brand</label>
-                    <input type="text" value={editSparePartForm.data.brand} onChange={e => editSparePartForm.setData('brand', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Delivery Time</label>
-                    <input type="text" value={editSparePartForm.data.delivery_time} onChange={e => editSparePartForm.setData('delivery_time', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-slate-600 mb-1">Supply Capacity</label>
-                    <input type="text" value={editSparePartForm.data.supply_capacity} onChange={e => editSparePartForm.setData('supply_capacity', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Ganti Foto Utama (Opsional)</label>
-                  <input type="file" accept="image/*" onChange={e => editSparePartForm.setData('image', e.target.files[0])} className="w-full text-xs text-slate-500 cursor-pointer" />
-                </div>
-
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                  <button type="button" onClick={() => setEditingSparePart(null)} className="px-6 py-3 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Batal</button>
-                  <button type="submit" disabled={editSparePartForm.processing} className="px-8 py-3 bg-[#0f2b5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-pointer">Simpan Perubahan</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
 {/* ================= MODAL POPUP EDIT KNOWLEDGE ARTICLE ================= */}
         {editingArticle && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -4698,6 +4493,44 @@ const handleHistorySubmit = (e) => {
           </div>
         )}
 
+{/* ================= MODAL POPUP EDIT TRAINING PROGRAM ================= */}
+        {editingTraining && (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-white rounded-[30px] border border-slate-200 shadow-2xl w-full max-w-xl p-8 space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h3 className="text-lg font-black text-[#0f2b5c]">Edit Program: {editingTraining.title}</h3>
+                <button type="button" onClick={() => setEditingTraining(null)} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
+              </div>
+
+              <form onSubmit={handleUpdateTraining} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori Program</label>
+                  <select value={editTrainingForm.data.category} onChange={e => editTrainingForm.setData('category', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none">
+                    <option value="Customer & Operator Training">Customer & Operator Training</option>
+                    <option value="Employee Training & Development">Employee Training & Development</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Judul Program</label>
+                  <input type="text" value={editTrainingForm.data.title} onChange={e => editTrainingForm.setData('title', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi Singkat</label>
+                  <textarea rows="3" value={editTrainingForm.data.description} onChange={e => editTrainingForm.setData('description', e.target.value)} className="w-full p-4 rounded-xl border border-slate-200 text-xs bg-white outline-none" required />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">Ganti Foto Sampul (Opsional)</label>
+                  <input type="file" accept="image/*" onChange={e => editTrainingForm.setData('image', e.target.files[0])} className="w-full text-xs text-slate-500 cursor-pointer" />
+                </div>
+                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                  <button type="button" onClick={() => setEditingTraining(null)} className="px-6 py-3 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Batal</button>
+                  <button type="submit" disabled={editTrainingForm.processing} className="px-8 py-3 bg-[#0f2b5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl cursor-pointer">Simpan Perubahan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+        
       </main>
     </div>
   );
