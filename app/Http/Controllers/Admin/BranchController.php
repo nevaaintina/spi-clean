@@ -15,7 +15,7 @@ class BranchController extends Controller
     {
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
-            'category'    => 'required|string|max:100',
+            'category'    => 'required|string|max:100|in:Head Office,Branch Office,Warehouse,Branch Office & Warehouse',
             'city'        => 'required|string|max:100',
             'phone'       => 'nullable|string|max:50',
             'description' => 'nullable|string',
@@ -36,7 +36,7 @@ class BranchController extends Controller
     {
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
-            'category'    => 'required|string|max:100',
+            'category'    => 'required|string|max:100|in:Head Office,Branch Office,Warehouse,Branch Office & Warehouse',
             'city'        => 'required|string|max:100',
             'phone'       => 'nullable|string|max:50',
             'description' => 'nullable|string',

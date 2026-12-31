@@ -97,7 +97,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
     if (activePoster) {
       const timer = setTimeout(() => {
         setShowPoster(true);
-      }, 3000);
+      }, 8000);
       return () => clearTimeout(timer);
     }
   }, [activePoster]);
@@ -229,7 +229,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
               </h2>
 
               <p className="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 sm:mb-8 font-normal max-w-xl">
-                SPI menyediakan berbagai solusi layanan alat berat yang profesional, andal, dan terpercaya untuk mendukung kebutuhan operasional pelanggan. Didukung oleh tenaga ahli dan pengalaman di bidang alat berat, kami memberikan layanan mulai dari perawatan, perbaikan, inspeksi, overhaul, instalasi, hingga dukungan warranty dan purna jual untuk menjaga performa serta keandalan setiap unit.
+                PT Servistama Pro Indonesia menyediakan berbagai solusi layanan alat berat yang profesional, andal dan terpercaya untuk mendukung kebutuhan operasional pelanggan. Didukung oleh tenaga ahli dan pengalaman di bidang alat berat, kami memberikan layanan mulai dari perawatan, perbaikan, inspeksi, overhaul, instalasi, hingga dukungan warranty dan purna jual untuk menjaga performa serta keandalan setiap unit.
               </p>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-4 sm:pt-6 border-t border-slate-200/80">
@@ -278,13 +278,13 @@ export default function Home({ homeSetting, projects = [], branches = [], active
           {/* 3 CARD LAYANAN BESAR (Tersusun 3 Kolom di Desktop, 2 Kolom Compact di Mobile) */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-8 max-w-5xl mx-auto" data-aos="fade-up" data-aos-duration="2000">
             <div className="relative p-3.5 sm:p-8 bg-white border border-slate-200 rounded-xl sm:rounded-3xl shadow-sm transition-all duration-500 hover:shadow-2xl flex flex-col justify-end group overflow-hidden h-[160px] sm:h-[340px]" data-aos="fade-up" data-aos-delay="100">
-              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('/images/suku-cadang.png')` }} />
+              <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('/images/pelatihan.png')` }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent group-hover:bg-[#0f2b5c]/90 transition-colors duration-500" />
               <div className="relative z-10 transition-all duration-500 transform group-hover:-translate-y-2 text-center">
-                <h3 className="font-black text-xs sm:text-xl text-white drop-shadow-md mb-1">Suku Cadang</h3>
+                <h3 className="font-black text-xs sm:text-xl text-white drop-shadow-md mb-1">Pelatihan & Pengembangan</h3>
                 <div className="opacity-0 group-hover:opacity-100 transition-all duration-500 max-h-0 group-hover:max-h-40 overflow-hidden">
-                  <p className="text-slate-200 text-[10px] sm:text-xs leading-relaxed mb-3 mt-1">Suku cadang original dengan kualitas terjamin dan bergaransi.</p>
-                  <Link href="/spare-parts" className="text-[10px] sm:text-xs font-bold text-[#ffc107] hover:underline inline-flex items-center gap-1">Selengkapnya <span>→</span></Link>
+                  <p className="text-slate-200 text-[10px] sm:text-xs leading-relaxed mb-3 mt-1">Program pelatihan profesional untuk meningkatkan kompetensi operator dan mekanik.</p>
+                  <Link href="/training-center" className="text-[10px] sm:text-xs font-bold text-[#ffc107] hover:underline inline-flex items-center gap-1">Selengkapnya <span>→</span></Link>
                 </div>
               </div>
             </div>
@@ -342,7 +342,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
               Perusahaan
             </h2>
             <p className="text-white text-xs sm:text-sm mt-3 sm:mt-4 font-normal leading-relaxed max-w-3xl mx-auto">
-              Komitmen kami dalam memberikan layanan terbaik bagi sektor pertambangan dan konstruksi di seluruh Indonesia.
+              Komitmen kami dalam memberikan layanan terbaik bagi sektor pertambangan di seluruh Indonesia.
             </p>
           </div> 
           
@@ -353,7 +353,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
                 <div className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-none mb-1 flex items-center">
                   <AnimatedCounter targetNumber={100} suffix="%" />
                 </div>
-                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Dukungan Teknis</div>
+                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center">Dukungan Teknis</div>
               </div>
               <p className="text-white text-[10px] sm:text-xs leading-relaxed mt-3 sm:mt-4 max-w-[160px]">
                 Komitmen memberikan layanan teknis untuk setiap kebutuhan pelanggan.
@@ -366,7 +366,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
                 <div className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-none mb-1 flex items-center">
                   <AnimatedCounter targetNumber={calculatedExperienceYears} suffix="+" />
                 </div>
-                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Tahun Pengalaman</div>
+                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center">Tahun Pengalaman</div>
               </div>
               <p className="text-white text-[10px] sm:text-xs leading-relaxed mt-3 sm:mt-4 max-w-[160px]">
                 Berpengalaman dalam memberikan solusi terbaik di bidangnya.
@@ -379,7 +379,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
                 <div className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-none mb-1 flex items-center">
                   <AnimatedCounter targetNumber={totalVisitors} suffix="+" />
                 </div>
-                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Jangkauan Digital</div>
+                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center">Jangkauan Digital</div>
               </div>
               <p className="text-white text-[10px] sm:text-xs leading-relaxed mt-3 sm:mt-4 max-w-[160px]">
                 Total kunjungan pengguna yang mengakses layanan dan informasi melalui platform digital kami.
@@ -391,7 +391,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
                 <div className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-none mb-1 flex items-center">
                   <AnimatedCounter targetNumber={100} suffix="%" />
                 </div>
-                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center" translate="no">Layanan Terpercaya</div>
+                <div className="text-[9px] sm:text-xs font-bold text-[#ffc107] px-1 text-center">Layanan Terpercaya</div>
               </div>
               <p className="text-white text-[10px] sm:text-xs leading-relaxed mt-3 sm:mt-4 max-w-[160px]">
                 Memberikan layanan dengan mengutamakan profesionalisme dan tanggung jawab.
@@ -403,7 +403,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
           <div className="flex flex-wrap justify-center items-center gap-2.5 sm:gap-4" data-aos="fade-up" data-aos-delay="300">
             {["Terpercaya & Profesional", "Layanan Cepat & Tepat", "Mitra Jangka Panjang"].map((text, i) => (
               <div key={i} className="px-4 py-2 bg-[#0f2b5c]/50 backdrop-blur-md border border-white/20 rounded-full flex items-center shadow-sm">
-                <span className="text-[11px] sm:text-xs font-bold text-white" translate="no">{text}</span>
+                <span className="text-[11px] sm:text-xs font-bold text-white">{text}</span>
               </div>
             ))}
           </div>
@@ -451,7 +451,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-white" data-aos="fade-left" data-aos-duration="2000">
               <h3 className="text-xl sm:text-2xl font-black text-[#0f2b5c] mb-2">Mengapa Memilih Kami?</h3>
               <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-xl">
-                SPI hadir sebagai mitra terpercaya dalam mendukung kebutuhan alat berat dengan pengalaman, kompetensi, dan layanan profesional. Sebagai Dealer Servis Resmi XCMG, kami berkomitmen memberikan solusi yang andal, responsif, dan berkualitas untuk menjaga performa alat berat serta mendukung produktivitas pelanggan.
+                PT Servistama Pro Indonesia hadir sebagai mitra terpercaya dalam mendukung kebutuhan alat berat dengan pengalaman, kompetensi dan layanan profesional. Sebagai Dealer Servis Resmi XCMG, kami berkomitmen memberikan solusi yang andal, responsif dan berkualitas untuk menjaga performa alat berat serta mendukung produktivitas pelanggan.
               </p>
             </div>
           </div>
@@ -477,7 +477,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
             </h2>
             <div className="w-10 sm:w-12 h-1 bg-[#ffc107] mx-auto my-3 sm:my-4 rounded-full"></div>
             <p className="text-slate-200 text-xs sm:text-sm font-normal leading-relaxed max-w-xl mx-auto">
-              Kami menyediakan berbagai layanan unggulan untuk mendukung kebutuhan proyek pertambangan dan konstruksi Anda.
+              Kami menyediakan berbagai layanan unggulan untuk mendukung kebutuhan proyek pertambangan Anda.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-14 sm:mb-16" data-aos="fade-up" data-aos-duration="2000">
@@ -538,7 +538,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
             </h2>
             <div className="mx-auto mt-4 sm:mt-5 h-1 w-10 sm:w-12 rounded-full bg-[#ffc107]"></div>
             <p className="mx-auto mt-4 sm:mt-5 max-w-3xl text-xs sm:text-sm leading-relaxed text-slate-600">
-              PT Servistama Pro Indonesia berkomitmen untuk memberikan layanan terbaik dalam mendukung kebutuhan industri pertambangan melalui perawatan, perbaikan, garansi, dan dukungan teknis alat berat XCMG. Dengan tenaga profesional dan pengalaman di bidangnya, kami terus mengutamakan kualitas layanan, keandalan, serta kepuasan pelanggan.
+              PT Servistama Pro Indonesia berkomitmen untuk memberikan layanan terbaik dalam mendukung kebutuhan industri pertambangan melalui perawatan, perbaikan, garansi dan dukungan teknis alat berat XCMG. Dengan tenaga profesional dan pengalaman di bidangnya, kami terus mengutamakan kualitas layanan, keandalan serta kepuasan pelanggan.
             </p>
           </div>
           <p className="text-center font-bold text-[#0f2b5c] text-xs sm:text-sm mt-8 sm:mt-10 tracking-wide">
@@ -561,7 +561,7 @@ export default function Home({ homeSetting, projects = [], branches = [], active
             </h2>
             <div className="w-10 sm:w-12 h-1 bg-[#ffc107] mx-auto my-4 sm:my-6 rounded-full"></div>
             <p className="text-slate-200 text-xs sm:text-sm font-normal leading-relaxed max-w-xl mx-auto">
-              Berbagai proyek konstruksi dan pertambangan yang telah kami selesaikan dengan standar kualitas tinggi dan komitmen terbaik.
+              Berbagai proyek pertambangan yang telah kami selesaikan dengan standar kualitas tinggi dan komitmen terbaik.
             </p>
           </div>
 

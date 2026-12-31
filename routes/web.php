@@ -53,13 +53,15 @@ Route::get('/career', function () {
 
 Route::get('/media', function () {
     return Inertia::render('Media', [
-        'mediaGalleries' => MediaGallery::all()
+        'mediaGalleries' => MediaGallery::all(),
+        'totalVisitors'  => DB::table('visitors')->count(),
     ]);
 });
 
 Route::get('/media-gallery', function () {
     return Inertia::render('Media', [
-        'mediaGalleries' => MediaGallery::all()
+        'mediaGalleries' => MediaGallery::all(),
+        'totalVisitors'  => DB::table('visitors')->count(),
     ]);
 });
 

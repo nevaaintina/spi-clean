@@ -48,15 +48,15 @@ const getCategoryDesign = (index) => {
 /* -------------------------------------------------------------------------- */
 function Hero() {
     return (
-        <section className="relative flex h-[380px] sm:h-[500px] lg:h-screen w-full items-center overflow-hidden bg-[#071b38] pt-16">
+        <section className="relative flex h-[380px] sm:h-[500px] lg:h-screen w-full items-center overflow-hidden bg-[#0f2b5c] pt-16">
             <div className="absolute inset-0" data-aos="fade" data-aos-duration="3000">
                 <img
                     src="/images/hero-service.png"
                     alt="SPI technician inspecting heavy equipment"
                     className="h-full w-full object-cover scale-105 transition-transform duration-[4000ms]"
                 />
-                {/* Gradasi warna biru SPI menggantikan gradasi hitam */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#071b38]/90 via-[#071b38]/50 to-transparent" />
+                {/* Gradasi biru navy SPI yang lebih terang dan jelas */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0f2b5c]/90 via-[#0f2b5c]/55 to-transparent" />
             </div>
 
             <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10">
@@ -67,7 +67,7 @@ function Hero() {
                         <span className="text-[#FDC02F]">SOLUTIONS</span>
                     </h1>
 
-                    <p className="mt-3 sm:mt-6 max-w-lg text-xs sm:text-base lg:text-lg leading-relaxed text-gray-300">
+                    <p className="mt-3 sm:mt-6 max-w-lg text-xs sm:text-base lg:text-lg leading-relaxed text-slate-200">
                         Comprehensive service solutions designed to keep your heavy equipment performing at its best.
                     </p>
                 </div>
@@ -169,7 +169,7 @@ function TechnicalSupportCTA() {
                         href="/contact-us"
                         className="flex items-center justify-center gap-2 rounded-full bg-[#FDC02F] px-5 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-bold tracking-wide text-[#0B1B32] transition-all duration-300 hover:scale-105 shadow-md"
                     >
-                        TALK TO OUR EXPERT
+                        DISCUSS WITH OUR TEAM
                         <IconArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                     </Link>
                 </div>

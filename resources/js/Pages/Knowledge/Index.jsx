@@ -136,12 +136,12 @@ export default function Index({ articles = [], featuredArticle = null, filters =
                             <div className="mt-3 sm:mt-5 flex items-center gap-2 sm:gap-3" data-aos="fade-up" data-aos-delay="600">
                                 <span className="h-px w-6 sm:w-8 bg-[#FFC107]" />
                                 <p className="text-xs sm:text-sm font-bold text-[#0F2B5C] sm:text-base">
-                                    Pengetahuan Engineering. Maintenance Lebih Cerdas.
+                                    Engineering Knowledge. Smarter Maintenance.
                                 </p>
                             </div>
 
                             <p className="mt-4 sm:mt-6 max-w-lg text-xs sm:text-base font-medium leading-relaxed text-[#0F2B5C] drop-shadow-sm" data-aos="fade-up" data-aos-delay="800">
-                                Temukan wawasan teknis, panduan maintenance, serta solusi smart service yang dirancang untuk memaksimalkan uptime alat.
+                                Temukan wawasan teknis, panduan maintenance serta solusi smart service yang dirancang untuk memaksimalkan uptime alat.
                             </p>
                         </div>
                     </div>

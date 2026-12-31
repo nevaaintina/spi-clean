@@ -32,7 +32,7 @@ const TRAINING_IMAGES = {
   // Section 3: About Our Training -> public/images/training/about-instructor-briefing.jpg
   aboutBriefing: "/images/training/about-instructor-briefing.jpg",
 
-  // Section 4: Category A - Customer & Operator Training (3 Cards)
+  // Section 4: Category A - Mechanic & Operator Training (3 Cards)
   programOperator: "/images/program-on-site-operator.png",
   programMaintenance: "/images/program-daily-maintenance.png",
   programProductKnowledge: "/images/program-product-knowledge.png",
@@ -98,7 +98,7 @@ const DEFAULT_CUSTOMER_PROGRAMS = [
     id: "product-knowledge",
     title: "Product Knowledge & Technology Introduction",
     description:
-      "Pengenalan teknologi unit terbaru, seperti XCMG XW160H Hybrid Dump Truck, serta fitur dan spesifikasi produk.",
+      "Pengenalan teknologi unit terbaru, seperti XCMG XW160H Hybrid Dump Truck serta fitur dan spesifikasi produk.",
     image: TRAINING_IMAGES.programProductKnowledge,
     fallback: FALLBACK_IMAGES.classroomTech,
     alt: "Pengenalan teknologi dan spesifikasi XCMG XW160H Hybrid Dump Truck",
@@ -119,7 +119,7 @@ const DEFAULT_EMPLOYEE_PROGRAMS = [
     id: "advanced-technical",
     title: "Advanced Technical Training",
     description:
-      "Pelatihan teknis lanjutan seperti EV Technology, High Voltage Safety, Battery Management System, dan troubleshooting.",
+      "Pelatihan teknis lanjutan seperti EV Technology, High Voltage Safety, Battery Management System dan troubleshooting.",
     image: TRAINING_IMAGES.programAdvancedTech,
     fallback: FALLBACK_IMAGES.maintenanceTech,
     alt: "Pelatihan teknis lanjutan EV Technology dan High Voltage Safety",
@@ -128,7 +128,7 @@ const DEFAULT_EMPLOYEE_PROGRAMS = [
     id: "internal-training",
     title: "Internal Training",
     description:
-      "Pembekalan berkelanjutan untuk meningkatkan pengetahuan teknis, standar operasional, dan keselamatan kerja.",
+      "Pembekalan berkelanjutan untuk meningkatkan pengetahuan teknis, standar operasional dan keselamatan kerja.",
     image: TRAINING_IMAGES.programInternal,
     fallback: FALLBACK_IMAGES.fieldBriefing,
     alt: "Pembekalan teknis dan keselamatan kerja tim internal PT. Servistama Pro Indonesia",
@@ -175,7 +175,7 @@ const DEFAULT_GALLERY_ACTIVITIES = [
     category: "Internal Competency",
     image: TRAINING_IMAGES.gallery4,
     fallback: FALLBACK_IMAGES.fieldBriefing,
-    alt: "Pengembangan kompetensi dan keselamatan tim teknis SPI",
+    alt: "Pengembangan kompetensi dan keselamatan tim teknis PT Servistama Pro Indonesia",
   },
   {
     id: "activity-5",
@@ -368,7 +368,7 @@ export default function TrainingCenter({
 
   // Filter data program dari database berdasarkan kategori
   const dbCustomerPrograms = (trainingPrograms || [])
-    .filter((item) => item.category === "Customer & Operator Training")
+    .filter((item) => item.category === "Mechanic & Operator Training")
     .map((item) => ({
       id: item.id,
       title: item.title,
@@ -460,9 +460,9 @@ export default function TrainingCenter({
               </p>
 
               <p className="mt-3.5 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-lg">
-                PT. Servistama Pro Indonesia berkomitmen untuk meningkatkan kompetensi teknis pelanggan, operator, serta 
-                karyawan internal melalui program pelatihan dan pengembangan keterampilan di bidang 
-                alat berat XCMG
+                PT Servistama Pro Indonesia berkomitmen meningkatkan kompetensi teknis mekanik, operator 
+                serta karyawan internal melalui program pelatihan berkelanjutan yang berfokus pada pengoperasian 
+                dan pemeliharaan alat berat XCMG.
               </p>
             </div>
           </div>
@@ -494,8 +494,8 @@ export default function TrainingCenter({
                   PT Servistama Pro Indonesia menyediakan program pelatihan yang berfokus 
                   pada peningkatan kompetensi dalam pengoperasian, pemeliharaan dan pemahaman 
                   teknologi alat berat XCMG. Program pelatihan ini terbagi menjadi dua kategori 
-                  utama, yaitu pelatihan untuk pelanggan dan operator serta pengembangan kompetensi 
-                  teknis bagi karyawan internal SPI.
+                  utama, yaitu pelatihan untuk mekanik dan operator serta pengembangan kompetensi 
+                  teknis bagi karyawan internal PT Servistama Pro Indonesia.
                 </p>
 
                 {/* Pillar Indikator Kompetensi Teknis */}
@@ -532,7 +532,7 @@ export default function TrainingCenter({
                 <SafeImage
                   src="/images/about-training.png"
                   fallback={FALLBACK_IMAGES.fieldBriefing}
-                  alt="Instruktur SPI memberikan pengarahan teknis kepada tim operator di lapangan"
+                  alt="Instruktur PT Servistama Pro Indonesia memberikan pengarahan teknis kepada tim operator di lapangan"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -565,7 +565,7 @@ export default function TrainingCenter({
             {/* Susunan Vertikal: Kategori A di Atas, Kategori B di Bawah */}
             <div className="space-y-14 lg:space-y-16">
               {/* -----------------------------------------------------------
-                  CATEGORY A — CUSTOMER & OPERATOR TRAINING
+                  CATEGORY A — MECHANIC & OPERATOR TRAINING
               ------------------------------------------------------------ */}
               <div className="flex flex-col">
                 <div className="relative bg-[#0B2345] text-white px-5 py-4 flex items-center gap-3 overflow-hidden">
@@ -586,12 +586,12 @@ export default function TrainingCenter({
                     </svg>
                   </span>
                   <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-                    CUSTOMER &amp; OPERATOR TRAINING
+                    MECHANIC &amp; OPERATOR TRAINING
                   </h3>
                 </div>
 
                 <p className="mt-4 mb-7 text-sm sm:text-[15px] text-[#5F6B7A] leading-relaxed max-w-3xl">
-                  Program pelatihan yang ditujukan bagi pelanggan dan operator
+                  Program pelatihan yang ditujukan bagi mekanik dan operator
                   untuk meningkatkan keterampilan dalam pengoperasian serta
                   pemeliharaan alat berat XCMG di area pertambangan.
                 </p>
@@ -649,7 +649,7 @@ export default function TrainingCenter({
                 <p className="mt-4 mb-7 text-sm sm:text-[15px] text-[#5F6B7A] leading-relaxed max-w-3xl">
                   Program pengembangan bagi karyawan internal untuk menjaga
                   standar kualitas layanan teknis dan meningkatkan kompetensi
-                  tim SPI.
+                  tim PT Servistama Pro Indonesia.
                 </p>
 
                 <div
@@ -807,9 +807,9 @@ export default function TrainingCenter({
               </h2>
 
               <p className="mt-4 text-sm sm:text-[15px] text-slate-200 leading-relaxed max-w-xl">
-                Melalui pelatihan dan pengembangan kompetensi secara berkelanjutan, PT. Servistama Pro Indonesia 
-                berkomitmen meningkatkan kemampuan karyawan dan pelanggan guna mendukung pengoperasian serta 
-                pemeliharaan alat berat yang aman, optimal dan andal.
+                PT Servistama Pro Indonesia berkomitmen meningkatkan kompetensi melalui program pelatihan 
+                berkelanjutan guna mendukung pengoperasian serta pemeliharaan alat berat secara aman, optimal
+                dan andal
               </p>
             </div>
           </RevealSection>

@@ -15,12 +15,27 @@ export default function Navbar() {
   // Ambil locale dan translations dari Inertia shared props backend Laravel
   const { locale = 'id', translations = {} } = usePage().props;
 
-  // Fungsi untuk mengganti bahasa via Google Translate (Custom Flag Trigger)
+  // Fungsi untuk mengganti bahasa: EN (Google Translate) & ID (Asli Bawaan Web)
   const changeLanguage = (langCode) => {
-    const selectField = document.querySelector(".goog-te-combo");
-    if (selectField) {
-      selectField.value = langCode;
-      selectField.dispatchEvent(new Event('change'));
+    const host = window.location.hostname;
+
+    if (langCode === 'id') {
+      // Simpan pilihan Bahasa Indonesia agar bertahan saat pindah halaman / refresh
+      sessionStorage.setItem('lang_mode', 'id');
+
+      // Hapus semua cookie googtrans agar Google Translate mati total
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+
+      window.location.reload();
+    } else if (langCode === 'en') {
+      // Simpan pilihan Bahasa Inggris agar bertahan saat pindah halaman / refresh
+      sessionStorage.setItem('lang_mode', 'en');
+      document.cookie = 'googtrans=/id/en; path=/;';
+      document.cookie = `googtrans=/id/en; path=/; domain=${host};`;
+      document.cookie = `googtrans=/id/en; path=/; domain=.${host};`;
+      window.location.reload();
     }
   };
 
@@ -318,9 +333,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-
-      {/* Elemen Wajib Google Translate (Disembunyikan agar terintegrasi dengan tombol bendera) */}
-      <div id="google_translate_element" style={{ display: 'none' }}></div>
 
     </header>
   );

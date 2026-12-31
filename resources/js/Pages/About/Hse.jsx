@@ -24,8 +24,8 @@ function AnimatedHeroBanner() {
                     isVisible ? 'scale-100' : 'scale-115'
                 }`}
             />
-            {/* Overlay Gradien Biru SPI */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#071b38]/90 via-[#071b38]/60 to-transparent" />
+            {/* Overlay Gradien Putih Halus */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-transparent" />
             
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 w-full pt-16">
                 <div 
@@ -35,7 +35,7 @@ function AnimatedHeroBanner() {
                             : 'opacity-0 translate-y-24 scale-95'
                     }`}
                 >
-                    <h1 className="text-4xl sm:text-7xl md:text-8xl font-black tracking-tight drop-shadow-2xl leading-tight text-white">
+                    <h1 className="text-4xl sm:text-7xl md:text-8xl font-black tracking-tight drop-shadow-sm leading-tight text-[#0f2b5c]">
                         Safety First
                     </h1>
                 </div>
@@ -47,7 +47,7 @@ function AnimatedHeroBanner() {
                             : 'opacity-0 translate-y-20'
                     }`}
                 >
-                    <p className="mt-3 sm:mt-4 text-xs sm:text-xl text-slate-100 max-w-2xl font-light leading-relaxed drop-shadow">
+                    <p className="mt-3 sm:mt-4 text-xs sm:text-xl text-slate-700 max-w-2xl font-medium leading-relaxed drop-shadow-sm">
                         Prioritas utama PT Servistama Pro Indonesia adalah keselamatan setiap pekerja, kepatuhan regulasi lingkungan, dan kesehatan operasional tanpa kompromi.
                     </p>
                 </div>
@@ -264,36 +264,44 @@ function HseGallerySection({ hseGalleries = [] }) {
             {/* MODAL LIGHTBOX FULL LAYAR */}
             {selectedMedia && (
                 <div 
-                    className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
+                    className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
                     onClick={() => setSelectedMedia(null)}
                 >
-                    <button 
-                        onClick={() => setSelectedMedia(null)}
-                        aria-label="Tutup Tampilan Penuh"
-                        className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white hover:text-[#ffc107] bg-white/10 hover:bg-white/20 w-10 h-10 sm:w-12 sm:h-12 rounded-none flex items-center justify-center transition-all duration-200 border border-white/20 cursor-pointer z-50"
-                    >
-                        <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-
                     <div 
-                        className="relative max-w-6xl max-h-[90vh] flex flex-col items-center justify-center rounded-none shadow-2xl overflow-hidden border-2 border-white/20 bg-black p-4"
+                        className="relative max-w-5xl w-full flex flex-col items-center justify-center"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {selectedMedia.media_type?.toLowerCase().includes('video') || selectedMedia.file_path?.endsWith('.mp4') ? (
-                            <video src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} className="max-w-full max-h-[80vh] object-contain" controls autoPlay />
-                        ) : (
-                            <img 
-                                src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} 
-                                alt={selectedMedia.category} 
-                                className="max-w-full max-h-[80vh] object-contain rounded-none select-none"
-                            />
-                        )}
-                        <h3 className="text-white text-sm sm:text-base font-bold mt-4 text-center">{selectedMedia.category}</h3>
-                        {selectedMedia.description && (
-                            <p className="text-slate-300 text-xs sm:text-sm mt-1 text-center max-w-xl">{selectedMedia.description}</p>
-                        )}
+                        <div className="relative inline-block max-w-full rounded-2xl overflow-hidden shadow-2xl">
+                            <button 
+                                onClick={() => setSelectedMedia(null)}
+                                aria-label="Tutup Tampilan Penuh"
+                                className="absolute top-3 right-3 text-white hover:text-[#ffc107] bg-black/60 hover:bg-black/80 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-50"
+                            >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+
+                            {selectedMedia.media_type?.toLowerCase().includes('video') || selectedMedia.file_path?.endsWith('.mp4') ? (
+                                <video src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} className="max-w-full max-h-[75vh] object-contain rounded-2xl block" controls autoPlay />
+                            ) : (
+                                <img 
+                                    src={selectedMedia.file_path.startsWith('http') ? selectedMedia.file_path : `/${selectedMedia.file_path}`} 
+                                    alt={selectedMedia.category} 
+                                    className="max-w-full max-h-[75vh] object-contain rounded-2xl select-none block"
+                                />
+                            )}
+                        </div>
+
+                        <div className="mt-4 text-center">
+                            <span className="text-[10px] sm:text-xs font-extrabold tracking-[0.12em] text-[#ffc107] uppercase">
+                                HSE DOCUMENTATION
+                            </span>
+                            <h3 className="text-white text-sm sm:text-base font-bold mt-1">{selectedMedia.category}</h3>
+                            {selectedMedia.description && (
+                                <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl mx-auto">{selectedMedia.description}</p>
+                            )}
+                        </div>
                     </div>
                 </div>
             )}

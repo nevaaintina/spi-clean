@@ -103,6 +103,37 @@ const IconHandshake = ({ className = 'w-6 h-6' }) => (
   </svg>
 );
 
+const IconCSR = ({ className = 'w-6 h-6' }) => (
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="4.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    {/* Bola dunia */}
+    <path d="M22 72 A38 38 0 1 1 78 72" />
+    {/* Benua kiri & kanan */}
+    <path d="M18 32 L30 35 L34 45 L24 52 L28 60" />
+    <path d="M52 14 L56 26 L48 34 L62 42 L74 48 L84 44" />
+
+    {/* 3 Orang di bagian bawah (kiri, tengah, kanan) */}
+    <circle cx="27" cy="67" r="7" />
+    <path d="M15 88 C15 79 20 75 27 75 C30 75 33 76 35 78" />
+
+    <circle cx="73" cy="67" r="7" />
+    <path d="M65 78 C67 76 70 75 73 75 C80 75 85 79 85 88" />
+
+    <circle cx="50" cy="61" r="9" />
+    <path d="M35 88 C35 76 41 72 50 72 C59 72 65 76 65 88" />
+
+    {/* Garis dasar */}
+    <path d="M12 88 H88" />
+  </svg>
+);
+
 const IconCalendar = ({ className = 'w-6 h-6' }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <rect x="4" y="5.5" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
@@ -186,7 +217,7 @@ const CATEGORIES = [
   { id: 'Mining Site', label: 'Mining Site', number: '04.', icon: IconExcavator },
   { id: 'Customer Visit', label: 'Customer Visit', number: '05.', icon: IconUsers },
   { id: 'Training', label: 'Training', number: '06.', icon: IconGraduation },
-  { id: 'CSR/TJSL', label: 'CSR/TJSL', number: '07.', icon: IconHandshake },
+  { id: 'CSR/TJSL', label: 'CSR/TJSL', number: '07.', icon: IconCSR },
   { id: 'Company Event', label: 'Company Event', number: '08.', icon: IconCalendar },
   { id: 'Drone Video', label: 'Drone Video', number: '09.', icon: IconDrone },
 ];
@@ -211,17 +242,22 @@ const MediaCard = ({ item, onMediaClick }) => {
     return (
       <div 
         onClick={() => onMediaClick({ isInstagram: true, instagramUrl: item.instagram_url, embedUrl, title: item.title || item.category })}
-        className="relative overflow-hidden rounded-xl shadow-md bg-white border border-slate-200 h-96 sm:h-[420px] flex flex-col group cursor-pointer"
+        className="relative overflow-hidden rounded-xl shadow-md bg-slate-100 border border-slate-200 h-96 sm:h-[420px] flex flex-col group cursor-pointer"
       >
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 gap-2 pointer-events-none">
+          <IconInstagram className="w-8 h-8 opacity-60" />
+          <span className="text-xs font-medium">Memuat Instagram...</span>
+        </div>
         <iframe
           src={embedUrl}
-          className="w-full h-full border-0 rounded-xl bg-white pointer-events-none"
+          loading="lazy"
+          className="relative z-10 w-full h-full border-0 rounded-xl bg-transparent pointer-events-none"
           allow="encrypted-media"
           scrolling="no"
           frameBorder="0"
           title={item.title || "Instagram Post"}
         />
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all flex items-end justify-between p-3 pointer-events-none">
+        <div className="absolute inset-0 z-20 bg-black/10 group-hover:bg-black/20 transition-all flex items-end justify-between p-3 pointer-events-none">
           <span className="bg-[#0B1E3D]/80 text-[#F5B800] text-[10px] font-bold px-2.5 py-1 rounded-md backdrop-blur-xs flex items-center gap-1">
             <IconInstagram className="w-3.5 h-3.5" />
             Instagram
@@ -277,46 +313,57 @@ const MediaCard = ({ item, onMediaClick }) => {
   );
 };
 
-// Komponen Counter dengan Animasi Angka Bergerak
+// Komponen Counter dengan Animasi Angka Bergerak (Sama Seperti AnimatedCounter di Home)
 const CounterItem = ({ icon: Icon, targetValue, label }) => {
   const safeTargetVal = String(targetValue ?? '0');
   const numericTarget = parseInt(safeTargetVal, 10) || 0;
   const suffix = safeTargetVal.replace(/[0-9]/g, '');
 
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState(0);
   const ref = useRef(null);
-  const hasAnimated = useRef(false);
 
   useEffect(() => {
+    let animationFrameId;
     const element = ref.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          let current = 1;
-          const duration = 1500;
-          const steps = 30;
-          const increment = Math.max(1, Math.floor((numericTarget - 1) / steps));
-          const stepTime = Math.floor(duration / steps);
+        if (entry.isIntersecting) {
+          setCount(0);
+          let startTime;
+          const duration = 2500;
 
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= numericTarget) {
-              setCount(numericTarget);
-              clearInterval(timer);
-            } else {
-              setCount(current);
+          const updateCount = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const progress = timestamp - startTime;
+            const currentCount = Math.min(Math.floor((progress / duration) * numericTarget), numericTarget);
+
+            setCount(currentCount);
+
+            if (progress < duration) {
+              animationFrameId = requestAnimationFrame(updateCount);
             }
-          }, stepTime);
+          };
+
+          animationFrameId = requestAnimationFrame(updateCount);
+        } else {
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+          }
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.3 }
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+
+    return () => {
+      observer.unobserve(element);
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
   }, [numericTarget]);
 
   return (
@@ -334,7 +381,7 @@ const CounterItem = ({ icon: Icon, targetValue, label }) => {
   );
 };
 
-export default function Media({ mediaGalleries = [] }) {
+export default function Media({ mediaGalleries = [], totalVisitors = 0 }) {
   const [activeCategory, setActiveCategory] = useState('Photo Gallery');
   const [visibleCount, setVisibleCount] = useState(6);
   const [modalImage, setModalImage] = useState(null);
@@ -354,7 +401,7 @@ export default function Media({ mediaGalleries = [] }) {
     { id: 9, category: 'Customer Visit', title: 'Kunjungan Klien Korporat', description: 'Diskusi strategis bersama mitra bisnis.', file_path: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-09' },
     { id: 10, category: 'Training', title: 'Pelatihan Operator XCMG', description: 'Sesi pelatihan teori dan praktik bagi operator.', file_path: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-10' },
     { id: 11, category: 'CSR/TJSL', title: 'Program Sosial Perusahaan', description: 'Kontribusi nyata bagi masyarakat sekitar wilayah operasional.', file_path: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-11' },
-    { id: 12, category: 'Company Event', title: 'Annual Gathering SPI', description: 'Acara kebersamaan seluruh karyawan dan manajemen.', file_path: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-12' },
+    { id: 12, category: 'Company Event', title: 'Annual Gathering PT Servistama Pro Indonesia', description: 'Acara kebersamaan seluruh karyawan dan manajemen.', file_path: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-12' },
     { id: 13, category: 'Drone Video', title: 'Aerial Survey Project', description: 'Pemantauan udara area proyek konstruksi.', file_path: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80', created_at: '2024-01-13' },
   ];
 
@@ -416,7 +463,7 @@ export default function Media({ mediaGalleries = [] }) {
   const statistics = [
     { icon: IconPhoto, targetValue: `${totalPhotos}+`, label: 'Photo Documentation' },
     { icon: IconVideo, targetValue: `${totalDroneVideos}+`, label: 'Video Drone' },
-    { icon: IconMap, targetValue: '27', label: 'Lokasi Operasional' },
+    { icon: IconUsers, targetValue: `${totalVisitors}+`, label: 'Jangkauan Digital' },
     { icon: IconShield, targetValue: '100%', label: 'Commitment' },
   ];
 
@@ -479,7 +526,7 @@ export default function Media({ mediaGalleries = [] }) {
               <span className="mt-4 sm:mt-6 block h-1 w-12 sm:w-14 bg-[#F5B800]" />
 
               <p className="mt-4 sm:mt-6 max-w-lg text-xs sm:text-sm leading-relaxed text-white/80 sm:text-base">
-                Jelajahi dokumentasi aktivitas PT. Servistama Pro Indonesia dalam menghadirkan layanan heavy equipment, maintenance, customer support, training dan smart service solution.
+                Jelajahi dokumentasi aktivitas PT Servistama Pro Indonesia dalam menghadirkan layanan heavy equipment, maintenance, customer support, training dan smart service solution.
               </p>
             </FadeReveal>
           </div>

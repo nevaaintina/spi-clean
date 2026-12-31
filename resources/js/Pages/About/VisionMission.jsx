@@ -12,12 +12,71 @@ const IconTarget = (props) => (
 );
 
 const IconHandshake = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="m11 17 2 2a1 1 0 0 0 1.4 0l3.6-3.6a1 1 0 0 0 0-1.4l-2-2" />
-    <path d="m18 10 1.6-1.6a1 1 0 0 0 0-1.4l-2.2-2.2a1 1 0 0 0-1.4 0L14 7" />
-    <path d="m12 8-2-2a1 1 0 0 0-1.4 0L5 9.6a1 1 0 0 0 0 1.4l2 2" />
-    <path d="M2 13l4.5-4.5" />
-    <path d="M22 11l-4.5 4.5" />
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="4.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    {/* Manset lengan kiri */}
+    <rect x="10" y="25" width="14" height="32" rx="3.5" transform="rotate(27 17 41)" />
+    {/* Manset lengan kanan */}
+    <rect x="76" y="25" width="14" height="32" rx="3.5" transform="rotate(-22 83 41)" />
+
+    {/* Pergelangan atas kiri ke tengah */}
+    <path d="M29 31 C34 33, 39 35, 45 34" />
+    {/* Pergelangan atas kanan ke jempol */}
+    <path d="M72 31 C64 33, 56 30, 50 32 C45 34, 41 37, 38 41 C37 44, 38 49, 41 51 C44 52, 47 47, 50 43 C52 41, 55 43, 60 47 L71 57" />
+
+    {/* Sisi bawah pergelangan kiri ke jari */}
+    <path d="M20 51 C22 53, 24 55, 26 57" />
+    {/* Sisi bawah pergelangan kanan ke bawah telapak */}
+    <path d="M80 51 C76 54, 73 56, 70 59" />
+
+    {/* 4 ruas jari tangan kiri yang menekuk di kiri bawah */}
+    <path d="M26 57 C23 60, 26 65, 30 62 C33 59, 30 54, 26 57 Z" />
+    <path d="M31 62 C28 65, 31 70, 35 67 C38 64, 35 59, 31 62 Z" />
+    <path d="M36 67 C33 70, 36 75, 40 72 C43 69, 40 64, 36 67 Z" />
+    <path d="M41 72 C38 75, 41 79, 45 76 C48 73, 45 69, 41 72 Z" />
+
+    {/* Jari-jari tangan kanan yang melengkung ke kanan bawah */}
+    <path d="M45 76 L49 79 C52 81, 56 78, 53 74 L48 69" />
+    <path d="M53 74 C56 77, 61 74, 58 70 L53 65" />
+    <path d="M58 70 C61 73, 66 70, 63 66 L58 61" />
+    <path d="M63 66 C66 69, 71 65, 68 61 L63 56" />
+  </svg>
+);
+
+const IconHeartHand = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    {/* Garis Hati (di belakang tangan) */}
+    <path d="M12 20.5 19 13.5" />
+    <path d="M3.8 11.2C2 8.7 2.8 5.3 5.5 4.1 8 3 10.6 4.1 12 6.2c1.4-2.1 4-3.2 6.5-2.1 2.7 1.2 3.5 4.6 1.7 7.1l-1.2 1.3" />
+    <path d="M10.5 19 12 20.5" />
+
+    {/* Titik aksen kecil di kanan bawah hati */}
+    <circle cx="17.5" cy="15" r="0.6" fill="currentColor" stroke="none" />
+
+    {/* Bentuk Tangan (di depan hati) */}
+    <path d="M4.2 15.8 3.2 16.8l3.5 3.5 1-1c1.2.4 2.6.1 3.5-.8l5-5c.6-.6.6-1.5 0-2.1s-1.5-.6-2.1 0l-1.2 1.2" />
+    {/* Jari-jari */}
+    <path d="M12.9 12.6 15 10.5c.6-.6.6-1.5 0-2.1s-1.5-.6-2.1 0l-2.4 2.4" />
+    <path d="M10.5 10.8 12.6 8.7c.6-.6.6-1.5 0-2.1s-1.5-.6-2.1 0L7.8 9.3" />
+    <path d="M7.8 9.3 6.7 8.2c-.6-.6-1.5-.6-2.1 0-.4.4-.5 1-.3 1.5l1.5 3.6c.2.5.1 1.1-.3 1.5l-1.3 1" />
+    {/* Garis lipatan jari */}
+    <path d="M10.8 14.7 12.9 12.6" />
+    <path d="M8.7 12.9 10.5 10.8" />
   </svg>
 );
 
@@ -78,7 +137,7 @@ export default function VisionMission() {
 
   const coreValues = [
     { 
-      icon: IconHandshake, 
+      icon: IconHeartHand, 
       title: "Honest", 
       desc: "Melayani klien dengan kejujuran." 
     },

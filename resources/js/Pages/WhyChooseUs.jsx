@@ -17,7 +17,7 @@ export default function WhyChooseUsPage() {
     },
     {
       title: "Certified Mechanics",
-      desc: "Didukung mekanik berpengalaman dan tersertifikasi resmi dalam penanganan alat berat pertambangan dan konstruksi.",
+      desc: "Didukung mekanik berpengalaman dan tersertifikasi resmi dalam penanganan alat berat pertambangan.",
       icon: (
         <svg className="w-6 h-6 sm:w-8 sm:h-8 text-[#0F2B5C] group-hover:text-[#FFC107] transition-colors" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v2a1 1 0 01-1 1h-1a2 2 0 00-2 2v2a2 2 0 002 2h1a1 1 0 011 1v2a1 1 0 01-1 1h-3a1 1 0 00-1 1v1a2 2 0 11-4 0v-1a1 1 0 00-1-1H7a1 1 0 01-1-1v-2a1 1 0 011-1h1a2 2 0 002-2v-2a2 2 0 00-2-2H7a1 1 0 01-1-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
@@ -97,7 +97,7 @@ export default function WhyChooseUsPage() {
               <div className="md:px-6 border-b md:border-b-0 md:border-r border-white/20 pb-2.5 sm:pb-3 md:pb-0">
                 <p className="text-[11px] sm:text-xs sm:text-sm text-slate-100 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
                   <strong className="text-white font-bold block sm:inline">Experienced — </strong>
-                  Dipercaya oleh berbagai industri pertambangan dan kontraktor nasional terkemuka di tanah air.
+                  Dipercaya oleh berbagai industri pertambangan nasional terkemuka di tanah air.
                 </p>
               </div>
 

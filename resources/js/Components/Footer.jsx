@@ -19,7 +19,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-slate-500 text-xs leading-relaxed mb-4 max-w-sm">
-              Authorized Dealer Service & Warranty Heavy Equipment - XCMG Brand. Penyedia Digital Service Platform Terintegrasi untuk Alat Berat Pertambangan dan Konstruksi.
+              Authorized Dealer Service & Warranty Heavy Equipment - XCMG Brand. Penyedia Digital Service Platform Terintegrasi untuk Alat Berat Pertambangan.
             </p>
             <div className="space-y-2 text-xs text-slate-600">
               <p>Foresta Business Loft 7, Unit 6-7, Jl. BSD Boulevard Utara, Pagedangan, Kab. Tangerang, Banten 15331</p>

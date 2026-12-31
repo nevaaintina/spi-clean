@@ -323,14 +323,14 @@ export default function AdminDashboard({
   const [editingTraining, setEditingTraining] = useState(null);
 
   const trainingForm = useForm({
-    category: "Customer & Operator Training",
+    category: "Mechanic & Operator Training",
     title: "",
     description: "",
     image: null,
   });
 
   const editTrainingForm = useForm({
-    category: "Customer & Operator Training",
+    category: "Mechanic & Operator Training",
     title: "",
     description: "",
     image: null,
@@ -366,7 +366,7 @@ export default function AdminDashboard({
   const handleOpenEditTraining = (item) => {
     setEditingTraining(item);
     editTrainingForm.setData({
-      category: item.category || "Customer & Operator Training",
+      category: item.category || "Mechanic & Operator Training",
       title: item.title || "",
       description: item.description || "",
       image: null,
@@ -1803,6 +1803,7 @@ const handleHistorySubmit = (e) => {
                       <option value="Head Office">Head Office</option>
                       <option value="Branch Office">Branch Office</option>
                       <option value="Warehouse">Warehouse</option>
+                      <option value="Branch Office & Warehouse">Branch Office & Warehouse</option>
                     </select>
                   </div>
                   <div>
@@ -2585,7 +2586,7 @@ const handleHistorySubmit = (e) => {
               </div>
 
               <div className="flex flex-wrap gap-2.5 pb-4 border-b border-slate-100">
-                {["Excavator", "Wheel Loader", "Motor Grader", "Crane", "Dump Truck", "Mining Equipment", "Road"].map((cat) => {
+                {["Excavator", "Wheel Loader", "Motor Grader", "Dump Truck", "Bulldozer", "Mining Road"].map((cat) => {
                   const isSelected = activeProductCategory === cat;
                   const count = (products || []).filter(p => p.category?.trim().toLowerCase() === cat.trim().toLowerCase()).length;
                   return (
@@ -2772,7 +2773,7 @@ const handleHistorySubmit = (e) => {
             <div className="bg-white p-8 rounded-[30px] border border-slate-200 shadow-sm space-y-6">
               <div>
                 <h2 className="text-xl font-black text-[#0f2b5c] mb-1">Kelola Program Training Center</h2>
-                <p className="text-xs text-slate-500">Tambah dan atur kartu program untuk kategori Customer & Operator Training maupun Employee Training & Development.</p>
+                <p className="text-xs text-slate-500">Tambah dan atur kartu program untuk kategori Mechanic & Operator Training maupun Employee Training & Development.</p>
               </div>
 
               <form onSubmit={handleTrainingSubmit} className="bg-slate-50 p-6 md:p-8 rounded-[24px] border border-slate-200/80 space-y-5">
@@ -2784,7 +2785,7 @@ const handleHistorySubmit = (e) => {
                       onChange={e => trainingForm.setData('category', e.target.value)} 
                       className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs outline-none bg-white font-bold text-[#0f2b5c]"
                     >
-                      <option value="Customer & Operator Training">Customer & Operator Training</option>
+                      <option value="Mechanic & Operator Training">Mechanic & Operator Training</option>
                       <option value="Employee Training & Development">Employee Training & Development</option>
                     </select>
                   </div>
@@ -3917,6 +3918,7 @@ const handleHistorySubmit = (e) => {
                       <option value="Head Office">Head Office</option>
                       <option value="Branch Office">Branch Office</option>
                       <option value="Warehouse">Warehouse</option>
+                      <option value="Branch Office & Warehouse">Branch Office & Warehouse</option>
                     </select>
                   </div>
                 </div>
@@ -4506,7 +4508,7 @@ const handleHistorySubmit = (e) => {
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 mb-1">Kategori Program</label>
                   <select value={editTrainingForm.data.category} onChange={e => editTrainingForm.setData('category', e.target.value)} className="w-full h-11 px-4 rounded-xl border border-slate-200 text-xs bg-white outline-none">
-                    <option value="Customer & Operator Training">Customer & Operator Training</option>
+                    <option value="Mechanic & Operator Training">Mechanic & Operator Training</option>
                     <option value="Employee Training & Development">Employee Training & Development</option>
                   </select>
                 </div>

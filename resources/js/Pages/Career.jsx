@@ -60,7 +60,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
       location: "Tangerang (Head Office) / On-Site",
       job_type: "Full-time",
       education: "Pendidikan min. D3 Teknik",
-      description: "Melakukan perawatan, perbaikan, dan overhaul alat berat XCMG sesuai standar operasional dan prosedur K3.",
+      description: "Melakukan perawatan, perbaikan dan overhaul alat berat XCMG sesuai standar operasional dan prosedur K3.",
       image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
       requirements: "Pengalaman min. 3 tahun di bidang alat berat, Memahami sistem hidrolik elektrik dan engine, Bersedia ditempatkan di site",
     },
@@ -86,12 +86,12 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
 
   // Fallback Statis jika database masih kosong
   const fallbackStories = [
-    { name: "Budi Santoso", role: "Lead Service Mechanic · Join 2019", quote: "Bekerja di SPI memberikan banyak kesempatan belajar teknologi alat berat terbaru langsung dari standar pabrikan global.", image_path: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=90" },
+    { name: "Budi Santoso", role: "Lead Service Mechanic · Join 2019", quote: "Bekerja di PT Servistama Pro Indonesia memberikan banyak kesempatan belajar teknologi alat berat terbaru langsung dari standar pabrikan global.", image_path: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=90" },
     { name: "Siti Rahma", role: "Senior Sales Executive · Join 2021", quote: "Lingkungan kerja yang suportif dan jenjang karier yang jelas membuat saya terus termotivasi untuk berkembang.", image_path: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&auto=format&fit=crop&q=90" },
   ];
 
   const fallbackInterns = [
-    { name: "Alya Rahmawati", role: "Web Development Intern", university: "Universitas Brawijaya", quote: "Selama magang di SPI, saya mendapatkan banyak ilmu baru, terutama tentang dunia kerja di industri alat berat. Pembimbingnya sangat baik dan suportif.", image_path: "/images/testimonial-1.jpg" },
+    { name: "Alya Rahmawati", role: "Web Development Intern", university: "Universitas Brawijaya", quote: "Selama magang di PT Servistama Pro Indonesia, saya mendapatkan banyak ilmu baru, terutama tentang dunia kerja di industri alat berat. Pembimbingnya sangat baik dan suportif.", image_path: "/images/testimonial-1.jpg" },
     { name: "Rizky Pratama", role: "IT Support Intern", university: "Politeknik Negeri Malang", quote: "Program magang ini benar-benar membantu saya mengembangkan skill, terutama dalam bidang teknis dan kerja tim. Pengalamannya sangat berharga.", image_path: "/images/testimonial-2.jpg" },
   ];
 
@@ -101,16 +101,16 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
   // Data Statis Budaya Perusahaan
   const cultureList = [
     { title: "Integritas", description: "Selalu bertindak jujur, transparan dan profesional dalam setiap pekerjaan demi membangun kepercayaan." },
-    { title: "Safety First", description: "Penerapan standar K3 yang ketat untuk menciptakan lingkungan kerja yang aman, sehat, dan bebas dari kecelakaan." },
+    { title: "Safety First", description: "Penerapan standar K3 yang ketat untuk menciptakan lingkungan kerja yang aman, sehat dan bebas dari kecelakaan." },
     { title: "Innovation", description: "Mendorong ide kreatif dan penggunaan teknologi terbaru untuk memberikan solusi terbaik dan nilai tambah bagi pelanggan." },
   ];
 
   // Data Statis Jenjang Karier
   const pathList = [
     { level: "01", title: "Junior / Staff", description: "Memulai perjalanan karier dari dasar dengan mendapatkan pengalaman langsung, mengembangkan keterampilan dan belajar bersama para profesional berpengalaman." },
-    { level: "02", title: "Specialist / Senior Staff", description: "Mengembangkan keahlian dan pengalaman yang lebih mendalam, mengambil tanggung jawab yang lebih besar, serta memberikan kontribusi melalui kompetensi." },
-    { level: "03", title: "Supervisor / Leader", description: "Memimpin tim dengan tanggung jawab yang lebih besar, mengembangkan potensi anggota tim, serta memastikan setiap pekerjaan berjalan efektif." },
-    { level: "04", title: "Manager / Head of Dept", description: "Memimpin strategi dan operasional dalam lingkup yang lebih luas, mengambil keputusan secara strategis, serta mengarahkan tim." },
+    { level: "02", title: "Specialist / Senior Staff", description: "Mengembangkan keahlian dan pengalaman yang lebih mendalam, mengambil tanggung jawab yang lebih besar serta memberikan kontribusi melalui kompetensi." },
+    { level: "03", title: "Supervisor / Leader", description: "Memimpin tim dengan tanggung jawab yang lebih besar, mengembangkan potensi anggota tim serta memastikan setiap pekerjaan berjalan efektif." },
+    { level: "04", title: "Manager / Head of Dept", description: "Memimpin strategi dan operasional dalam lingkup yang lebih luas, mengambil keputusan secara strategis serta mengarahkan tim." },
   ];
 
   return (
@@ -136,7 +136,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
                 <div className="inline-flex items-center gap-3 mb-6">
                   <span className="w-10 h-[2px] bg-[#ffc107]" />
                   <span className="text-[11px] font-bold tracking-[0.25em] text-[#0f2b5c] uppercase">
-                    Career at SPI
+                    Career at PT Servistama Pro Indonesia
                   </span>
                 </div>
 
@@ -227,7 +227,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
                 <div className="w-10 h-[2px] bg-[#dca500] mt-5 mb-5" />
 
                 <p className="max-w-[430px] text-xs md:text-[14px] text-[#536782] leading-[1.8]">
-                  Di SPI, kami percaya bahwa kesuksesan perusahaan dibangun oleh manusia yang bertumbuh bersama. Budaya kerja kami mencerminkan komitmen terhadap integritas, keselamatan, kolaborasi dan inovasi berkelanjutan dalam setiap langkah.
+                  Di PT Servistama Pro Indonesia, kami percaya bahwa kesuksesan perusahaan dibangun oleh manusia yang bertumbuh bersama. Budaya kerja kami mencerminkan komitmen terhadap integritas, keselamatan, kolaborasi dan inovasi berkelanjutan dalam setiap langkah.
                 </p>
               </div>
             </FadeReveal>
@@ -287,7 +287,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
               </h2>
 
               <p className="mt-4 text-xs md:text-sm text-slate-500 leading-6">
-                Temukan posisi yang sesuai dengan keahlian dan jadilah bagian dari perjalanan sukses PT. Servistama Pro Indonesia.
+                Temukan posisi yang sesuai dengan keahlian dan jadilah bagian dari perjalanan sukses PT Servistama Pro Indonesia.
               </p>
             </div>
           </FadeReveal>
@@ -493,7 +493,7 @@ export default function Career({ jobVacancies = [], careerTestimonials = [] }) {
               </h2>
 
               <p className="mt-4 text-xs md:text-sm text-white leading-6">
-                Pengalaman dan cerita dari orang-orang yang menjadi bagian dari perjalanan SPI.
+                Pengalaman dan cerita dari orang-orang yang menjadi bagian dari perjalanan PT Servistama pro Indonesia.
               </p>
             </div>
           </FadeReveal>

@@ -219,7 +219,7 @@ export default function Show({ category = { name: "Preventive Maintenance", desc
                                                 href="/contact-us"
                                                 className="w-full sm:w-auto text-center rounded-xl bg-[#FDC02F] px-6 py-3.5 text-xs font-bold text-[#0B1B32] hover:bg-yellow-400 transition-colors flex items-center justify-center gap-2 shadow-sm"
                                             >
-                                                TALK TO OUR EXPERT
+                                                DISCUSS WITH OUR TEAM
                                                 <IconArrowRight className="h-4 w-4" />
                                             </Link>
                                         </div>

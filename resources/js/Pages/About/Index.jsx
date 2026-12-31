@@ -180,9 +180,71 @@ const IconFocus = (props) => (
   </svg>
 );
 
-const IconMountain = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="m8 3 4 8 5-5 5 15H2L8 3z" />
+const IconPerseverance = (props) => (
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    {/* Tanjakan / Segitiga */}
+    <path d="M5 88 L95 88 L95 50 Z" />
+
+    {/* Kepala pekerja */}
+    <circle cx="29" cy="27" r="7" />
+
+    {/* Badan & Tangan pekerja mendorong roda gigi */}
+    <path d="M18 65 L23 42 L48 39" />
+    <path d="M23 49 L48 45" />
+    <path d="M18 65 L35 68 L30 78" />
+    <path d="M18 65 L10 85" />
+    <path d="M27 67 L19 82" />
+
+    {/* Roda gigi (Gear) besar di atas tanjakan */}
+    <circle cx="69" cy="36" r="10.5" />
+    <path d="M69 12 L65 12 L64 17 A19 19 0 0 0 58 20 L53 17 L50 20 L53 25 A19 19 0 0 0 50 31 L45 32 L45 36 L45 40 L50 41 A19 19 0 0 0 53 47 L50 52 L53 55 L58 52 A19 19 0 0 0 64 55 L65 60 L69 60 L73 60 L74 55 A19 19 0 0 0 80 52 L85 55 L88 52 L85 47 A19 19 0 0 0 88 41 L93 40 L93 36 L93 32 L88 31 A19 19 0 0 0 85 25 L88 20 L85 17 L80 20 A19 19 0 0 0 74 17 L73 12 Z" />
+  </svg>
+);
+
+const IconResponsibility = (props) => (
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="4.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    {/* Dokumen (berlipat sudut kanan atas) */}
+    <path d="M27 21 V15 C27 12 29 10 32 10 H58 L70 22 V57" />
+    <path d="M58 10 V22 H70" />
+    <path d="M27 42 V52" />
+
+    {/* Dua garis teks di dalam dokumen */}
+    <path d="M51 34 H62" />
+    <path d="M48 42 H62" />
+
+    {/* Lingkaran centang di sisi kiri dokumen */}
+    <circle cx="33" cy="31" r="13.5" fill="none" />
+    <path d="M28 31.5 L31.5 35 L39 27.5" />
+
+    {/* Tangan terbuka yang menopang dokumen */}
+    <path d="M54 64 H41 C37 64 36 56 41 56 H52 C55 53 60 52 64 55 L75 66" />
+    <path d="M39 62 L27 50 C23 46 16 52 20 56 L36 73 C39 76 42 77 46 77 H58 C60 77 62 78 64 80" />
+
+    {/* Manset lengan (kanan bawah) */}
+    <rect
+      x="61"
+      y="70"
+      width="23"
+      height="13"
+      rx="2.5"
+      transform="rotate(-45 72.5 76.5)"
+    />
   </svg>
 );
 
@@ -383,15 +445,15 @@ export default function Index({
     { icon: IconCheckBadge, title: "Integrity & Honesty", desc: "Menjunjung kejujuran dan integritas sebagai bentuk tanggung jawab penuh kepada klien." },
     { icon: IconTarget2, title: "Customer Centric", desc: "Membangun layanan berbasis konsumen yang berfokus pada kebutuhan spesifik pelanggan." },
     { icon: IconTrend, title: "Continuous Improvement", desc: "Meningkatkan kualitas pelayanan secara berkesinambungan demi hasil terbaik di Indonesia." },
-    { icon: IconMountain, title: "Perseverance", desc: "Tekun dan tangguh menghadapi tantangan serta rintangan di medan pertambangan." },
+    { icon: IconPerseverance, title: "Perseverance", desc: "Tekun dan tangguh menghadapi tantangan serta rintangan di medan pertambangan." },
     { icon: IconUsers, title: "Respect & Open-Minded", desc: "Menghormati proses terarah dan terbuka menerima masukan klien demi evaluasi bersama." },
   ];
 
   const governancePrinciples = [
     { icon: IconEye, title: "Transparency", desc: "Menjamin keterbukaan informasi teknis, biaya dan ketersediaan suku cadang secara jujur kepada klien." },
     { icon: IconCheckBadge, title: "Accountability", desc: "Menjaga integritas dan tanggung jawab penuh atas keselamatan kerja (Safety First) serta keandalan servis di lapangan." },
-    { icon: IconMountain, title: "Responsibility", desc: "Tangguh dan konsisten menjaga standar operasional tinggi demi menjawab tantangan medan pertambangan." },
-    { icon: IconUsers, title: "Fairness", desc: "Menghormati dan memperlakukan seluruh klien, mitra, serta tenaga ahli secara adil, profesional dan terbuka." },
+    { icon: IconResponsibility, title: "Responsibility", desc: "Tangguh dan konsisten menjaga standar operasional tinggi demi menjawab tantangan medan pertambangan." },
+    { icon: IconUsers, title: "Fairness", desc: "Menghormati dan memperlakukan seluruh klien, mitra serta tenaga ahli secara adil, profesional dan terbuka." },
   ];
 
   useEffect(() => {
@@ -514,7 +576,7 @@ export default function Index({
                 <p className="mt-3 sm:mt-4 max-w-xl text-xs sm:text-sm md:text-base leading-relaxed text-[#64748B] whitespace-pre-line">
                   Sebagai Dealer Servis Resmi Mesin Pertambangan XCMG di Indonesia sejak tahun 2022, PT Servistama Pro Indonesia mengedepankan 
                   kompetensi inti di bidang alat berat untuk membangun keandalan dan kepercayaan pelanggan. Kami menghadirkan dukungan produk yang komprehensif, 
-                  layanan purnajual prima, serta komitmen penuh dalam menjaga kinerja operasional dan keberlanjutan industri Anda.
+                  layanan purnajual prima serta komitmen penuh dalam menjaga kinerja operasional dan keberlanjutan industri Anda.
                 </p>
                 
                 <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-4 sm:gap-6 sm:grid-cols-4">
@@ -526,7 +588,7 @@ export default function Index({
                         <p className="mt-1.5 sm:mt-2 text-lg sm:text-xl md:text-2xl font-extrabold text-[#0F2B5C]">
                           <CounterNumber value={s.value} />
                         </p>
-                        <p className="text-[10px] sm:text-xs text-[#64748B]" translate="no">{s.label}</p>
+                        <p className="text-[10px] sm:text-xs text-[#64748B]">{s.label}</p>
                       </div>
                     );
                   })}
