@@ -78,7 +78,7 @@ export default function WhyChooseUsPage() {
                 PT Servistama Pro Indonesia
               </h1>
               <p className="text-xs sm:text-base sm:text-lg text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                Kami hadir memberikan solusi perawatan alat berat XCMG dengan dukungan teknis berkesinambungan dan suku cadang resmi untuk mengoptimalkan operasi proyek pertambangan dan konstruksi di seluruh Indonesia.
+                Kami hadir memberikan solusi perawatan alat berat XCMG dengan dukungan teknis berkesinambungan dan suku cadang resmi untuk mengoptimalkan operasi proyek pertambangan di seluruh Indonesia.
 
               </p>
             </div>
@@ -90,7 +90,7 @@ export default function WhyChooseUsPage() {
               <div className="md:pr-6 border-b md:border-b-0 md:border-r border-white/20 pb-2.5 sm:pb-3 md:pb-0">
                 <p className="text-[11px] sm:text-xs sm:text-sm text-slate-100 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]">
                   <strong className="text-white font-bold block sm:inline">Reliable — </strong>
-                  Mitra servis nomor satu dengan komitmen respons cepat dan penanganan presisi sesuai standar pabrikan.
+                  Mitra servis nomor satu yang mengutamakan respons cepat dan kualitas layanan terbaik.
                 </p>
               </div>
 

@@ -114,13 +114,13 @@ export default function Navbar() {
             <div className="h-7 sm:h-9 md:h-10 flex items-center shrink-0">
               <img 
                 src="/images/logo.png" 
-                alt="Logo PT. Servistama Pro Indonesia" 
+                alt="Logo PT Servistama Pro Indonesia" 
                 className="h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-xs sm:text-sm md:text-base font-black text-[#0f2b5c] tracking-tight leading-none group-hover:text-[#ffc107] transition-colors whitespace-nowrap">
-                PT. Servistama Pro Indonesia
+                PT Servistama Pro Indonesia
               </span>
             </div>
           </a>
